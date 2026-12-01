@@ -86,3 +86,6 @@ import Collatz
 #print axioms Collatz.Forced.forced_mod32_27_28
 #print axioms Collatz.Forced.forced_mod32_7_25_30
 #print axioms Collatz.Forced.forced_Bc13
+-- Punto mixto (ronda 12): ninguna regla de descenso de radio acotado
+#print axioms Mixed.ball_ge
+#print axioms Mixed.no_bounded_descent

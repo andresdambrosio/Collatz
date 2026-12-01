@@ -38,6 +38,9 @@ Proyecto Lake (Lean `v4.33.1` + Mathlib) para formalizar la conjetura de Collatz
   (`c` total ⟺ toda órbita llega a 1). Usa `Conway/Mortal.lean` (programas con
   bucles `for` salen de su código desde cualquier configuración), `Conway/Outer.lean` (bucle externo
   `while F(m,x) ≠ 0`) y `Conway/Affine.lean` (función afín `kstep`: FRACTRAN + limpieza + `n ↦ (n+1)/2`).
+- `Collatz/MixedPoint.lean` (ronda 12, namespace `Mixed`): barrera del punto mixto (−1 en ℤ₂, 0 en ℤ₃). `ball_ge`: si
+  `n ≡ −1 (2^(R+1))` y `n ≡ 0 (3^(R+1))`, nada a distancia ≤ R en el grafo no dirigido de `T` es menor que `n`;
+  `no_bounded_descent`: ningún radio fijo alcanza para el descenso. Prueba de la conjetura C1 (`Ideas/induccion_reforzada.md`).
 - `Collatz/Forced.lean` + `Collatz/Forced/Certs.lean` (**generado** por `python3 scripts/drift_cert.py --lean`):
   clases de residuos forzadas (toda órbita que no llega a 1 pasa por `A` mod `2^m`), certificado entero de deriva y pines
   (versión entera del Teorema A de rStation collatz_32), `Cert.forced` y 24 instancias verificadas con `decide +kernel`.

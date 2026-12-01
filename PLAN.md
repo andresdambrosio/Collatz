@@ -129,7 +129,9 @@ Es una mejora del resultado *formal*; la literatura (con verificación a 2⁷¹,
 ### Contexto — Ronda 11: A–D en paralelo (2026-11-26) — cerradas
 - [x] A potenciales no locales, B dinámica holomorfa, C inducción reforzada, D familia 3x+a: las cuatro cerradas, con
       causa exacta (ver `Ideas/LAB.md`, ronda 11). Abierta y chica: conjetura C1 de `Ideas/induccion_reforzada.md`.
-- [ ] **Por explorar: barrera de Presburger.** El paso `T` es definible en aritmética de Presburger (sólo suma); la
+- [x] **Barrera de Presburger → barrera de radio acotado (ronda 12, 2026-12-01, hecha).** C1 probada; en Lean
+      `Collatz/MixedPoint.lean` (`Mixed.ball_ge`, `Mixed.no_bounded_descent`). Cubre las reglas de radio fijo, no todo
+      lo definible en Presburger (eso sigue abierto). Texto original: El paso `T` es definible en aritmética de Presburger (sólo suma); la
       iteración no. Los subconjuntos de ℕ definibles en Presburger son los eventualmente periódicos (uniones de clases
       de restos), y las reglas finitas de descenso/conexión de la ronda 11 C son exactamente las expresables ahí.
       Enunciado buscado: "no existe prueba de Collatz por descenso con reglas expresables en Presburger". La parte hacia

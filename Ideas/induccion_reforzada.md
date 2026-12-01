@@ -1,6 +1,7 @@
 # Idea: inventar un problema más fuerte (inducción reforzada, Pólya)
 
-**Estado:** cerrada para reglas finitas (ronda 11, opción C). Una conjetura chica queda abierta (C1, abajo).
+**Estado:** cerrada para reglas finitas (ronda 11, opción C). La conjetura C1 quedó **probada** en la ronda 12
+(2026-12-01) y la barrera está en Lean: `Collatz/MixedPoint.lean` (`Mixed.ball_ge`, `Mixed.no_bounded_descent`).
 **Frente:** ambos (una inducción fuerte que cierra excluye ciclos y divergencia a la vez)
 
 ## Enunciado
@@ -69,8 +70,10 @@ Radio necesario para enteros concretos `n ≡ −1 (2^K)`, `n ≡ 0 (3^K)`: K = 
 K ≥ 10 → más de 48 (y `n = 27` también necesita más de 48).
 
 ## Formalización
-Nada en Lean: lo que sobrevive es una obstrucción, no un teorema hacia la conjetura. Los dos lemas de abajo son
-elementales y podrían formalizarse si hiciera falta.
+`Collatz/MixedPoint.lean` (ronda 12, axiomas estándar): versión entera de la obstrucción con `c = 0`. Si
+`n ≡ −1 (mod 2^(R+1))` y `n ≡ 0 (mod 3^(R+1))`, todo `z` a distancia `≤ R` de `n` en el grafo no dirigido de `T`
+cumple `z ≥ n` (`Mixed.ball_ge`). Por lo tanto ningún radio `R` sirve para "todo `n ≥ 2` tiene un número menor a
+distancia `≤ R`" (`Mixed.no_bounded_descent`). Es un teorema de barrera, no un paso hacia la conjetura.
 
 ## Por qué falló / qué aprendimos
 **Lema A (deuda hacia adelante, riguroso).** No existe ningún conjunto *regular* `P` de palabras de paridad que bajen
@@ -84,17 +87,29 @@ de parada por coeficientes, cubre todo ⟺ la conjetura (Terras–Garner). Induc
 estados finitos cae acá o en la ronda 10; el tiempo de parada o la posición en el árbol inverso son la conjetura misma.
 
 **Lema B (riguroso).** La componente débil de `−1` en el 3x+1 racional sobre `ℚ ∩ ℤ₍₂₎` está contenida en `(−∞, −1]`.
-*Prueba:* si `y > −1` es impar, `3y+1 > −2`, `3y+1 ≠ −1` (pues `y = −2/3` es par) y `(3y+1)/2 > −1`; si es par,
-`y/2 > −1/2`. La órbita nunca toca `{−1, −2}`.
+*Prueba (corregida en la ronda 12; la anterior sólo mostraba que `(−1, ∞)` es invariante hacia adelante, y eso no
+alcanza: `y = −4/3` es par, `≤ −1`, y `T(y) = −2/3 > −1`):* sea `B = {y : T^m(y) ≤ −1 para todo m}`. Es cerrado
+por `T` por definición. Por `y ↦ 2y`: `2y ≤ −2` y `T(2y) = y`. Por `y ↦ (y−1)/3` con `y` par: `T(y) = y/2 ≤ −1`,
+así que `y ≤ −2` y `(y−1)/3 ≤ −1`, y `T((y−1)/3) = y`. Como `−1 ∈ B` (órbita `−1, −2, −1, …`), la componente está en `B`.
 
 **Obstrucción no dirigida.** En el punto profinito `x* = (−1 ∈ ℤ₂, c ∈ ℤ₃)` todo camino es un mapa afín `g`, el nodo
 tiene coordenada 2-ádica `u = g(−1)` y 3-ádica `b = g(c)`, y su multiplicador real es `α = (b − u)/(c + 1)`. La
 corrida `u` es un camino válido en el grafo racional (los pasos hacia adelante dependen de la paridad de `u`; el
 paso `(u−1)/3` exige `u` par, y entonces `(u−1)/3` es impar), así que `u ≤ −1` por el Lema B.
-- **Conjetura C1** (verificada exhaustivamente hasta R = 30 con `c ∈ {0, 1}`): `b ≥ c` en todo nodo. Entonces `α ≥ 1`:
-  `x*` no baja a ningún radio y, **por compacidad, ninguna regla finita no dirigida cierra**.
-- Sin C1, lo probado por cómputo exacto es: **ninguna regla no dirigida de radio ≤ 44 cierra** (la clase de `x*`
-  sobrevive a todo módulo).
+- **C1 (teorema, ronda 12; antes conjetura verificada hasta R = 30):** para `c ∈ {0, 1}`, `b ≥ c` en todo nodo.
+  Entonces `α ≥ 1`: `x*` no baja a ningún radio y, **por compacidad, ninguna regla finita no dirigida cierra**.
+  *Prueba.* Escribir `e(b)` para el exponente de 2 en el denominador de `b` (los `b` viven en `ℤ[1/2]`) y
+  `Ω = {(u, b) : u ≤ −1 y b + 1 ≥ (c+1)·(3/2)^{e(b)}}`. `Ω` solo no es cerrado; lo cerrado es
+  `J = {x : T^m(x) ∈ Ω para todo m}` (los pasos hacia adelante los decide la paridad de `u`):
+  - hacia adelante: por definición;
+  - `x ↦ 2x` (`d`): `T(d x) = x`; y `d x ∈ Ω` porque `2b + 1 ≥ 2(c+1)(3/2)^e − 1 ≥ (c+1)(3/2)^{e−1}`;
+  - `x ↦ (x−1)/3` (`p`, si `u` es par y `b ≡ 1 (3)`): `T(p x) = x`; para `p x ∈ Ω` se usa el paso siguiente
+    `T x = (u/2, b/2) ∈ Ω`. Si `e(b/2) = e + 1`: `(b+2)/3 = (2/3)·(b/2 + 1) ≥ (c+1)(3/2)^e`. Si no, `b` es entero
+    par con `b ≡ 1 (3)` y `b ≥ c ≥ 0`, así que `b ≥ 4` y `(b−1)/3 ≥ 1 ≥ c`. La parte `u`: `u/2 ≤ −1` da `(u−1)/3 ≤ −1`.
+  - El punto de partida está en `J`: su órbita es `u = −1, −2, …` y `b + 1 = (c+1)(3/2)^m` (exacto en los pasos
+    pares), que cumple `Ω` con igualdad cuando `c = 0`.
+  Como `(3/2)^e ≥ 1`, `b ≥ c`. Verificado además en los 11 203 / 16 979 nodos de radio 30 (`c = 0 / 1`), con 46 / 11
+  casos de igualdad.
 
 **Causa exacta.** Las reglas finitas ven sólo `ℤ₂ × ℤ₃` (no el signo, ni siquiera la integralidad). El obstáculo ya no
 son los ciclos negativos: esos, mirados 6-ádicamente, bajan por atrás. El obstáculo es un punto **mixto** que no es racional:

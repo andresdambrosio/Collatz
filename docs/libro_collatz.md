@@ -1005,6 +1005,31 @@ cifras, derivadas) o promedios, y en esos datos los ciclos negativos y racionale
 los números positivos. Lo que separa a los positivos es su **tamaño a lo largo de toda la órbita**, y ninguna herramienta
 conocida lo captura.
 
+## Capítulo 14e. Ronda 12: el punto mixto, probado
+
+La ronda 11 dejó una pregunta chica. El "número" que vale $-1$ en los 2-ádicos y $0$ en los 3-ádicos no bajaba con
+ningún camino que probamos, hasta radio 44. ¿Era verdad a todo radio? Era la conjetura C1. La ronda 12 la probó.
+
+**El enunciado entero, verificado en Lean** (`Collatz/MixedPoint.lean`). Tomemos $n$ que termine en $R+1$ unos en
+binario y sea múltiplo de $3^{R+1}$. Entonces nada a distancia $\le R$ de $n$ en el grafo de Collatz es menor que $n$,
+aun dejando ir hacia atrás ($z \mapsto 2z$ y $z \mapsto (z-1)/3$). Como hay infinitos $n$ así, ningún radio fijo sirve
+para "todo $n$ tiene un número menor cerca". Una prueba por descenso con una regla finita (clases de restos más caminos
+de largo acotado) siempre tiene un radio fijo, así que ninguna alcanza.
+
+**La idea.** Un camino de $n$ a $z$ es una función afín $g$, y $z = g(n)$. En vez de mirar $z$, miramos el par
+$u = g(-1)$, $b = g(0)$. El $u$ decide las paridades y el $b$ los restos módulo 3, porque $n$ se parece a $-1$ en base 2
+y a $0$ en base 3. Hay que mostrar dos cosas: $u \le -1$ y $b \ge 0$, y entonces $z = (b-u)\,n + b \ge n$.
+
+La cota que funciona es rara: $b + 1 \ge (3/2)^e$, donde $2^e$ es el denominador de $b$. Y no se conserva sola. Lo que
+se conserva es "**toda la órbita hacia adelante la cumple**". Hacia adelante vale gratis. Hacia atrás, el paso
+$y \mapsto (y-1)/3$ se controla mirando el paso siguiente de la órbita. Con el mismo truco corregimos la prueba
+de un lema de la ronda 11 que tenía un hueco.
+
+**Lo que es y lo que no es.** Es una barrera, no un avance: dice que cualquier prueba tiene que usar caminos de largo
+no acotado, o sea, el tamaño de la órbita entera, que es lo que viene diciendo todo el laboratorio. La versión hacia
+adelante es clásica. La no dirigida con el punto mixto no la encontramos (búsqueda corta). El nombre que usábamos,
+"barrera de Presburger", queda grande: no cubre las reglas definibles en Presburger con caminos de largo no acotado.
+
 ## Capítulo 15. Balance honesto
 
 ### Lo que está verificado en Lean (nuestro trabajo)
@@ -1020,6 +1045,7 @@ conocida lo captura.
 | `theorem_4_17_iff_collatz` | la prueba de Opfer es circular | Diagnóstico propio |
 | `out_injective_below` | la suma con acarreos truncados es inyectiva | Propio (chico) |
 | `collatz_iff_density_one`, `collatz_iff_logDensity_one` | con M2, Collatz ⇔ casi todo llega a 1 | De Mazur/ProofAtlas (2026, ya en Lean); propia la versión logarítmica y el puente |
+| `Mixed.ball_ge`, `Mixed.no_bounded_descent` | ningún descenso de radio fijo alcanza, ni yendo hacia atrás | Propio (ronda 12; hacia adelante es clásico) |
 
 `collatz_conjecture` sigue con `sorry`.
 
@@ -1052,10 +1078,9 @@ rStation y el resultado de densidad positiva (`docs/prior_art_rstation.md`).
 3. (Hecho, ronda 10.) Potenciales que leen en base 2 y 3 a la vez: no mejoran nada (test exacto); el ciclo de $-1$ se ve
    quieto en las dos bases.
 4. (Hecho, ronda 11.) Cuatro ideas en paralelo (potenciales no locales, dinámica holomorfa, inducción reforzada, familia
-   $3x+a$): las cuatro cerradas. Queda abierta una conjetura chica (C1, ronda 11 C).
-   Por explorar: con C1, un teorema de barrera limpio, "ninguna prueba por descenso con reglas expresables en la
-   aritmética de Presburger (sólo suma) alcanza". El paso de Collatz se escribe con sumas; lo que no se puede escribir
-   es "iterar hasta llegar a 1", y ahí está la dificultad.
+   $3x+a$): las cuatro cerradas.
+   (Hecho, ronda 12.) La conjetura C1 está probada y la barrera de radio acotado está en Lean (`Mixed.no_bounded_descent`).
+   Queda la versión fuerte: reglas definibles en Presburger con caminos de largo no acotado.
 5. Leer a fondo rstation y la matemática de M2.
 6. `Collatz/Frontier.lean`: un atlas de enunciados abiertos con sus reducciones verificadas.
 

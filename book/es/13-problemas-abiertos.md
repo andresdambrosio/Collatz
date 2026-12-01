@@ -23,11 +23,9 @@ theorem no_divergent_orbits : NoDivergentOrbits := by
 2. **¿$C_3$ diverge?** En la escalera de acarreos (capítulo 12), el crecimiento máximo encontrado parece de orden
    $\sqrt{L}$ para números de $L$ cifras. Probar que $C_3$ no diverge, o encontrar una órbita divergente, sería un
    primer escalón genuino.
-3. **La conjetura C1 y la barrera de Presburger.** La conjetura C1 de la ronda 11 está verificada hasta radio 30 y
-   dice que los puntos mixtos no bajan con ninguna regla finita no dirigida. Si se probara, saldría un teorema
-   limpio: *ninguna prueba por descenso con reglas expresables en la aritmética de Presburger (sólo suma) alcanza*.
-   Sería un teorema de barrera, no un avance hacia la prueba, pero diría con precisión qué ingrediente le falta a
-   cualquier demostración.
+3. **(Resuelto, ronda 12.)** La conjetura C1 está probada y la barrera está en Lean (capítulo 12,
+   `Mixed.no_bounded_descent`): ningún descenso de radio fijo alcanza, ni siquiera yendo hacia atrás en el grafo. Queda
+   abierta una versión más fuerte: ¿qué pasa con reglas definibles en Presburger que no son de radio acotado?
 4. **Formalizar barreras ajenas.** Las barreras de rStation (collatz_32, collatz_40) sólo están en papel.
 
 ## Lo que una prueba tendría que hacer

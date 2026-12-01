@@ -264,3 +264,19 @@ derivadas, cifras) o promedios, y los ciclos negativos (y los racionales) con su
 positivos en esos datos. Lo que separa a los positivos es el **tamaño a lo largo de una órbita entera**, y ningún método
 probado lo captura. El ingrediente mínimo de A lo dice sin metáfora: la potencial que funciona es la excursión futura de
 la órbita, y su finitud es la mitad de la conjetura.
+
+## Ronda 12: la barrera del punto mixto (2026-12-01) — probada y en Lean
+Pendiente de la ronda 11 C: probar C1 y, si cerraba, formalizar la "barrera de Presburger".
+- **C1 es un teorema** (`Ideas/induccion_reforzada.md`). El invariante: `u ≤ −1` y `b + 1 ≥ (c+1)(3/2)^{e(b)}`, donde
+  `2^{e(b)}` es el denominador de `b`. No es cerrado por sí solo. Lo cerrado es "toda la órbita hacia adelante lo cumple":
+  hacia adelante vale por definición, `y ↦ 2y` se chequea directo y `y ↦ (y−1)/3` usa el paso siguiente. El mismo truco
+  corrige la prueba del Lema B, que tenía un hueco (`−4/3 ↦ −2/3`).
+- **Lean** (`Collatz/MixedPoint.lean`, unas 415 líneas, axiomas estándar). `Mixed.ball_ge`: si `n ≡ −1 (2^(R+1))` y
+  `n ≡ 0 (3^(R+1))`, todo `z` a distancia `≤ R` de `n` en el grafo no dirigido cumple `z ≥ n`.
+  `Mixed.no_bounded_descent`: ningún `R` cumple "todo `n ≥ 2` tiene un número menor a distancia `≤ R`". Cómo se
+  formalizó: estados enteros `u = A/3^s`, `b = B/2^t`. El lema de sombra dice que el camino entero toma las mismas
+  decisiones que el par mientras `s, t ≤ R`.
+- **Alcance honesto.** Mata toda regla de descenso de radio fijo (clases de restos más caminos acotados), hacia
+  adelante o hacia atrás. No mata las reglas definibles en Presburger con caminos de largo no acotado: el nombre
+  "barrera de Presburger" queda grande, y es mejor decir "barrera de radio acotado". La versión hacia adelante es
+  clásica (`2^K − 1`). Una búsqueda corta encontró la barrera 2-ádica hacia adelante en preprints, no la mixta no dirigida.

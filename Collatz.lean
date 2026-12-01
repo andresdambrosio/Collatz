@@ -12,5 +12,6 @@ import Collatz.Carries
 import Collatz.Density
 import Collatz.Conway
 import Collatz.KurtzSimon
+import Collatz.MixedPoint
 import Collatz.Forced.Certs
 import Collatz.Main

@@ -78,6 +78,35 @@ ternario, y los números $6^K m - 1$ se ven quietos en las dos bases mientras cr
 - **La familia $3x + a$.** Promediar sobre todos los $a$ diluye el caso $a = 1$: otra vez "en promedio" contra
   "en este caso".
 
+## Ronda 12: el punto mixto, probado
+
+La ronda 11 dejó una conjetura chica, C1. La ronda 12 la probó, y la versión entera está en Lean:
+
+```lean
+theorem Mixed.ball_ge (h2 : 2 ^ (R + 1) ∣ n + 1) (h3 : 3 ^ (R + 1) ∣ n)
+    (hz : Ball n k z) (hk : k ≤ R) : n ≤ z
+
+theorem Mixed.no_bounded_descent (R : ℕ) :
+    ¬ ∀ n, 2 ≤ n → ∃ k z, k ≤ R ∧ Ball n k z ∧ z < n
+```
+
+`Ball n k z` dice que hay un camino de $k$ pasos de $n$ a $z$ en el grafo **no dirigido** de Collatz: se puede ir
+hacia adelante ($z \mapsto T(z)$) y hacia atrás ($z \mapsto 2z$, y $z \mapsto (z-1)/3$ si $z \equiv 4 \pmod 6$).
+**[Verificado en Lean]** Si $n$ termina en $R+1$ unos en binario y en $R+1$ ceros en ternario, nada a distancia
+$\le R$ de $n$ es menor que $n$. Así que ninguna regla de descenso con radio fijo funciona, ni siquiera dejando ir
+hacia atrás. Una regla finita (clases de restos más caminos de largo acotado) siempre tiene radio fijo.
+
+La idea de la prueba: un camino de $n$ a $z$ es una función afín $g$, con $z = g(n)$. Seguimos el par
+$u = g(-1)$, $b = g(0)$. El $u$ decide las paridades (porque $n$ está 2-ádicamente cerca de $-1$) y el $b$ decide
+los restos módulo 3 (porque $n$ está 3-ádicamente cerca de $0$). El invariante es: $u \le -1$ y
+$b + 1 \ge (3/2)^e$ si el denominador de $b$ es $2^e$. Ese invariante solo no se conserva. Lo que se conserva es
+"toda la órbita hacia adelante lo cumple". Al final, $z = (b - u)\,n + b \ge n$.
+
+**Lo que dice y lo que no.** La versión hacia adelante es clásica: $2^K - 1$ sube durante $K$ pasos. Que tampoco
+alcance ir hacia atrás no lo encontramos en la literatura (búsqueda corta: hay preprints con la barrera 2-ádica hacia
+adelante, no con la mixta). No es un avance hacia la conjetura. Es una barrera: cualquier prueba tiene que usar
+caminos de largo no acotado, es decir, el tamaño de la órbita entera.
+
 ## La síntesis
 
 > En todas las traducciones que probamos (2-ádica, polinomial, acarreos, analítica, reescritura, dos bases), el
@@ -92,7 +121,8 @@ sombras son indistinguibles de los positivos. Lo que separa a los positivos es s
 
 La escalera $C_k$ y los tests exactos en dos bases no los encontramos en la literatura (búsqueda no exhaustiva).
 Las barreras de signo y de ventanas están probadas en rStation (collatz_3, 32, 40, 66, 98, 208), y la nuestra de
-localidad es parecida. Todo lo de este capítulo es **[Experimento]** salvo `out_injective_below`.
+localidad es parecida. Todo lo de este capítulo es **[Experimento]** salvo `out_injective_below` y la barrera del punto mixto
+(`Mixed.no_bounded_descent`), que son teoremas en Lean.
 
 ## Ejercicios
 
