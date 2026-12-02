@@ -293,3 +293,11 @@ Elegida por el usuario entre tres caminos: un problema de juguete con el ingredi
   cifras de golpe).
 - **Conclusión.** C_3 es más disipativo que Collatz, pero probar que no diverge exige acoplar la cabeza con las paridades
   de abajo: la misma pared. El colapso de la cabeza no existe en ℤ, así que un éxito en C_3 por esa vía no se trasladaría.
+
+## Búsqueda bibliográfica global (2026-12-02)
+Cuatro búsquedas en paralelo (Collatz 2019–2026, resultados puntuales vecinos, problemas tipo Collatz resueltos, ciclos
+diofánticos). Detalle y referencias en `docs/prior_art_global.md`. Ninguna aporta la herramienta puntual. Nuevo: la
+**barrera de Dirichlet** para ciclos (ninguna cota sobre |2^N − 3^K|, ni con abc, excluye ciclos de todo largo; reproduce
+exactamente nuestro 15 601), y la explicación de los casos resueltos (contracción, resonancia multiplicativa o tamaño no
+arquimediano; 3x+1 no tiene ninguna). Candidatos: Flatto–Lagarias–Pollington / Akiyama–Frougny–Sakarovitch (teoremas
+"toda órbita" para el mapa ×3/÷2 de Mahler), paradójicas de Rozier–Terracol, WFAR con marcadores de fin.

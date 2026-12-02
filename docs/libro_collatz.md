@@ -1056,6 +1056,16 @@ lo que fabrica la cabeza con las paridades que se leen abajo. Y el colapso de la
 existe en los enteros, así que un éxito por ese lado no se trasladaría. La dificultad aparece completa también en el
 juguete.
 
+**Después de la ronda 13: una búsqueda en la literatura.** Buscamos en cuatro frentes alguien que hubiera probado algo
+sobre **una** órbita, no sobre casi todas (detalle en `docs/prior_art_global.md`). No apareció la herramienta que falta,
+pero sí dos lecciones. Para los ciclos, ninguna cota sobre el tamaño de $2^N - 3^K$ alcanza, ni siquiera suponiendo la
+conjetura abc: por la aproximación de Dirichlet de $\log_2 3$, siempre quedan largos donde el tamaño solo no excluye nada,
+y ese cálculo reproduce exactamente nuestra cota de 15 601. Y los parientes de Collatz que sí se resolvieron para toda
+órbita (los polinomios sobre $\mathbb{F}_2$, el mapa de Mignosi con $\sqrt 2$) tienen una contracción o una
+**resonancia** exacta, como $(\sqrt 2)^2 = 2$; Collatz no la tiene, porque ninguna potencia de 3 es potencia de 2. Lo más
+cercano a una herramienta útil son los teoremas de Flatto, Lagarias y Pollington sobre el mapa $\times 3/2$ de Mahler, que
+dicen algo de **toda** órbita.
+
 ## Capítulo 15. Balance honesto
 
 ### Lo que está verificado en Lean (nuestro trabajo)
