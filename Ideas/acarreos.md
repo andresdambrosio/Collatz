@@ -183,3 +183,41 @@ la mitad de la conjetura. **No lo cubre Nashida**, cuya barrera es sobre orienta
   que logarítmico). Heurística: durante la racha de pasos impares, el excedente de las cifras de arriba sobre ×2 hace algo
   parecido a un paseo al azar sin deriva, cuya excursión típica en L pasos es ~√L. (En C_2 y en Collatz el excedente
   tiene deriva positiva y el crecimiento es lineal.) Es una cota inferior: la búsqueda puede no encontrar los peores casos.
+
+## Ronda 13 (2026-12-02): C_3 por dentro — crecimiento de la cabeza, vida de las órbitas y colapso de la cabeza
+
+Pregunta: ¿C_3 (acarreos de vida ≤ 3) tiene órbitas divergentes? Si C_3 fuera un atajo, la prueba sería más chica que
+Collatz y usaría el ingrediente que falta (tamaño contra últimas cifras).
+
+- **Crecimiento máximo de la cabeza** (`scripts/c3_growth.py`, exacto: cascada de t transductores de acarreo sobre
+  todas las tiras; validado con fuerza bruta hasta 18 bits). G(t) = máximo de largo(g^t(x)) − largo(x), g(x) = x + 2x
+  truncado. Como los acarreos mueren a las k posiciones, las cifras de arriba sólo cambian en los pasos impares y lo que
+  crecen en t pasos impares depende sólo de las ~4t cifras de arriba.
+  - k = 2 y k = 3: G(t) = ⌈3t/2⌉ (k = 3 hasta t = 9, k = 2 hasta t = 7). Ritmo máximo 3/2 por paso impar.
+  - k = 4, 5, 6: 2, 4, 5, 7, 8, 10, 12 = ⌈t·log₂3⌉, como en ℤ (en el rango medido).
+  - Si valiera G(t₀) < t₀ para algún t₀, C_k no tendría órbitas divergentes (cada paso saca una cifra por abajo). No
+    vale: la cabeza crece hasta 1,5 cifras por paso impar. Consecuencia (de G(t) ≤ ⌈3t/2⌉, todavía experimental):
+    largo(C_3^T n) ≤ largo(n) + ⌈3t/2⌉ − T + O(1), así que una órbita divergente de C_3 necesitaría al menos 2/3 de
+    pasos impares (en Collatz el umbral clásico es log₃2 ≈ 0,63). Cambia la constante, no el problema.
+- **El medio no prohíbe nada.** Lejos de las dos puntas, el número evoluciona por un autómata celular (g en cada paso
+  impar). Es sobreyectivo (el paso es una biyección de ℤ₂, `out_injective_below`), así que ninguna palabra queda
+  excluida y no hay "atractor" local que limite las paridades futuras. Lo único con información es el frente de
+  crecimiento de arriba, que nace de los ceros: otra vez el tamaño.
+- **Vida de las órbitas** (`scripts/c3_window.c`, `scripts/c3_life.c`, exhaustivo sobre los impares de L cifras):
+  pasos hasta llegar a ≤ 2 (C_3 sólo tiene los ciclos {1,2} y {0} en lo visto; para Collatz, tiempo total de parada
+  del mapa acelerado).
+
+  | L | 8 | 12 | 16 | 20 | 24 | 26 |
+  |---|---|---|---|---|---|---|
+  | C_3: vida máx. / L | 2,62 | 2,92 | 3,12 | 3,20 | 3,38 | 3,35 |
+  | Collatz: vida máx. / L | 10,0 | 12,4 | 13,3 | 16,4 | 18,3 | 22,7 |
+
+  Búsqueda local para L = 32…256: ≥ 2,2–3,1 L (más débil que la exhaustiva: en L = 26 da 77 contra 87). La fracción
+  de impares en ventanas largas no sirve como medida: las órbitas caen en {1,2}, que tiene densidad 1/2 exacta.
+- **Colapso de la cabeza.** En la órbita más larga con L = 26 (36 180 391), en el paso 63 la cabeza es
+  `1111011101101111`: la cadena de acarreo de una tira de unos dura más de 3 posiciones, muere, y las cifras de arriba
+  se cancelan (16 → 10 cifras en 3 pasos). Es un mecanismo de disipación que ℤ no tiene y explica la deriva −0,62.
+- **Lectura honesta.** "La vida de C_3 es ≤ c·L" es el análogo de la cota de Lagarias–Weiss para Collatz (que también
+  se conjetura lineal en L, con constante mayor): el mismo tipo de enunciado puntual. El colapso de la cabeza es propio
+  de C_3 y no se traslada a ℤ. Una prueba para C_3 tendría que acoplar lo que fabrica la cabeza con las paridades de
+  abajo, que es la misma pared. Estado: C_3 conserva la dificultad; lo nuevo y limpio es G(t) = ⌈3t/2⌉ (k = 2, 3).

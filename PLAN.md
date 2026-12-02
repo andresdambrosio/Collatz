@@ -139,6 +139,11 @@ Es una mejora del resultado *formal*; la literatura (con verificación a 2⁷¹,
       formalizar la barrera en Lean. Es un teorema de barrera, no un avance hacia la prueba. (Sugerencia surgida de
       mirar el árbol de teorías de Tegmark, nov. 2026; el resto de sus ramas ya estaba cubierto: ver LAB, rondas 1–11.)
 
+### Contexto — Ronda 13: C_3 por dentro (2026-12-02) — sin atajo
+Crecimiento máximo de la cabeza ⌈3t/2⌉ (k = 2, 3), vida máxima ~3,4 L (Collatz: 22,7 L con L = 26), colapso de la
+cabeza. Probar "C_3 no diverge" pide la misma pared (cabeza contra paridades). Ver `Ideas/acarreos.md`, ronda 13.
+- [ ] (opcional) Probar G(t) ≤ ⌈3t/2⌉ para todo t con un certificado de ventana finita y verificarlo en Lean
+
 ## Laboratorio de ideas (desde 2026-11-23)
 Cinco rondas documentadas en `Ideas/LAB.md`: minería de literatura, catálogo de Chang (29 paradigmas),
 etiquetado semántico + matrices (`scripts/labelled_*.py`), obstrucción de logaritmo discreto (colapsa en

@@ -1030,6 +1030,32 @@ no acotado, o sea, el tamaño de la órbita entera, que es lo que viene diciendo
 adelante es clásica. La no dirigida con el punto mixto no la encontramos (búsqueda corta). El nombre que usábamos,
 "barrera de Presburger", queda grande: no cubre las reglas definibles en Presburger con caminos de largo no acotado.
 
+## Capítulo 14f. Ronda 13: C₃ por dentro, sin atajo
+
+Después de doce rondas con la misma pared, probamos con un problema de juguete que tuviera el ingrediente que falta. Es
+la escalera de acarreos del capítulo 10: en $C_k$ cada acarreo muere si recorre más de $k$ columnas. $C_0$ son los
+polinomios (resuelto) y $C_\infty$ es Collatz. La pregunta: ¿$C_3$ tiene órbitas que se van al infinito?
+
+**La cabeza.** Como los acarreos mueren a las 3 columnas, las cifras de arriba de un número sólo cambian en los pasos
+impares, y lo que crecen depende sólo de las cifras de arriba. Calculamos exacto el máximo crecimiento posible en $t$
+pasos impares, sobre todas las tiras de bits: da $\lceil 3t/2 \rceil$ (en $\mathbb{Z}$ sería
+$\lceil t \log_2 3 \rceil$). Si hubiera dado menos que $t$, la cabeza nunca le ganaría a la cifra que se pierde abajo en cada
+paso, y $C_3$ no podría divergir. No pasa. Lo único que sale es que una órbita divergente de $C_3$ necesitaría al menos
+$2/3$ de pasos impares, el análogo de un resultado clásico de Collatz con otra constante.
+
+**El medio.** Lejos de las puntas, el número evoluciona por un autómata celular, y ese autómata es sobreyectivo: no
+prohíbe ninguna palabra. Así que tampoco hay una restricción local sobre las paridades futuras.
+
+**La vida de las órbitas.** Recorriendo todos los números de hasta 26 cifras, ninguna órbita de $C_3$ vive más de
+~3,4 veces su largo antes de caer al ciclo $\{1, 2\}$. En Collatz esa razón llega a 22,7 y sigue subiendo. La
+diferencia tiene un mecanismo visible, el **colapso de la cabeza**: si arriba hay una tira de unos, la cadena de acarreo
+dura más de 3 columnas, muere, y el número pierde varias cifras de golpe. En $\mathbb{Z}$ eso no puede pasar.
+
+**Lo que aprendimos.** $C_3$ es más disipativo que Collatz, pero probar que no diverge pide lo mismo de siempre: acoplar
+lo que fabrica la cabeza con las paridades que se leen abajo. Y el colapso de la cabeza, que es lo único nuevo, no
+existe en los enteros, así que un éxito por ese lado no se trasladaría. La dificultad aparece completa también en el
+juguete.
+
 ## Capítulo 15. Balance honesto
 
 ### Lo que está verificado en Lean (nuestro trabajo)

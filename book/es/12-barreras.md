@@ -6,7 +6,7 @@
 ## La idea
 
 Los capítulos anteriores fueron, casi todos, sobre verificar lo que ya se sabía. Este cuenta el **laboratorio**:
-once rondas de intentos propios de acercarse a la prueba, todos fallidos, y lo que aprendimos de por qué fallan.
+trece rondas de intentos propios de acercarse a la prueba, todos fallidos, y lo que aprendimos de por qué fallan.
 Una barrera bien entendida le ahorra trabajo al próximo que lo intente.
 
 El protocolo de cada ronda fue siempre el mismo:
@@ -106,6 +106,20 @@ $b + 1 \ge (3/2)^e$ si el denominador de $b$ es $2^e$. Ese invariante solo no se
 alcance ir hacia atrás no lo encontramos en la literatura (búsqueda corta: hay preprints con la barrera 2-ádica hacia
 adelante, no con la mixta). No es un avance hacia la conjetura. Es una barrera: cualquier prueba tiene que usar
 caminos de largo no acotado, es decir, el tamaño de la órbita entera.
+
+## Ronda 13: el juguete $C_3$ por dentro
+
+¿Será más fácil la escalera de acarreos? En $C_3$ los acarreos mueren a las 3 columnas, así que las cifras de arriba sólo
+dependen de las cifras de arriba.
+
+- **[Experimento]** El máximo crecimiento de la cabeza en $t$ pasos impares es exactamente $\lceil 3t/2 \rceil$
+  (calculado con transductores para $t \le 9$; en $\mathbb{Z}$ es $\lceil t\log_2 3 \rceil$). Como es mayor que $t$,
+  la cabeza sola no frena a la órbita. Sólo sale que una órbita divergente necesitaría al menos $2/3$ de pasos impares.
+- **[Experimento]** Ninguna órbita de $C_3$ con hasta 26 cifras vive más de ~$3{,}4\,L$ pasos; en Collatz la razón
+  llega a 22,7. El mecanismo es el **colapso de la cabeza**: una tira de unos arriba hace morir el acarreo y el número
+  pierde varias cifras de golpe.
+- **Lectura.** Probar que $C_3$ no diverge exige acoplar la cabeza con las paridades de abajo, la misma pared. Y el
+  colapso de la cabeza no existe en $\mathbb{Z}$.
 
 ## La síntesis
 

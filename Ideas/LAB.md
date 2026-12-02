@@ -280,3 +280,16 @@ Pendiente de la ronda 11 C: probar C1 y, si cerraba, formalizar la "barrera de P
   adelante o hacia atrás. No mata las reglas definibles en Presburger con caminos de largo no acotado: el nombre
   "barrera de Presburger" queda grande, y es mejor decir "barrera de radio acotado". La versión hacia adelante es
   clásica (`2^K − 1`). Una búsqueda corta encontró la barrera 2-ádica hacia adelante en preprints, no la mixta no dirigida.
+
+## Ronda 13: C_3 por dentro (2026-12-02) — sin atajo
+Elegida por el usuario entre tres caminos: un problema de juguete con el ingrediente que falta. Detalle en
+`Ideas/acarreos.md` (sección "Ronda 13"), scripts `scripts/c3_*.{py,c}`.
+- **Cabeza.** El crecimiento máximo de las cifras de arriba en t pasos impares es exactamente G(t) = ⌈3t/2⌉ para k = 2, 3
+  (cálculo exacto con transductores, t ≤ 9) y ⌈t·log₂3⌉ para k ≥ 4. No hay t₀ con G(t₀) < t₀, que habría probado "C_3 no
+  diverge". Sólo sale la reducción "una órbita divergente necesita ≥ 2/3 de impares", análoga a la clásica de Collatz.
+- **Medio.** El autómata celular del medio es sobreyectivo: ninguna restricción local sobre las paridades futuras.
+- **Vida.** Exhaustivo hasta L = 26: la vida máxima de C_3 es ~3,4 L y casi plana; la de Collatz, 10 → 22,7 L. Mecanismo
+  propio de C_3: el **colapso de la cabeza** (una tira de unos arriba hace morir el acarreo y el número pierde varias
+  cifras de golpe).
+- **Conclusión.** C_3 es más disipativo que Collatz, pero probar que no diverge exige acoplar la cabeza con las paridades
+  de abajo: la misma pared. El colapso de la cabeza no existe en ℤ, así que un éxito en C_3 por esa vía no se trasladaría.
