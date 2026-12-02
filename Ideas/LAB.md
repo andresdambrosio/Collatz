@@ -301,3 +301,10 @@ diofánticos). Detalle y referencias en `docs/prior_art_global.md`. Ninguna apor
 exactamente nuestro 15 601), y la explicación de los casos resueltos (contracción, resonancia multiplicativa o tamaño no
 arquimediano; 3x+1 no tiene ninguna). Candidatos: Flatto–Lagarias–Pollington / Akiyama–Frougny–Sakarovitch (teoremas
 "toda órbita" para el mapa ×3/÷2 de Mahler), paradójicas de Rozier–Terracol, WFAR con marcadores de fin.
+
+## Ronda 14: Flatto–Lagarias–Pollington → Syracuse (2026-12-02) — cerrada
+Detalle en `Ideas/flp_mahler.md`. El teorema "toda órbita" de FLP para el mapa de Mahler es combinatoria de palabras
+(Morse–Hedlund sobre los dígitos) más una hipótesis de ventana sobre las partes fraccionarias; la dinámica sólo entra en
+"no periódica". Para Collatz el levantamiento existe (órbita divergente: nₖ + tₖ = ξ·Mₖ exacto, con la corrección tₖ
+siguiendo el mapa 3x−1), pero no hay ventana que violar: la identidad vale para cualquier sucesión de paridades. La misma
+pared.

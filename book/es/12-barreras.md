@@ -6,7 +6,7 @@
 ## La idea
 
 Los capítulos anteriores fueron, casi todos, sobre verificar lo que ya se sabía. Este cuenta el **laboratorio**:
-trece rondas de intentos propios de acercarse a la prueba, todos fallidos, y lo que aprendimos de por qué fallan.
+catorce rondas de intentos propios de acercarse a la prueba, todos fallidos, y lo que aprendimos de por qué fallan.
 Una barrera bien entendida le ahorra trabajo al próximo que lo intente.
 
 El protocolo de cada ronda fue siempre el mismo:
@@ -120,6 +120,13 @@ dependen de las cifras de arriba.
   pierde varias cifras de golpe.
 - **Lectura.** Probar que $C_3$ no diverge exige acoplar la cabeza con las paridades de abajo, la misma pared. Y el
   colapso de la cabeza no existe en $\mathbb{Z}$.
+
+## Ronda 14: el truco de Flatto–Lagarias–Pollington
+
+Su teorema sobre el mapa $\times 3/2$ de Mahler vale para **toda** órbita. **[Literatura]** La fuerza viene de
+combinatoria de palabras (Morse–Hedlund) más la hipótesis de que las partes fraccionarias caen en una ventana chica.
+**[Experimento]** En Collatz el levantamiento existe: una órbita divergente cumple $n_k + t_k = \xi M_k$ exacto, y la
+corrección $t_k$ evoluciona por el mapa $3x-1$. Pero no hay ventana que violar, así que no sale nada.
 
 ## La síntesis
 

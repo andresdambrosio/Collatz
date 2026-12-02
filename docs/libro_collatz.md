@@ -1066,6 +1066,15 @@ y ese cálculo reproduce exactamente nuestra cota de 15 601. Y los parientes de 
 cercano a una herramienta útil son los teoremas de Flatto, Lagarias y Pollington sobre el mapa $\times 3/2$ de Mahler, que
 dicen algo de **toda** órbita.
 
+**Ronda 14: el truco de Flatto, Lagarias y Pollington.** Su teorema sobre el mapa $\times 3/2$ de Mahler dice algo de
+**toda** órbita, así que lo leímos en detalle. Funciona así: la órbita entera es la parte entera de una órbita real exacta
+$\xi (3/2)^n$; la parte fraccionaria es una serie en las cifras futuras; y una cifra que no se repite periódicamente obliga
+a esas partes fraccionarias a desparramarse (un teorema de combinatoria de palabras, Morse–Hedlund). La contradicción sale
+de **suponer** que caen en una ventana chica. En Collatz el levantamiento existe: una órbita divergente es la parte
+"entera" de una órbita real lineal con multiplicadores $3/2$ y $1/2$, y la corrección evoluciona por el mapa $3x-1$, el
+espejo de los ciclos negativos. Pero no hay ninguna ventana que violar: la identidad vale para cualquier sucesión de
+paridades. Otra vez, falta un enunciado sobre el tamaño.
+
 ## Capítulo 15. Balance honesto
 
 ### Lo que está verificado en Lean (nuestro trabajo)
