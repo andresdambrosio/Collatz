@@ -6,7 +6,7 @@
 ## La idea
 
 Los capítulos anteriores fueron, casi todos, sobre verificar lo que ya se sabía. Este cuenta el **laboratorio**:
-catorce rondas de intentos propios de acercarse a la prueba, todos fallidos, y lo que aprendimos de por qué fallan.
+quince rondas de intentos propios de acercarse a la prueba, todos fallidos, y lo que aprendimos de por qué fallan.
 Una barrera bien entendida le ahorra trabajo al próximo que lo intente.
 
 El protocolo de cada ronda fue siempre el mismo:
@@ -127,6 +127,13 @@ Su teorema sobre el mapa $\times 3/2$ de Mahler vale para **toda** órbita. **[L
 combinatoria de palabras (Morse–Hedlund) más la hipótesis de que las partes fraccionarias caen en una ventana chica.
 **[Experimento]** En Collatz el levantamiento existe: una órbita divergente cumple $n_k + t_k = \xi M_k$ exacto, y la
 corrección $t_k$ evoluciona por el mapa $3x-1$. Pero no hay ventana que violar, así que no sale nada.
+
+## Ronda 15: el anfitrión del contraejemplo
+
+Catalogamos lo que cumpliría un contraejemplo y buscamos pares de propiedades que choquen. **[Experimento]** Las
+propiedades sobre la palabra de paridades nunca chocan (en ℤ₂ toda palabra es posible). De las 25 clases forzadas en
+Lean, 6 sólo usan el signo y 19 usan que el número es entero: las evita algún ciclo de $3x+d$. Para ciclos, $S$ módulo
+los primos de $2^A - 3^k$ se reparte uniforme: no hay obstrucción local a que $2^A - 3^k$ divida a $S$.
 
 ## La síntesis
 

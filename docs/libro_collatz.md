@@ -1085,6 +1085,15 @@ de **suponer** que caen en una ventana chica. En Collatz el levantamiento existe
 espejo de los ciclos negativos. Pero no hay ninguna ventana que violar: la identidad vale para cualquier sucesión de
 paridades. Otra vez, falta un enunciado sobre el tamaño.
 
+**Ronda 15: juntar todo lo que se sabe de un contraejemplo.** Inspirados en cómo se contó la prueba de RH con IA
+(suponer un contraejemplo y buscar dos estimaciones que choquen), armamos el catálogo de lo que tendría que cumplir un
+ciclo o una órbita divergente y buscamos pares incompatibles (`Ideas/anfitrion.md`). No hay. Lo que dice la palabra de
+paridades nunca choca consigo mismo, porque en los 2-ádicos toda palabra es posible. Un experimento clasificó nuestras
+25 clases forzadas: 6 sólo necesitan que el número sea positivo, y 19 necesitan que sea **entero** (las evita algún
+ciclo de $3x+d$, que es un ciclo de $3x+1$ sobre fracciones). Para la divergencia, en cambio, ser entero no aporta nada:
+cualquier argumento armado con el catálogo valdría igual para todos los $3x+d$. Y para los ciclos, la condición "$2^A -
+3^k$ divide a $S$" no muestra ningún sesgo local que la impida.
+
 ## Capítulo 15. Balance honesto
 
 ### Lo que está verificado en Lean (nuestro trabajo)

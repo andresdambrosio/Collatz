@@ -308,3 +308,12 @@ Detalle en `Ideas/flp_mahler.md`. El teorema "toda órbita" de FLP para el mapa 
 "no periódica". Para Collatz el levantamiento existe (órbita divergente: nₖ + tₖ = ξ·Mₖ exacto, con la corrección tₖ
 siguiendo el mapa 3x−1), pero no hay ventana que violar: la identidad vale para cualquier sucesión de paridades. La misma
 pared.
+
+## Ronda 15: el "anfitrión" del contraejemplo (2026-12-02) — cerrada
+Idea tomada del relato de RH con IA: catalogar lo que se sabe de un contraejemplo mínimo y buscar pares de propiedades
+incompatibles. Detalle en `Ideas/anfitrion.md`. (1) Las propiedades de palabra (2-ádicas) nunca chocan entre sí: el
+3x+1 2-ádico es conjugado al shift completo. (2) Experimento `scripts/host_rational_cycles.py`: de las 25 clases
+forzadas en Lean, 6 no las evita ningún ciclo racional positivo (usan el signo; −1 evita varias) y 19 las evita algún
+ciclo de 3x+d (usan la integralidad, vía los pins). (3) Para divergencia la integralidad no entra: un argumento armado
+con el catálogo probaría lo mismo para todo 3x+d. (4) Para ciclos, `scripts/host_S_mod_D.py`: S mod p (p | 2^A − 3^k)
+es casi uniforme y el residuo 0 está sobrerrepresentado (rotaciones de ciclos de 3x + D/p): ningún invariante local.
