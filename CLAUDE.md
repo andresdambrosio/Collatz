@@ -18,6 +18,10 @@ Proyecto Lake (Lean `v4.33.1` + Mathlib) para formalizar la conjetura de Collatz
   **Memoria:** cada bloque `decide +kernel` usa ~0,65 GB propios; los 16 archivos `Res*` están en dos
   cadenas de imports para que `lake` compile a lo sumo dos a la vez (~30 min reales desde cero). No agrandar
   los bloques ni romper las cadenas: un intento con bloques 8× más grandes en paralelo colgó una máquina de 16 GB.
+- `Collatz/Eliahou.lean` + `Collatz/EliahouBounds.lean`: Eliahou paramétrico por vecinos de Farey (`farey_mediant`,
+  `syracuse_cycle_ge_of_farey`; certificados de `scripts/eliahou_cert.py`, cotas de `log 2`/`log 3` por la serie de
+  `log(1-x)` a 10⁻²⁶). Instancias: 15 601 sin la tabla (`syracuse_cycle_length_ge_15601_farey`) y, **condicional** a
+  la hipótesis explícita "todo n < 2^71 llega a 1" (Barina), `cycle_period_ge_of_verified_2_71`: período ≥ 72 057 431 991.
 - `Collatz/Rewriting.lean`: sistema de reescritura de Yolcu–Aaronson–Heule (namespace `SRS`) y `collatz_iff_terminates`.
 - `Collatz/Rewriting/`: `Natural.lean`/`Arctic.lean` (verificador de interpretaciones matriciales),
   `SubsystemsNat.lean`/`SubsystemsArc.lean` (**generados** por `scripts/certs.py --gen <dir-proofs>`; no editar a mano),

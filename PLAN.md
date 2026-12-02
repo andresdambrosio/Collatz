@@ -87,8 +87,13 @@ Cota según `M` (mínimo `k` con `0 < A − k·log₂3 ≤ k·log₂(1 + 1/(3M))
 - [x] **`M = 78·2²⁰ = 81 788 928`, todo en el kernel: todo ciclo no trivial tiene ≥ 15 601 pasos impares**
       (`Collatz.syracuse_cycle_length_ge_15601`; período de `T` ≥ 15 601: `cycle_period_ge_15601`).
       Antes: 2301. Archivos generados por `scripts/gen_cycle_blocks.py` en `Collatz/CycleBound/`
+- [x] **Eliahou paramétrico sin tabla** (2026-12-02, `Collatz/Eliahou.lean`): lema de la mediante + certificado de
+      Farey + cotas certificadas de `log 2`, `log 3`. Reproduce 15 601 sin la tabla y da, condicional a la verificación
+      hasta 2⁷¹ (hipótesis explícita), período ≥ 72 057 431 991 (`cycle_period_ge_of_verified_2_71`). Cualquier `M` nuevo
+      es un certificado de cuatro números (`scripts/eliahou_cert.py`).
 - [ ] Siguiente salto: `M ≈ 2,9·10⁸` da `k ≥ 47 468` (3,5× más cómputo); `M ≈ 1,5·10⁹` da `79 335`
-Es una mejora del resultado *formal*; la literatura (con verificación a 2⁷¹, no formal) tiene ≥ 1,1·10¹¹.
+Es una mejora del resultado *formal*. La literatura llega más lejos con ingredientes adicionales: Hercher (2023)
+reporta K ≥ 1,375·10¹¹ con verificación hasta 3·2⁶⁹ (no formal); el argumento de Farey solo da 7,2·10¹⁰.
 
 ### Contexto — Indecidibilidad de Conway ✅ (2026-11-25)
 - [x] `Conway.conway_undecidable_fixed`: existe una función de Collatz generalizada multiplicativa fija

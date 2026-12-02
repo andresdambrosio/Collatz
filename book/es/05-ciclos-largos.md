@@ -143,6 +143,30 @@ Está enunciado con las definiciones de la raíz (el `iter` y el `InTrivialCycle
 puede leer sin saber nada de Syracuse. El puente `cycle_period_ge_of` (en `Bridge.lean`) traduce la cota para
 Syracuse (pasos impares) a una cota para el período de $T$, que es todavía mayor.
 
+### Sin tabla: el lema de la mediante
+
+> Código: `Collatz/Eliahou.lean`, `Collatz/EliahouBounds.lean`, `scripts/eliahou_cert.py`.
+
+La tabla que descarta $k = 1, \dots, 15\,600$ uno por uno se puede reemplazar por cuatro números. Dos fracciones
+$p/q < P/Q$ son **vecinas de Farey** si $qP - pQ = 1$. Entonces toda fracción $A/k$ estrictamente entre ellas tiene
+$k \ge q + Q$, porque
+
+$$k = k(qP - pQ) = q\,(kP - AQ) + Q\,(Aq - kp) \ge q + Q,$$
+
+ya que los dos paréntesis son enteros positivos. El sándwich dice que $A/k$ está en $(\log_2 3, \log_2(3 + 1/M)]$. Si
+encontramos vecinas de Farey a los dos lados de ese intervalo, listo. Para $M = 81\,788\,928$ son $1054/665$ y
+$23673/14936$, y $665 + 14936 = 15\,601$.
+
+```lean
+theorem farey_mediant {p q P Q A k : ℕ} (hdet : q * P = p * Q + 1) (h1 : k * p < A * q)
+    (h2 : A * Q < k * P) : q + Q ≤ k
+```
+
+**[Lean]** Las dos desigualdades con logaritmos se prueban con cotas de $\log 2$ y $\log 3$ certificadas a
+$10^{-26}$ por la serie de $\log(1 - x)$ en $x = 1/4$ y $x = 1/9$. Así cualquier $M$ nuevo es un certificado de cuatro
+números. Con la verificación hasta $2^{71}$ de Barina (2025) **como hipótesis explícita**, sale que todo ciclo tiene al
+menos 72 057 431 991 pasos impares (`cycle_period_ge_of_verified_2_71`).
+
 ### Una lección sobre la memoria
 
 La primera versión de este cálculo colgó la computadora varias veces. El kernel guarda todos los resultados

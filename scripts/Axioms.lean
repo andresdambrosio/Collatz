@@ -89,3 +89,7 @@ import Collatz
 -- Punto mixto (ronda 12): ninguna regla de descenso de radio acotado
 #print axioms Mixed.ball_ge
 #print axioms Mixed.no_bounded_descent
+#print axioms Collatz.farey_mediant
+#print axioms Collatz.syracuse_cycle_ge_of_farey
+#print axioms Collatz.syracuse_cycle_length_ge_15601_farey
+#print axioms cycle_period_ge_of_verified_2_71

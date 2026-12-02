@@ -296,6 +296,16 @@ clase, y se puede probar que bajan **de una vez para toda la clase**, simbólica
 > Todo calculado dentro del kernel, sin programas externos ni hipótesis (archivos `Collatz/CycleBound.lean` y
 > `Collatz/CycleBound/`, generados por `scripts/gen_cycle_blocks.py`).
 
+**Sin tabla, y para cualquier $M$** (`Collatz/Eliahou.lean`, 2 de diciembre). La tabla de 15 600 filas se puede
+reemplazar por cuatro números. Si $p/q < \log_2 3$ y $\log_2(3 + 1/M) < P/Q$ son "vecinos de Farey" ($qP - pQ = 1$),
+toda fracción estrictamente entre ellos tiene denominador al menos $q + Q$: es una cuenta de dos líneas,
+$k = q(kP - AQ) + Q(Aq - kp) \ge q + Q$. Como $A/k$ cae entre ellos, $k \ge q + Q$. Para $M = 81\,788\,928$ los vecinos
+son $1054/665$ y $23673/14936$, y $665 + 14936 = 15\,601$. Las dos desigualdades con logaritmos se chequean con cotas de
+$\log 2$ y $\log 3$ certificadas a $10^{-26}$ por su serie. Y sirve para cualquier $M$: suponiendo, como hipótesis
+explícita, la verificación por computadora hasta $2^{71}$ (Barina, 2025), Lean da que todo ciclo tiene al menos
+**72 057 431 991** pasos impares (`cycle_period_ge_of_verified_2_71`). Es condicional, y la literatura llega más lejos con
+ingredientes extra (Hercher: $1{,}375 \cdot 10^{11}$), pero la parte matemática quedó verificada.
+
 ### Una lección sobre la memoria
 
 La primera versión de este cálculo colgó la computadora varias veces. El kernel guarda todo resultado intermedio
@@ -1084,6 +1094,7 @@ paridades. Otra vez, falta un enunciado sobre el tamaño.
 | `collatz_iff` | Collatz ⇔ sin ciclos y sin divergencia | Clásico; la verificación es nuestra |
 | `collatz_of_descent` | alcanza con que todo `n > 1` baje | Clásico |
 | `cycle_period_ge_15601` | ciclos con ≥ 15 601 pasos impares | Método de Eliahou; la verificación formal completa es nuestra |
+| `cycle_period_ge_of_verified_2_71` | condicional a la verificación hasta 2⁷¹: ciclos con ≥ 72 057 431 991 pasos impares | Eliahou por vecinos de Farey, sin tabla |
 | `collatz_iff_terminates(All)` | Collatz ⇔ el juego de 11 reglas termina | De YAH; la formalización es nuestra |
 | `termIn_without`, `farkas_convergent` | los certificados de YAH son correctos | Primera verificación formal que encontramos; hallamos un hueco en §4.2 |
 | `not_relSN_d1`, `not_relSN_d0` | en los vecinos 3x − 1 y 3x − 3 no se saca ninguna regla | Filtro propio |
