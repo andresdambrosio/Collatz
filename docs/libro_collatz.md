@@ -1094,6 +1094,15 @@ ciclo de $3x+d$, que es un ciclo de $3x+1$ sobre fracciones). Para la divergenci
 cualquier argumento armado con el catálogo valdría igual para todos los $3x+d$. Y para los ciclos, la condición "$2^A -
 3^k$ divide a $S$" no muestra ningún sesgo local que la impida.
 
+**Ronda 16: cuatro frentes a la vez.** (1) ¿El tamaño obliga a la palabra de un ciclo a ser la más equilibrada (de
+Christoffel)? Sólo en el máximo exacto; cerca del máximo hay exponencialmente muchas palabras distintas, así que no.
+(2) Antihydra, una máquina de Turing de 6 estados cuya parada depende de una sola órbita de $\lfloor 3n/2 \rfloor$,
+quedó como banco de prueba: cualquier herramienta "para una órbita" tiene que decir algo ahí antes de probarla en Collatz.
+Las conocidas no dicen nada. (3) Armamos un **filtro de ideas** automático con todos los contraejemplos de las rondas
+anteriores (sombras de ciclos negativos, el punto mixto, $5x+1$, ciclos de $3x+d$) y le pasamos 47 ideas: sobrevivieron
+dos, débiles. (4) En Lean, el teorema de Steiner (1977): no hay "1-ciclos", ciclos con una sola subida y una sola bajada,
+suponiendo como hipótesis explícita una cota de Rhin (1987) sobre $|a \log 2 - b \log 3|$.
+
 ## Capítulo 15. Balance honesto
 
 ### Lo que está verificado en Lean (nuestro trabajo)
@@ -1104,6 +1113,7 @@ cualquier argumento armado con el catálogo valdría igual para todos los $3x+d$
 | `collatz_of_descent` | alcanza con que todo `n > 1` baje | Clásico |
 | `cycle_period_ge_15601` | ciclos con ≥ 15 601 pasos impares | Método de Eliahou; la verificación formal completa es nuestra |
 | `cycle_period_ge_of_verified_2_71` | condicional a la verificación hasta 2⁷¹: ciclos con ≥ 72 057 431 991 pasos impares | Eliahou por vecinos de Farey, sin tabla |
+| `Steiner.no_one_cycle` | condicional a la cota de Rhin: no hay 1-ciclos no triviales | Steiner (1977); formalización nuestra |
 | `collatz_iff_terminates(All)` | Collatz ⇔ el juego de 11 reglas termina | De YAH; la formalización es nuestra |
 | `termIn_without`, `farkas_convergent` | los certificados de YAH son correctos | Primera verificación formal que encontramos; hallamos un hueco en §4.2 |
 | `not_relSN_d1`, `not_relSN_d0` | en los vecinos 3x − 1 y 3x − 3 no se saca ninguna regla | Filtro propio |

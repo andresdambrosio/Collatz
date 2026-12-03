@@ -14,5 +14,6 @@ import Collatz.Conway
 import Collatz.KurtzSimon
 import Collatz.MixedPoint
 import Collatz.EliahouBounds
+import Collatz.Steiner
 import Collatz.Forced.Certs
 import Collatz.Main

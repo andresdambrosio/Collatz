@@ -317,3 +317,20 @@ forzadas en Lean, 6 no las evita ningún ciclo racional positivo (usan el signo;
 ciclo de 3x+d (usan la integralidad, vía los pins). (3) Para divergencia la integralidad no entra: un argumento armado
 con el catálogo probaría lo mismo para todo 3x+d. (4) Para ciclos, `scripts/host_S_mod_D.py`: S mod p (p | 2^A − 3^k)
 es casi uniforme y el residuo 0 está sobrerrepresentado (rotaciones de ciclos de 3x + D/p): ningún invariante local.
+
+## Ronda 16: cuatro direcciones en paralelo (2026-12-02)
+1. **Rigidez de palabras de ciclo** (`Ideas/rigidez_ciclos.md`): Fernández–Ibáñez (2026) prueban que la palabra de
+   Christoffel es el único máximo del mínimo del ciclo; pero los casi-máximos tienen entropía positiva
+   (≈ 0,979(1−θ) bits por paso impar para x_min ≥ θ·máx). Con k = 72 057 431 991 (el primer k donde el máximo supera
+   2⁷¹, que coincide con nuestra cota condicional en Lean) sobreviven ≳ 2^(1,7·10¹⁰) palabras. **Barrera**: el tamaño no
+   fija S.
+2. **Antihydra** (`Ideas/antihydra.md`): hₙ = ⌈K(3/2)ⁿ⌉ es impar ⟺ {ξ(3/2)ⁿ} ∈ [0,1/2) (ξ = K/2): la ventana de Mahler,
+   pero la parada depende de la frecuencia de visitas, no de quedarse adentro. FLP, Lu–Zheng, Dubickas no dicen nada.
+   Reproducido hasta 2³¹ pasos. Seis pruebas de aceptación para herramientas puntuales.
+3. **Filtro de ideas** (`scripts/idea_filter/`, `Ideas/filtro_ideas.md`): adversarios concretos (sombras de −1, −5, −17,
+   punto mixto, 5x+1, ciclos de 3x+d, C_2/C_4, ciclos racionales al azar) y criterios F1–F7 con fuente. Hecho clave: toda
+   palabra periódica con 2^A > 3^k es un ciclo racional positivo, así que un argumento de ciclos sin integralidad no
+   excluye nada. 47 ideas: 21 descartadas, 24 ya probadas, 2 sobrevivientes débiles (bloques paradójicos de
+   Rozier–Terracol, vistos como sombras enteras debajo de ciclos racionales; certificados con pesos y marcadores de fin).
+4. **Steiner en Lean** (`Collatz/Steiner.lean`): no hay 1-ciclos no triviales, condicional a la cota de Rhin como hipótesis
+   explícita; incondicional para k ≤ 240.

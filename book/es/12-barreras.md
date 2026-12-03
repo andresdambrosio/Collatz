@@ -6,7 +6,7 @@
 ## La idea
 
 Los capítulos anteriores fueron, casi todos, sobre verificar lo que ya se sabía. Este cuenta el **laboratorio**:
-quince rondas de intentos propios de acercarse a la prueba, todos fallidos, y lo que aprendimos de por qué fallan.
+dieciséis rondas de intentos propios de acercarse a la prueba, todos fallidos, y lo que aprendimos de por qué fallan.
 Una barrera bien entendida le ahorra trabajo al próximo que lo intente.
 
 El protocolo de cada ronda fue siempre el mismo:
@@ -134,6 +134,12 @@ Catalogamos lo que cumpliría un contraejemplo y buscamos pares de propiedades q
 propiedades sobre la palabra de paridades nunca chocan (en ℤ₂ toda palabra es posible). De las 25 clases forzadas en
 Lean, 6 sólo usan el signo y 19 usan que el número es entero: las evita algún ciclo de $3x+d$. Para ciclos, $S$ módulo
 los primos de $2^A - 3^k$ se reparte uniforme: no hay obstrucción local a que $2^A - 3^k$ divida a $S$.
+
+## Ronda 16: cuatro frentes a la vez
+
+**[Experimento]** Cerca del máximo, las palabras de un ciclo no son rígidas: el tamaño no fija $S$. Antihydra quedó como
+banco de prueba para herramientas "de una órbita". Un filtro automático con todos los contraejemplos del laboratorio
+descartó 45 de 47 ideas. **[Lean]** Steiner: no hay 1-ciclos, condicional a una cota de Rhin.
 
 ## La síntesis
 

@@ -167,6 +167,16 @@ $10^{-26}$ por la serie de $\log(1 - x)$ en $x = 1/4$ y $x = 1/9$. Así cualquie
 números. Con la verificación hasta $2^{71}$ de Barina (2025) **como hipótesis explícita**, sale que todo ciclo tiene al
 menos 72 057 431 991 pasos impares (`cycle_period_ge_of_verified_2_71`).
 
+### Steiner: no hay ciclos de una sola subida
+
+> Código: `Collatz/Steiner.lean`.
+
+Un **1-ciclo** sube $k$ veces seguidas (pasos impares) y después baja $l$ veces seguidas. Steiner (1977) probó que el
+único es el trivial. La cuenta lleva a la ecuación de Davison $(2^{k+l} - 3^k)\,h = 2^l - 1$, que obliga a
+$3^k < 2^{k+l} < 3^k + 2^l$: una aproximación demasiado buena de $\log_2 3$. **[Lean]** Con una cota de Rhin (1987)
+para $|u_1 \log 2 - u_2 \log 3|$ como **hipótesis explícita** sale $k \le 240$, y un chequeo finito en el kernel cierra
+el resto (`Steiner.no_one_cycle`). Para $k \le 240$ es incondicional.
+
 ### Una lección sobre la memoria
 
 La primera versión de este cálculo colgó la computadora varias veces. El kernel guarda todos los resultados

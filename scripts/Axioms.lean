@@ -93,3 +93,5 @@ import Collatz
 #print axioms Collatz.syracuse_cycle_ge_of_farey
 #print axioms Collatz.syracuse_cycle_length_ge_15601_farey
 #print axioms cycle_period_ge_of_verified_2_71
+#print axioms Steiner.no_one_cycle
+#print axioms Steiner.no_one_cycle_of_small

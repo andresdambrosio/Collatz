@@ -149,6 +149,15 @@ Crecimiento máximo de la cabeza ⌈3t/2⌉ (k = 2, 3), vida máxima ~3,4 L (Col
 cabeza. Probar "C_3 no diverge" pide la misma pared (cabeza contra paridades). Ver `Ideas/acarreos.md`, ronda 13.
 - [ ] (opcional) Probar G(t) ≤ ⌈3t/2⌉ para todo t con un certificado de ventana finita y verificarlo en Lean
 
+### Contexto — Ronda 16: cuatro direcciones en paralelo (2026-12-02)
+- [x] Rigidez de palabras de ciclo (`Ideas/rigidez_ciclos.md`): **no hay**; casi-máximos tienen entropía positiva. Barrera.
+- [x] Antihydra como banco de prueba (`Ideas/antihydra.md`): hₙ impar ⟺ {ξ(3/2)ⁿ} ∈ [0,1/2); FLP y parientes no dicen nada; 6 pruebas de aceptación.
+- [x] Filtro de ideas (`scripts/idea_filter/`, `Ideas/filtro_ideas.md`): 47 ideas, 2 sobrevivientes débiles.
+- [x] Steiner en Lean (`Collatz/Steiner.lean`): sin 1-ciclos, condicional a la cota de Rhin; incondicional para k ≤ 240.
+- [ ] Sobreviviente 1: bloques paradójicos (Rozier–Terracol) = sombras enteras debajo de ciclos racionales; enumerar tipos hasta (65,103)
+- [ ] Sobreviviente 2: control positivo de certificados con pesos y marcadores de fin sobre 𝔽₂[x] y Farkas
+- [ ] (opcional) 2-ciclos (Simons 2005) con la misma hipótesis `RhinBound`
+
 ## Laboratorio de ideas (desde 2026-11-23)
 Cinco rondas documentadas en `Ideas/LAB.md`: minería de literatura, catálogo de Chang (29 paradigmas),
 etiquetado semántico + matrices (`scripts/labelled_*.py`), obstrucción de logaritmo discreto (colapsa en
