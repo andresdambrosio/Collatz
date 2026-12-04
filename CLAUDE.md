@@ -22,9 +22,21 @@ Proyecto Lake (Lean `v4.33.1` + Mathlib) para formalizar la conjetura de Collatz
   `syracuse_cycle_ge_of_farey`; certificados de `scripts/eliahou_cert.py`, cotas de `log 2`/`log 3` por la serie de
   `log(1-x)` a 10⁻²⁶). Instancias: 15 601 sin la tabla (`syracuse_cycle_length_ge_15601_farey`) y, **condicional** a
   la hipótesis explícita "todo n < 2^71 llega a 1" (Barina), `cycle_period_ge_of_verified_2_71`: período ≥ 72 057 431 991.
+- `Collatz/CycleBound32.lean` + `CycleBound32Period.lean`: `cycle_period_ge_79335` (descenso de los impares < 2^32 con
+  **`native_decide`**: axioma extra `residues_2_32._native...`; ~30 min y ~5,7 GB al compilar, no correrlo en paralelo con
+  otros builds pesados). La cota de kernel sigue siendo 15 601.
+- `Collatz/CycleBound34.lean` + `CycleBound34/Part0–3` + `CycleBound34Period.lean`: `cycle_period_ge_190537` (descenso < 2^34
+  con `native_decide`, cuatro partes encadenadas, **~3,9 h** y ~5,7 GB desde cero).
 - `Collatz/Steiner.lean` (namespace `Steiner`): no hay 1-ciclos no triviales (Steiner 1977), `no_one_cycle`, **condicional** a
   la cota de Rhin (1987) como hipótesis explícita `RhinBound H₀` (H₀ ≤ 241; umbral exacto de Rhin no verificado en la
   fuente original). Incondicional para k ≤ 240 (`no_one_cycle_of_small`, `decide +kernel` ~1 GB). Nota: `Ideas/steiner.md`.
+- `Collatz/Terras.lean` (namespace `TerrasDensity`): teorema de Terras, `tendsto_nonDesc` (los `n < N` que nunca bajan de sí
+  mismos son o(N)); prueba por conteo con pesos y Chernoff con 3⁵ < 2⁸. `Collatz/TerrasBridge.lean`: `collatz_of_all_desc`.
+- `Collatz/TwoCycle.lean` (namespace `Collatz.TwoCycle`): no hay 2-ciclos (`no_two_cycle`), **condicional** a `Steiner.RhinBound`
+  (H₀ ≤ 1000). Prueba elemental nuestra: `key_ineq` (D(2^K − 3^{k₁}) ≤ 3^{2k₁+k₂}) + `K ≥ 15601` + Rhin; sin cómputo finito.
+- `Collatz/RunCycle.lean` (namespace `Collatz.RunCycle`): ciclos como listas de tramos (`RunsFrom`), `cycle_eq`, `prod_eq`
+  (identidad por tramos) y `criterion` (condición necesaria para todo ciclo, condicional a Rhin).
+- `scripts/mcycle_runs_check.py`: identidad por tramos y cotas de `Ideas/ciclos_por_tramos.md` sobre ciclos de 3x+d.
 - `Collatz/Paradoxical.lean` (ronda 17, namespace `Paradoxical`): sándwich por bloques (`two_pow_mul_le`,
   `exists_small_of_paradoxical`). Cómputo asociado: `scripts/paradoxical_all.c` (todos los paradójicos con n ≤ N) y
   `scripts/paradoxical_exact.py` (por tipo, ramificación y poda). Nota: `Ideas/paradojicos.md`.

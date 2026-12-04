@@ -156,12 +156,23 @@ cabeza. Probar "C_3 no diverge" pide la misma pared (cabeza contra paridades). V
 - [x] Steiner en Lean (`Collatz/Steiner.lean`): sin 1-ciclos, condicional a la cota de Rhin; incondicional para k ≤ 240.
 - [x] Sobreviviente 1: bloques paradójicos → ronda 17 (abajo), cerrada
 - [ ] Sobreviviente 2: control positivo de certificados con pesos y marcadores de fin sobre 𝔽₂[x] y Farkas
-- [ ] (opcional) 2-ciclos (Simons 2005) con la misma hipótesis `RhinBound`
+- [x] 2-ciclos (Simons 2005) con `RhinBound`: `Collatz/TwoCycle.lean`, prueba elemental (sin la maquinaria de Simons)
+- [x] m-ciclos por tramos (`Ideas/ciclos_por_tramos.md`, `scripts/mcycle_runs_check.py`): todo ciclo tiene ≥ 2 tramos impares de largo O(log K) (con Rhin); criterio en Lean (`RunCycle.criterion`), condicional a Rhin; débil
 
 ### Contexto — Ronda 17: bloques paradójicos (2026-12-03) — cerrada
 - [x] Sándwich por bloques en Lean (`Collatz/Paradoxical.lean`, `exists_small_of_paradoxical`): un bloque paradójico pasa por un impar < C_{jk} ≈ j/(3δ ln 2)
 - [x] Clasificación completa para j ≤ 970 de cualquier largo (`scripts/paradoxical_all.c`, N = 1,4·10⁹): exactamente los 593, n ≤ 4614; 588 pasan por la órbita de 27
 - [x] Finitud de paradójicos: entre "no hay ciclos" y "Collatz + tiempos O(log) + excursiones polinomiales". Sin mecanismo nuevo (`Ideas/paradojicos.md`)
+
+### Contexto — Terras en Lean (2026-12-04)
+- [x] `TerrasDensity.tendsto_nonDesc` (densidad 0 de los que no descienden) y `collatz_of_all_desc` (todo n > 1 desciende ⇒ Collatz)
+- [x] Versión cuantitativa `nonDesc_pow_le`: entre los n < 256^k, a lo sumo 4·250^k no descienden (O(N^0,9957))
+- [x] Tipo Korec/Allouche `korec_count`: entre los n < 512^m, a lo sumo 484,3^m no caen a ≤ 2·243^m (≈ n^0,8805) en 9m pasos
+- [x] Korec paramétrico `korec_count_gen` + instancia `tendsto_korec_51_100`: casi todo n < 2^{100m} cae a ≤ 2·3^{51m} ≈ n^0,8083
+- [x] Korec exacto `tendsto_korec t`: casi todo n < 2^{2tm} cae a ≤ 2·3^{(t+1)m} ≈ n^{(1+1/t) log₄3} (Chernoff de la familia por Bernoulli)
+- [ ] Tao (2019): fuera de alcance razonable
+- [x] Ciclos ≥ 79 335 (`cycle_period_ge_79335`, descenso < 2^32 con `native_decide`). 
+- [x] Ciclos ≥ 190 537 (`cycle_period_ge_190537`, descenso < 2^34, ~3,9 h). Siguiente salto útil: 2^40 → 10 781 274 (64× más: inviable así)
 
 ## Laboratorio de ideas (desde 2026-11-23)
 Cinco rondas documentadas en `Ideas/LAB.md`: minería de literatura, catálogo de Chang (29 paradigmas),

@@ -97,3 +97,16 @@ import Collatz
 #print axioms Steiner.no_one_cycle_of_small
 #print axioms Paradoxical.two_pow_mul_le
 #print axioms Paradoxical.exists_small_of_paradoxical
+#print axioms TerrasDensity.tendsto_nonDesc
+#print axioms TerrasDensity.card_bad_mul_le
+#print axioms TerrasDensity.nonDesc_pow_le
+#print axioms TerrasDensity.korec_count
+#print axioms TerrasDensity.tendsto_korec_51_100
+#print axioms TerrasDensity.tendsto_korec
+#print axioms cycle_period_ge_79335
+#print axioms cycle_period_ge_190537
+#print axioms Collatz.TwoCycle.no_two_cycle
+#print axioms Collatz.RunCycle.criterion
+#print axioms Collatz.RunCycle.cycle_eq
+#print axioms Collatz.RunCycle.prod_eq
+#print axioms TerrasDensity.collatz_of_all_desc

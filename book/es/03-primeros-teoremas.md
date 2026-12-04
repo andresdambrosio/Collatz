@@ -68,7 +68,12 @@ para todo $q$.
 |---|---|---|---|---|---|---|---|---|
 | clases que bajan | 50 % | 62,5 % | 75 % | 84,4 % | 92,2 % | 93,7 % | 96,8 % | 97,4 % |
 
-**[Literatura]** Terras probó que esa proporción tiende a 100 %. Pero siempre queda alguna clase rebelde, y la
+**[Lean]** Terras probó que esa proporción tiende a 100 %, y lo probamos en Lean (`Collatz/Terras.lean`,
+`TerrasDensity.tendsto_nonDesc`: la proporción de $n < N$ que nunca bajan tiende a 0). La idea de la prueba es contar con
+pesos: un resto que no baja en $k$ pasos tiene $3^j \ge 2^k$, o sea al menos $5k/8$ pasos impares (porque
+$3^5 < 2^8$), y esos restos son una fracción a lo sumo $0{,}976^k$. Con la misma técnica también probamos el teorema de Korec (1994):
+para todo $\varepsilon > 0$, casi todo $n$ llega a un valor menor que $n^{\log_4 3 + \varepsilon} \approx n^{0{,}7925}$
+(`TerrasDensity.tendsto_korec`). Pero siempre queda alguna clase rebelde, y la
 peor es la de los números $2^k - 1$, que en binario son `111…1`. Con la versión acelerada:
 
 $$2^k - 1 \;\to\; 3 \cdot 2^{k-1} - 1 \;\to\; 3^2 \cdot 2^{k-2} - 1 \;\to\; \cdots \;\to\; 3^k - 1,$$

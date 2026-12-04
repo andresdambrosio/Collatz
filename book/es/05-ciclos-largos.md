@@ -143,6 +143,12 @@ Está enunciado con las definiciones de la raíz (el `iter` y el `InTrivialCycle
 puede leer sin saber nada de Syracuse. El puente `cycle_period_ge_of` (en `Bridge.lean`) traduce la cota para
 Syracuse (pasos impares) a una cota para el período de $T$, que es todavía mayor.
 
+**[Lean, con `native_decide`]** Verificando que todo impar $1 < n < 2^{32}$ baja (criba mod $2^{20}$ y unos
+$1{,}1 \cdot 10^8$ números chequeados uno por uno), la misma cuenta da `cycle_period_ge_79335`: **al menos 79 335 pasos
+impares**. El chequeo lo hace código compilado (`native_decide`), no el kernel, así que el teorema depende de un axioma
+más: confía en el compilador. Con $2^{34}$ (unas 4 horas de cómputo) sube a **190 537**
+(`cycle_period_ge_190537`), con la misma salvedad. Por eso la cota "de kernel" sigue siendo 15 601.
+
 ### Sin tabla: el lema de la mediante
 
 > Código: `Collatz/Eliahou.lean`, `Collatz/EliahouBounds.lean`, `scripts/eliahou_cert.py`.
@@ -176,6 +182,24 @@ Un **1-ciclo** sube $k$ veces seguidas (pasos impares) y después baja $l$ veces
 $3^k < 2^{k+l} < 3^k + 2^l$: una aproximación demasiado buena de $\log_2 3$. **[Lean]** Con una cota de Rhin (1987)
 para $|u_1 \log 2 - u_2 \log 3|$ como **hipótesis explícita** sale $k \le 240$, y un chequeo finito en el kernel cierra
 el resto (`Steiner.no_one_cycle`). Para $k \le 240$ es incondicional.
+
+### Dos subidas: tampoco (Simons, con una prueba nuestra)
+
+> Código: `Collatz/TwoCycle.lean`.
+
+**[Lean, condicional a Rhin]** `TwoCycle.no_two_cycle`: no hay ciclos con exactamente dos rachas de pasos impares y
+dos de pares. Simons lo probó en 2005; la prueba que formalizamos es elemental y la armamos acá, sin acceso a los papers (Simons
+publicó en 2007 una "prueba simple" que no pudimos leer; la nuestra puede coincidir con ella). La idea:
+
+- Cada racha impar de largo $k$ que empieza en $n$ multiplica el producto $\prod (1 + 1/(3x))$ por exactamente
+  $1 + (1 - (2/3)^k)/n$.
+- Con las dos ecuaciones de las rachas (como la de Davison) se ve que el inicio $n_1$ de la racha más corta es
+  enorme: $n_1 \ge 1/E$, con $E = 2^{K+L}/3^K - 1$. Y el otro inicio cumple $n_2 \ge 2^{k_2} - 1$.
+- Juntando: $E \le 3^{k_1}/(2^K - 3^{k_1}) \lesssim (3/4)^{K/2}$, exponencialmente chico en la cantidad $K$ de
+  pasos impares.
+- La cota de Rhin dice que $E$ no puede ser tan chico salvo para $K$ chico, y ya sabemos que $K \ge 15\,601$.
+
+Como en Steiner, la cota de Rhin entra como hipótesis explícita (no verificamos el umbral exacto en la fuente).
 
 ### Una lección sobre la memoria
 

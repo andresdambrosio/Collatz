@@ -193,6 +193,21 @@ Uno puede seguir partiendo en casos: mirar el resto módulo 8, módulo 16, módu
 las clases de restos baja en una cantidad fija de pasos, **para todos los números de esa clase a la vez**
 (Terras, 1976). Pero siempre queda alguna clase rebelde.
 
+**Terras, probado en Lean** (`Collatz/Terras.lean`, `TerrasDensity.tendsto_nonDesc`): la proporción de los $n < N$ que
+nunca bajan de sí mismos tiende a 0. La prueba es corta y no necesita la biyección completa de Terras. (1) $n$ y
+$n + 2^k m$ hacen lo mismo durante $k$ pasos, salvo un desfase $3^j 2^{k-i} m$. (2) Sumando con pesos sobre los
+$2^k$ restos, $\sum_r a^{j(r)} b^{k-j(r)} = (a+b)^k$: al duplicar el módulo, $r$ y $r+2^k$ coinciden $k$ pasos y
+difieren en la paridad del siguiente. (3) Un resto "malo" (que no baja por el factor $3^j/2^k$) tiene $3^j \ge 2^k$, o
+sea $8j \ge 5k$ porque $3^5 < 2^8$. Con $a = 11^8$, $b = 10^8$ eso da a lo sumo $(0{,}976 \cdot 2)^k$ restos malos:
+una fracción $0{,}976^k \to 0$. (4) Los demás números de una clase buena bajan, salvo finitos. Además
+`collatz_of_all_desc`: si todo $n > 1$ baja, vale Collatz. Así que **el conjunto de contraejemplos posibles tiene
+densidad 0, y la conjetura es que esté vacío.** La misma cuenta da una cota explícita (`nonDesc_pow_le`): entre
+los $n < 256^k$, a lo sumo $4 \cdot 250^k$ no bajan, o sea $O(N^{0{,}9957})$. Y con la invariante $2^k T^k(n) \le 3^j (n + 2^k)$ sale un resultado del tipo
+de Korec/Allouche (`korec_count`): entre los $n < 512^m$, todos salvo a lo sumo $484{,}3^m$ llegan en $9m$ pasos a un
+valor $\le 2 \cdot 243^m \approx n^{0{,}8805}$. La versión paramétrica (`korec_count_gen`, `tendsto_korec_51_100`) baja el
+exponente a $0{,}51 \log_2 3 \approx 0{,}808$, cerca del $\log_4 3 \approx 0{,}7925$ de Korec (1994), y la familia `tendsto_korec t` da el exponente de Korec
+exacto: $(1 + 1/t)\log_4 3$ para todo $t \ge 2$, o sea $\log_4 3 + \varepsilon$ para todo $\varepsilon > 0$.
+
 La peor es la de los números $2^k - 1$ (en binario, `111…1`). Con la versión acelerada, `n = 2^k − 1` hace
 
 $$2^k - 1 \;\to\; 3\cdot 2^{k-1} - 1 \;\to\; 3^2\cdot 2^{k-2} - 1 \;\to\; \cdots \;\to\; 3^k - 1,$$
@@ -1115,6 +1130,16 @@ los 593** que encontraron Rozier y Terracol. Y casi todos (588) pasan por la ór
 sean finitos en general implicaría que no hay ciclos, y se deduce de Collatz con tiempos de parada logarítmicos; no
 aporta un mecanismo nuevo.
 
+**Después de la ronda 17: no hay 2-ciclos.** Simons (2005) probó que no hay ciclos con exactamente dos subidas y dos
+bajadas, con formas lineales en logaritmos y una cuenta con convergentes de $\log_2 3$. Armamos una prueba más corta (sin
+acceso a los papers: Simons publicó en 2007 una "prueba simple" que no pudimos leer, así que la nuestra puede
+coincidir con ella), y la formalizamos (`TwoCycle.no_two_cycle`). Cada subida de largo $k$ que arranca en $n$ aporta al producto
+$\prod(1 + 1/(3x))$ exactamente el factor $1 + (1 - (2/3)^k)/n$. Las ecuaciones de las dos subidas obligan a que el
+arranque de la subida más corta sea enorme ($n_1 \ge 1/E$, con $E = 2^{K+L}/3^K - 1$). De ahí
+$E \lesssim (3/4)^{K/2}$, y eso choca con la cota de Rhin, porque ya sabemos que $K \ge 15\,601$. Igual que en Steiner,
+la cota de Rhin es una hipótesis explícita. El truco no se generaliza tal cual a tres o más subidas: ahí el arranque de
+una subida puede ser chico.
+
 ## Capítulo 15. Balance honesto
 
 ### Lo que está verificado en Lean (nuestro trabajo)
@@ -1124,8 +1149,13 @@ aporta un mecanismo nuevo.
 | `collatz_iff` | Collatz ⇔ sin ciclos y sin divergencia | Clásico; la verificación es nuestra |
 | `collatz_of_descent` | alcanza con que todo `n > 1` baje | Clásico |
 | `cycle_period_ge_15601` | ciclos con ≥ 15 601 pasos impares | Método de Eliahou; la verificación formal completa es nuestra |
+| `cycle_period_ge_79335` | ciclos con ≥ 79 335 pasos impares (descenso hasta 2³² con `native_decide`: confía en el compilador) | Método de Eliahou; verificación nuestra |
+| `cycle_period_ge_190537` | ciclos con ≥ 190 537 pasos impares (descenso hasta 2³⁴ con `native_decide`) | Método de Eliahou; verificación nuestra |
 | `cycle_period_ge_of_verified_2_71` | condicional a la verificación hasta 2⁷¹: ciclos con ≥ 72 057 431 991 pasos impares | Eliahou por vecinos de Farey, sin tabla |
 | `Steiner.no_one_cycle` | condicional a la cota de Rhin: no hay 1-ciclos no triviales | Steiner (1977); formalización nuestra |
+| `TerrasDensity.tendsto_nonDesc` | Terras (1976): los que nunca bajan de sí mismos tienen densidad 0 | Terras/Everett; formalización nuestra |
+| `RunCycle.criterion` | condicional a Rhin: condición necesaria para todo ciclo según los largos de sus tramos impares | nuestro |
+| `TwoCycle.no_two_cycle` | condicional a la cota de Rhin: no hay 2-ciclos no triviales | Simons (2005); prueba elemental derivada acá (puede coincidir con Simons 2007) y formalización nuestra |
 | `Paradoxical.exists_small_of_paradoxical` | un tramo paradójico pasa por un impar chico y termina en su órbita | argumento de Eliahou aplicado a tramos; probablemente conocido |
 | `collatz_iff_terminates(All)` | Collatz ⇔ el juego de 11 reglas termina | De YAH; la formalización es nuestra |
 | `termIn_without`, `farkas_convergent` | los certificados de YAH son correctos | Primera verificación formal que encontramos; hallamos un hueco en §4.2 |

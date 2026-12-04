@@ -16,5 +16,12 @@ import Collatz.MixedPoint
 import Collatz.EliahouBounds
 import Collatz.Steiner
 import Collatz.Paradoxical
+import Collatz.Terras
+import Collatz.TerrasBridge
+import Collatz.CycleBound32
+import Collatz.CycleBound32Period
+import Collatz.CycleBound34Period
+import Collatz.TwoCycle
+import Collatz.RunCycle
 import Collatz.Forced.Certs
 import Collatz.Main
