@@ -25,6 +25,9 @@ Proyecto Lake (Lean `v4.33.1` + Mathlib) para formalizar la conjetura de Collatz
 - `Collatz/Steiner.lean` (namespace `Steiner`): no hay 1-ciclos no triviales (Steiner 1977), `no_one_cycle`, **condicional** a
   la cota de Rhin (1987) como hipótesis explícita `RhinBound H₀` (H₀ ≤ 241; umbral exacto de Rhin no verificado en la
   fuente original). Incondicional para k ≤ 240 (`no_one_cycle_of_small`, `decide +kernel` ~1 GB). Nota: `Ideas/steiner.md`.
+- `Collatz/Paradoxical.lean` (ronda 17, namespace `Paradoxical`): sándwich por bloques (`two_pow_mul_le`,
+  `exists_small_of_paradoxical`). Cómputo asociado: `scripts/paradoxical_all.c` (todos los paradójicos con n ≤ N) y
+  `scripts/paradoxical_exact.py` (por tipo, ramificación y poda). Nota: `Ideas/paradojicos.md`.
 - Ronda 16: `scripts/idea_filter/` (filtro de ideas: adversarios + criterios F1–F7; `python3 -m scripts.idea_filter`),
   `scripts/cycle_word_rigidity.py`, `scripts/antihydra.py` (usa gmpy2: `pip install --user gmpy2`), `scripts/paradoxical_enum.py`.
   Notas: `Ideas/filtro_ideas.md`, `Ideas/rigidez_ciclos.md`, `Ideas/antihydra.md`.

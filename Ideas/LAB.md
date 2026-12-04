@@ -334,3 +334,13 @@ es casi uniforme y el residuo 0 está sobrerrepresentado (rotaciones de ciclos d
    Rozier–Terracol, vistos como sombras enteras debajo de ciclos racionales; certificados con pesos y marcadores de fin).
 4. **Steiner en Lean** (`Collatz/Steiner.lean`): no hay 1-ciclos no triviales, condicional a la cota de Rhin como hipótesis
    explícita; incondicional para k ≤ 240.
+
+## Ronda 17: bloques paradójicos de Rozier–Terracol (2026-12-03) — cerrada
+Sobreviviente 1 del filtro. Detalle en `Ideas/paradojicos.md`. (1) **Sándwich por bloques**, en Lean
+(`Collatz/Paradoxical.lean`): si 3^j < 2^k y T^k(n) ≥ n, algún impar del bloque es < C_{jk} = 1/(3(2^{δ/j} − 1)) ≈
+j/(3δ ln 2), y n ≤ T^k(n) está en la órbita de ese impar. (2) Con eso, fuerza bruta en C hasta 1,4·10⁹
+(`scripts/paradoxical_all.c`): **todo paradójico con j ≤ 970, de cualquier largo, es uno de los 593 de Rozier–Terracol**
+(7 tipos, n ≤ 4614, k ≤ 92). (3) 588 de los 593 pasan por la órbita de 27; los otros 5 son el tipo (5,8) junto a 7. El
+modelo de residuo uniforme falla por tipo (37 esperados contra 231). (4) La finitud de los paradójicos queda entre "no hay
+ciclos" y "Collatz con tiempos O(log n) y excursiones polinomiales": cuenta visitas a números chicos, y para tipos largos
+es la pregunta de ciclos con la barrera de Dirichlet. Cerrada, sin vía nueva.

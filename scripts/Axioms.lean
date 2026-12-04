@@ -95,3 +95,5 @@ import Collatz
 #print axioms cycle_period_ge_of_verified_2_71
 #print axioms Steiner.no_one_cycle
 #print axioms Steiner.no_one_cycle_of_small
+#print axioms Paradoxical.two_pow_mul_le
+#print axioms Paradoxical.exists_small_of_paradoxical

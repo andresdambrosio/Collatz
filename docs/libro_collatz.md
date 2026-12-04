@@ -1103,6 +1103,18 @@ anteriores (sombras de ciclos negativos, el punto mixto, $5x+1$, ciclos de $3x+d
 dos, débiles. (4) En Lean, el teorema de Steiner (1977): no hay "1-ciclos", ciclos con una sola subida y una sola bajada,
 suponiendo como hipótesis explícita una cota de Rhin (1987) sobre $|a \log 2 - b \log 3|$.
 
+**Ronda 17: los bloques paradójicos.** Rozier y Terracol llaman *paradójico* a un tramo de $k$ pasos con $j$ impares en
+el que $3^j < 2^k$ (el factor multiplicativo achica) y sin embargo la órbita termina más arriba de donde empezó. Lo
+permite el $+1$ de cada paso impar, que sólo pesa cuando los números son chicos. Lo hicimos preciso con el mismo
+argumento de Eliahou que se usa para ciclos, ahora para un tramo: $T^k(n)/n = (3^j/2^k)\prod(1 + 1/(3y_i))$, así que en
+un tramo paradójico **algún impar $y_i$ tiene que ser chico**, a lo sumo $\approx j/(3\delta \ln 2)$ con
+$\delta = k - j\log_2 3$, y el final del tramo queda en la órbita de ese número chico (probado en Lean,
+`Paradoxical.exists_small_of_paradoxical`). Eso convierte la búsqueda en finita para cada tipo: recorriendo en C todos
+los $n \le 1{,}4\cdot 10^9$ vimos que **todo tramo paradójico con a lo sumo 970 impares, de cualquier largo, es uno de
+los 593** que encontraron Rozier y Terracol. Y casi todos (588) pasan por la órbita del famoso 27: son su sombra. Que
+sean finitos en general implicaría que no hay ciclos, y se deduce de Collatz con tiempos de parada logarítmicos; no
+aporta un mecanismo nuevo.
+
 ## Capítulo 15. Balance honesto
 
 ### Lo que está verificado en Lean (nuestro trabajo)
@@ -1114,6 +1126,7 @@ suponiendo como hipótesis explícita una cota de Rhin (1987) sobre $|a \log 2 -
 | `cycle_period_ge_15601` | ciclos con ≥ 15 601 pasos impares | Método de Eliahou; la verificación formal completa es nuestra |
 | `cycle_period_ge_of_verified_2_71` | condicional a la verificación hasta 2⁷¹: ciclos con ≥ 72 057 431 991 pasos impares | Eliahou por vecinos de Farey, sin tabla |
 | `Steiner.no_one_cycle` | condicional a la cota de Rhin: no hay 1-ciclos no triviales | Steiner (1977); formalización nuestra |
+| `Paradoxical.exists_small_of_paradoxical` | un tramo paradójico pasa por un impar chico y termina en su órbita | argumento de Eliahou aplicado a tramos; probablemente conocido |
 | `collatz_iff_terminates(All)` | Collatz ⇔ el juego de 11 reglas termina | De YAH; la formalización es nuestra |
 | `termIn_without`, `farkas_convergent` | los certificados de YAH son correctos | Primera verificación formal que encontramos; hallamos un hueco en §4.2 |
 | `not_relSN_d1`, `not_relSN_d0` | en los vecinos 3x − 1 y 3x − 3 no se saca ninguna regla | Filtro propio |

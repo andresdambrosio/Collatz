@@ -154,9 +154,14 @@ cabeza. Probar "C_3 no diverge" pide la misma pared (cabeza contra paridades). V
 - [x] Antihydra como banco de prueba (`Ideas/antihydra.md`): hₙ impar ⟺ {ξ(3/2)ⁿ} ∈ [0,1/2); FLP y parientes no dicen nada; 6 pruebas de aceptación.
 - [x] Filtro de ideas (`scripts/idea_filter/`, `Ideas/filtro_ideas.md`): 47 ideas, 2 sobrevivientes débiles.
 - [x] Steiner en Lean (`Collatz/Steiner.lean`): sin 1-ciclos, condicional a la cota de Rhin; incondicional para k ≤ 240.
-- [ ] Sobreviviente 1: bloques paradójicos (Rozier–Terracol) = sombras enteras debajo de ciclos racionales; enumerar tipos hasta (65,103)
+- [x] Sobreviviente 1: bloques paradójicos → ronda 17 (abajo), cerrada
 - [ ] Sobreviviente 2: control positivo de certificados con pesos y marcadores de fin sobre 𝔽₂[x] y Farkas
 - [ ] (opcional) 2-ciclos (Simons 2005) con la misma hipótesis `RhinBound`
+
+### Contexto — Ronda 17: bloques paradójicos (2026-12-03) — cerrada
+- [x] Sándwich por bloques en Lean (`Collatz/Paradoxical.lean`, `exists_small_of_paradoxical`): un bloque paradójico pasa por un impar < C_{jk} ≈ j/(3δ ln 2)
+- [x] Clasificación completa para j ≤ 970 de cualquier largo (`scripts/paradoxical_all.c`, N = 1,4·10⁹): exactamente los 593, n ≤ 4614; 588 pasan por la órbita de 27
+- [x] Finitud de paradójicos: entre "no hay ciclos" y "Collatz + tiempos O(log) + excursiones polinomiales". Sin mecanismo nuevo (`Ideas/paradojicos.md`)
 
 ## Laboratorio de ideas (desde 2026-11-23)
 Cinco rondas documentadas en `Ideas/LAB.md`: minería de literatura, catálogo de Chang (29 paradigmas),

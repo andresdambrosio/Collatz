@@ -6,7 +6,7 @@
 ## La idea
 
 Los capítulos anteriores fueron, casi todos, sobre verificar lo que ya se sabía. Este cuenta el **laboratorio**:
-dieciséis rondas de intentos propios de acercarse a la prueba, todos fallidos, y lo que aprendimos de por qué fallan.
+diecisiete rondas de intentos propios de acercarse a la prueba, todos fallidos, y lo que aprendimos de por qué fallan.
 Una barrera bien entendida le ahorra trabajo al próximo que lo intente.
 
 El protocolo de cada ronda fue siempre el mismo:
@@ -140,6 +140,15 @@ los primos de $2^A - 3^k$ se reparte uniforme: no hay obstrucción local a que $
 **[Experimento]** Cerca del máximo, las palabras de un ciclo no son rígidas: el tamaño no fija $S$. Antihydra quedó como
 banco de prueba para herramientas "de una órbita". Un filtro automático con todos los contraejemplos del laboratorio
 descartó 45 de 47 ideas. **[Lean]** Steiner: no hay 1-ciclos, condicional a una cota de Rhin.
+
+## Ronda 17: los tramos paradójicos
+
+Un tramo de $k$ pasos con $j$ impares es **paradójico** si $3^j < 2^k$ pero la órbita termina más arriba
+(Rozier–Terracol). **[Lean]** En un tramo así algún impar es chico: como
+$T^k(n)/n = (3^j/2^k)\prod(1 + 1/(3y_i))$, si todos los $y_i$ fueran grandes el producto no alcanzaría
+(`Paradoxical.exists_small_of_paradoxical`). **[Experimento]** Con esa cota, una búsqueda hasta $1{,}4\cdot 10^9$
+muestra que todo tramo paradójico con a lo sumo 970 impares es uno de los 593 conocidos, y 588 de ellos pasan por la
+órbita de 27. Que haya finitos implicaría que no hay ciclos, así que es al menos igual de difícil.
 
 ## La síntesis
 

@@ -330,6 +330,8 @@ en el scratchpad, no en el repo.
 con ramificación y poda (cortar cuando la cota superior de x_w quede debajo del menor residuo posible), y ajustar el conteo
 contra D = 2^k − 3^j y C(k,j). La pregunta es si sale una desigualdad limpia "paradójico ⇒ D < f(k)" y si se puede probar
 para palabras con muchos picos (donde Baker no alcanza).
+**Resultado (ronda 17, `Ideas/paradojicos.md`): cerrada.** Sándwich por bloques en Lean; clasificación completa para
+j ≤ 970 (los 593, casi todos sobre la órbita de 27); la finitud no aporta mecanismo nuevo.
 **Riesgo honesto:** "no hay paradójicos largos" implica "no hay ciclos", así que es por lo menos tan difícil como los
 ciclos. Su valor es dar un enunciado con tamaño e integralidad juntos que se puede atacar por inducción en k. No es una vía
 que ya se vea abierta.
