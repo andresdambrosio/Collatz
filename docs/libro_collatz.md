@@ -1234,8 +1234,9 @@ todo $t$: el crecimiento es subaditivo y $G(2) = 3$.
 
 El repositorio es público (licencia Apache-2.0) y hay un blog en inglés y español
 ([andresdambrosio.github.io/Collatz](https://andresdambrosio.github.io/Collatz/)). Publicados: la presentación,
-"Collatz como un juego de reescribir palabras", la cota de 15 601 y "No hay un método general" (Conway y
-Kurtz–Simon, 26/11). Los borradores anteriores (el laboratorio, "un
+"Collatz como un juego de reescribir palabras", la cota de 15 601, "No hay un método general" (Conway y
+Kurtz–Simon, 26/11), "Mirar cerca no alcanza" (barrera del punto mixto, 01/12) y "Sin producto no hay fórmula"
+(barrera de Presburger, 04/12). Los borradores anteriores (el laboratorio, "un
 mundo donde Collatz está resuelto" y una página de estado) se descartaron el 25/11. Los nuevos tienen que citar
 rStation y el resultado de densidad positiva (`docs/prior_art_rstation.md`).
 

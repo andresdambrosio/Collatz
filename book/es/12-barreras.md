@@ -150,6 +150,37 @@ $T^k(n)/n = (3^j/2^k)\prod(1 + 1/(3y_i))$, si todos los $y_i$ fueran grandes el 
 muestra que todo tramo paradójico con a lo sumo 970 impares es uno de los 593 conocidos, y 588 de ellos pasan por la
 órbita de 27. Que haya finitos implicaría que no hay ciclos, así que es al menos igual de difícil.
 
+## Ronda 18: Presburger y los marcadores de fin
+
+> Código: `Collatz/Presburger.lean`. Nota: `Ideas/presburger.md`, `Ideas/certificados_marcadores.md`.
+
+**La barrera de Presburger.** Una prueba de terminación clásica es una **función de rango**: una $f : \mathbb{N} \to
+\mathbb{N}$ con $f(T(n)) < f(n)$ para todo $n \ge N$. Si Collatz es cierta, existe (el tiempo de parada sirve).
+**[Lean]** Ninguna puede ser definible en la **aritmética de Presburger** (números naturales con $0$, $1$, $+$ e
+igualdad, sin producto), aunque se le permitan parámetros (`PresburgerBarrier.no_presburger_ranking`).
+
+La prueba tiene tres pasos:
+
+1. **[Literatura, en Mathlib]** Ginsburg y Spanier (1966): un conjunto definible en Presburger es *semilineal*, una
+   unión finita de conjuntos de la forma $a + \mathbb{N} v_1 + \dots + \mathbb{N} v_r$.
+2. Si el conjunto es el gráfico de una función, cada pieza tiene a lo sumo un generador: con dos, se encuentran dos
+   puntos distintos con la misma abscisa. Así que cada pieza es un punto o un **rayo** $a + k v$, y sobre un rayo $f$
+   crece con $k$.
+3. El testigo es la sombra de $-1$ otra vez. Si $P$ es múltiplo de todos los pasos de los rayos y $x_0 = 2PM - 1$,
+   entonces $T(x_0) = 3x_0 + 1$ y $T(T(x_0)) = x_0 + PM$: dos pasos después estamos en el mismo rayo, más arriba, así
+   que $f$ no bajó.
+
+Cubre toda función de rango "lineal por clases de restos", con cualquier módulo. Es la versión fuerte de la pregunta
+que había dejado abierta la ronda 12. No cubre certificados que usen productos, como $\log n$.
+
+**Los marcadores de fin.** La última idea que había pasado el filtro de la ronda 16 eran pesos que leen el número
+**entero**, con las dos puntas marcadas, como los decisores que se usaron para el Busy Beaver. **[Experimento]** Antes
+de buscarlos para Collatz los probamos en un caso resuelto, los polinomios sobre $\mathbb{F}_2$, donde
+$n \mapsto n \oplus 2n \oplus 1$ (sin acarreos) siempre llega a 1. Ni ahí aparece un certificado. La razón es la
+barrera de localidad: $2^d + 1$ tiene sólo dos unos y tarda $2d + 1$ pasos en achicarse, y un peso leído por
+pedacitos no tiene de dónde sacar $d$ unidades para ir gastando. Además, el tiempo de parada de ese caso fácil no
+lo calcula ningún autómata con pesos de tamaño fijo: el rango de su matriz de Hankel crece sin parar. La idea quedó cerrada.
+
 ## La síntesis
 
 > En todas las traducciones que probamos (2-ádica, polinomial, acarreos, analítica, reescritura, dos bases), el
@@ -164,12 +195,15 @@ sombras son indistinguibles de los positivos. Lo que separa a los positivos es s
 
 La escalera $C_k$ y los tests exactos en dos bases no los encontramos en la literatura (búsqueda no exhaustiva).
 Las barreras de signo y de ventanas están probadas en rStation (collatz_3, 32, 40, 66, 98, 208), y la nuestra de
-localidad es parecida. Todo lo de este capítulo es **[Experimento]** salvo `out_injective_below` y la barrera del punto mixto
-(`Mixed.no_bounded_descent`), que son teoremas en Lean.
+localidad es parecida. Todo lo de este capítulo es **[Experimento]** salvo `out_injective_below`, la barrera del punto mixto
+(`Mixed.no_bounded_descent`) y la de Presburger (`PresburgerBarrier.no_presburger_ranking`), que son teoremas en Lean.
+La barrera de Presburger es corta y probablemente folclórica, pero no la encontramos escrita ni formalizada; el
+teorema de Ginsburg–Spanier y su formalización en Mathlib no son nuestros.
 
 ## Ejercicios
 
 1. (Papel) Calculá $5 \mapsto ?$ en $C_2$ y verificá el ciclo falso $3 \to 5 \to 6 \to 3$.
 2. (Papel) Mostrá que $n = 6^K m - 1$ termina en $K$ unos en binario y en $K$ doses en ternario.
-3. (Para pensar) Elegí una idea tuya para probar Collatz y pasala por los filtros: ¿funcionaría para $5n+1$? ¿Y para
+3. (Papel) Verificá que con $x_0 = 2PM - 1$ vale $T(T(x_0)) = x_0 + PM$.
+4. (Para pensar) Elegí una idea tuya para probar Collatz y pasala por los filtros: ¿funcionaría para $5n+1$? ¿Y para
    el ciclo de $-5$?

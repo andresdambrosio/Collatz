@@ -201,6 +201,24 @@ publicó en 2007 una "prueba simple" que no pudimos leer; la nuestra puede coinc
 
 Como en Steiner, la cota de Rhin entra como hipótesis explícita (no verificamos el umbral exacto en la fuente).
 
+### Sin el umbral de Rhin: Laurent
+
+> Código: `Collatz/LaurentCycles.lean`.
+
+La cota de Rhin tiene un umbral $H_0$ que no pudimos verificar en la fuente original. En la ronda 18 la cambiamos por
+una cota de **Laurent (2008)** para formas lineales en dos logaritmos. Es mucho más débil: dice que
+$|u_1 \log 2 - u_2 \log 3|$ no baja de $e^{-28\,(\log u_1)^2}$ (más o menos), en lugar de una potencia de $u_1$. Pero
+vale para **todo** $u_1$, sin umbral.
+
+¿Por qué alcanza algo tan débil? Porque ya sabemos que un ciclo tiene al menos $K \ge 190\,537$ pasos impares. Las
+ecuaciones de los 1- y 2-ciclos piden que $2^{K+L}/3^K - 1$ sea del orden de $(3/4)^{K/2}$, exponencialmente chico en
+$K$, mientras que Laurent sólo permite algo como $e^{-28 (\log K)^2}$. Para $K$ grande, lo exponencial gana: con
+$K \ge 190\,537$ la cuenta cierra. **[Lean, condicional a Laurent]** `Laurent.no_one_cycle` y `Laurent.no_two_cycle`.
+
+**[Literatura]** La cota de Laurent no está demostrada en Lean: es un resultado del método de Baker y entra como
+hipótesis `LaurentBound`. La citamos de segunda mano, de dos papers que transcriben el corolario con constantes un poco
+distintas, y tomamos el peor caso de los dos.
+
 ### Una lección sobre la memoria
 
 La primera versión de este cálculo colgó la computadora varias veces. El kernel guarda todos los resultados
@@ -218,6 +236,8 @@ la memoria.
 - Lo nuestro es la **verificación formal completa en el kernel**, sin hipótesis ni programas externos.
   CollatzForge ya tenía 2301 (con verificación hasta 600 001). El descenso en lugar de la convergencia lo subió a
   15 601.
+- **[Lean]** La combinación de la cota de Laurent con $K \ge 190\,537$ para descartar 1- y 2-ciclos sin
+  umbral es nuestra; los teoremas (Steiner 1977, Simons 2005) no.
 - La cota crece más o menos como $\sqrt{M}$ (con saltos, según los convergentes). Ninguna cantidad de cómputo convierte "muy largo" en "imposible". Para eso
   hace falta una idea.
 

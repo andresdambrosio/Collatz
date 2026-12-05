@@ -123,6 +123,23 @@ traducción **computable** `ι` de programas a funciones afines tal que el progr
 (`∀ y, (c.eval y).Dom`) si y sólo si toda órbita de `ι c` llega a 1. La última línea garantiza que lo que sale es
 una función afín genuina, con coeficientes que dependen sólo del resto.
 
+### El enunciado completo: $\Pi_2$-completo
+
+> Código: `Collatz/KurtzSimonPi2.lean`.
+
+Kurtz y Simon dicen algo más preciso que "no es r.e. ni co-r.e.": el problema es **$\Pi_2$-completo**. Un predicado
+es $\Pi_2$ si se escribe como $\forall y\,\exists z\; R(x, y, z)$ con $R$ primitiva recursiva (forma normal de Kleene).
+"Toda órbita llega a 1" tiene esa forma: para todo $n$ existe un $i$ con $g^i(n) = 1$, y calcular $g^i(n)$ es
+primitivo recursivo. Completo quiere decir que además **todo** predicado $\Pi_2$ se reduce a él con una función
+computable.
+
+```lean
+theorem allReachOne_pi2Complete : Pi2Complete AllReachOne
+```
+
+La prueba: todo $\Pi_2$ se reduce a la totalidad ("el programa $c$ termina con toda entrada"), armando con s-m-n un
+programa que busca el $z$ para cada $y$; y la totalidad se reduce a "toda órbita llega a 1" por `allReachOne_iff_total`.
+
 ## Qué es nuestro y qué no
 
 - **[Literatura]** Los teoremas son de Conway (1972) y de Kurtz y Simon (2007). Existe una formalización en Coq de
@@ -134,8 +151,8 @@ una función afín genuina, con coeficientes que dependen sólo del resto.
   Lagarias la versión publicada "no da pruebas detalladas". La limpieza de la basura dentro del número (pares de
   estados, registros sueltos, la regla $(n+1)/2$) y el bucle externo con $F$ recursiva primitiva los armamos
   nosotros.
-- **[Literatura]** Lo que no formalizamos: la definición de la clase $\Pi_2$ y la prueba de que la totalidad es
-  $\Pi_2$-completa. Mathlib no tiene la jerarquía aritmética.
+- **[Lean]** La $\Pi_2$-completitud (ronda 18). Mathlib no tiene la jerarquía aritmética, así que definimos la clase
+  nosotros (ver abajo).
 
 ## Ejercicios
 
