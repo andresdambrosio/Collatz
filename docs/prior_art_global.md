@@ -62,6 +62,12 @@ exacta o un tamaño no arquimediano sin acarreos. 3x+1 no tiene ninguna, porque 
 - Rozier, "Are the Collatz and abc conjectures related?", Exp. Math. (2025), arXiv:2306.15284.
 - Siegel, tesis (arXiv:2412.02902): correspondencia (p,q)-ádica para ciclos; lo mismo en otro idioma, y él dice que la
   teoría de trascendencia actual no alcanza.
+- Petojević–Tamura, arXiv:2611.39424 (nov. 2026): coalescencia "balanceada" de órbitas para mapas tipo Collatz con bases
+  coprimas ℓ, m; probabilidad de no fundirse ≍ n^{-1/2}, y transferencia de densidad a primos. Probabilístico (vale "casi
+  siempre"): no dice nada sobre una órbita concreta (F3 del filtro). Leído el 04/12 desde un resumen de Grok.
+- Mazur (2026, anunciado en X, formalizado con agentes): fracción positiva de n < X llega a 1 en ≤ 10,46 ln n pasos; es la
+  versión con reloj de M2 (`Collatz/Density.lean`). Refinamientos atribuidos a Kenny Lau / AxiomProver: sin fuente
+  primaria verificada (resumen de Grok, 04/12).
 - Eliahou–Verger-Gaugry, C. R. Math. 363 (2025), arXiv:2504.13716: base 3/2 y Collatz (exposición).
 - Verger-Gaugry, arXiv:2611.14569: "ondas" de una órbita divergente y una ecuación de S-unidades (débil, vale para 5x+1).
 - Dhiman–Pandey, arXiv:2601.12772: la relación de transición no es definible en aritmética de Büchi (confirma la barrera
