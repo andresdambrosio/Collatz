@@ -24,6 +24,7 @@ import Collatz.CycleBound32Period
 import Collatz.CycleBound34Period
 import Collatz.TwoCycle
 import Collatz.LaurentCycles
+import Collatz.ThreeCycle
 import Collatz.Presburger
 import Collatz.RunCycle
 import Collatz.Forced.Certs

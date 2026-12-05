@@ -11,6 +11,7 @@ import Collatz.RunCycle
 import Collatz.MixedPoint
 import Collatz.KurtzSimonPi2
 import Collatz.LaurentCycles
+import Collatz.ThreeCycle
 import Collatz.Presburger
 
 /-!
@@ -33,9 +34,9 @@ que usamos como hipótesis explícita).
 * Con la densidad positiva de predecesores (M2 de ProofAtlas, hipótesis `PredDensity`):
   Collatz ⟺ los que llegan a 1 tienen densidad 1 (`collatz_iff_density_one'`).
 * Ciclos: período ≥ 190 537 (incondicional, `native_decide`), ≥ 72 057 431 991 si todo `n < 2⁷¹` llega
-  a 1 (Barina, cómputo externo); no hay 1-ciclos ni 2-ciclos si vale la cota de Laurent (2008) para dos logaritmos
-  (literatura, sin umbral; `no_one_cycle_laurent`, `no_two_cycle_laurent`) o la de Rhin (1987, con umbral no
-  verificado). `m`-ciclos con `m ≥ 3`: abierto acá.
+  a 1 (Barina, cómputo externo); no hay 1-, 2- ni 3-ciclos si vale la cota de Laurent (2008) para dos logaritmos
+  (literatura, sin umbral; `no_one_cycle_laurent`, `no_two_cycle_laurent`, `no_three_cycle_laurent`) o la de Rhin (1987, con umbral no
+  verificado). `m`-ciclos con `m ≥ 4`: abierto acá (el mismo método daría `m = 4`, ver `ThreeCycle`).
 * Barreras (teoremas sobre los métodos, no sobre la conjetura): descenso de radio fijo
   (`Mixed.no_bounded_descent`), funciones de rango definibles en Presburger (`no_presburger_ranking`) y
   Π₂-completitud de la versión afín general (`Conway.allReachOne_pi2Complete`).
@@ -127,6 +128,11 @@ theorem no_one_cycle_laurent (hL : Laurent) {n k l : ℕ} (H : Steiner.IsOneCycl
 theorem no_two_cycle_laurent (hL : Laurent) {n k₁ l₁ k₂ l₂ : ℕ}
     (H : Collatz.TwoCycle.IsTwoCycle n k₁ l₁ k₂ l₂) (hne : n ≠ 1) : False :=
   Collatz.Laurent.no_two_cycle hL H hne
+
+/-- Con Laurent: no hay 3-ciclos (lema G3, usa `native_decide`: `K ≥ 190 537`). -/
+theorem no_three_cycle_laurent (hL : Laurent) {n k₁ l₁ k₂ l₂ k₃ l₃ : ℕ}
+    (H : Collatz.ThreeCycle.IsThreeCycle n k₁ l₁ k₂ l₂ k₃ l₃) (hne : n ≠ 1) : False :=
+  Collatz.ThreeCycle.no_three_cycle hL H hne
 
 /-! ## Barreras (sobre los métodos) -/
 

@@ -24,6 +24,7 @@
 - G. Rhin, "Approximants de Padé et mesures effectives d'irrationalité", *Séminaire de Théorie des Nombres, Paris 1985–86*, Progr. Math. 71 (1987) 155–164.
 - rStation, papers collatz_3, 32, 40, 66, 98, 208 (2026), [rstation.ai](https://rstation.ai).
 - J. Simons, "On the nonexistence of 2-cycles for the 3x+1 problem", *Math. Comp.* 74 (2005) 1565–1572.
+- J. Simons, B. de Weger, "Theoretical and computational bounds for m-cycles of the 3n+1 problem", *Acta Arith.* 117 (2005) 51–70.
 - R. P. Steiner, "A theorem on the Syracuse problem", *Proc. 7th Manitoba Conf. on Numerical Math.* (1977) 553–559.
 - T. Tao, "Almost all orbits of the Collatz map attain almost bounded values", *Forum Math. Pi* 10 (2022),
   [arXiv:1909.03562](https://arxiv.org/abs/1909.03562).

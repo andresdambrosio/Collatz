@@ -365,3 +365,10 @@ Pedido del usuario: hacer los ocho pendientes de `PLAN.md` en una tanda.
 8. **`Collatz/Frontier.lean`**: atlas de enunciados abiertos (como `def`, sin `sorry`) y reducciones verificadas.
 Balance: tres teoremas de barrera o de fidelidad nuevos en Lean (2, 3, 7), un atlas (8), un cierre (1) y dos
 pendientes que siguen abiertos (4, 5). Nada acerca la prueba; 3 y 4 son lo más cercano a matemática nueva sobre ciclos.
+
+## Ronda 19: el lema G3 (2026-12-04) — probado
+No hay 3-ciclos, condicional a Laurent (`Collatz/ThreeCycle.lean`, `no_three_cycle`). Identidad exacta por tramos +
+integralidad `2^{kᵢ} ∣ nᵢ + 1` + un programa lineal en los logaritmos (α₃ = 0,196 > 0,085; en Lean `lp3`, α = 3/16,
+`linarith` en 27 casos). El mismo método da α₄ = 0,110: los 4-ciclos están al alcance; m ≥ 5 no sin subir K.
+Detalle en `Ideas/ciclos_por_tramos.md`. Literatura: Simons–de Weger (m ≤ 68) y Hercher (m ≤ 91) con Baker y cómputo;
+la prueba elemental de m = 3 no la encontramos (búsqueda no exhaustiva).

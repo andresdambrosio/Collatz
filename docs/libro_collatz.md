@@ -1179,12 +1179,38 @@ forma normal de Kleene, $P(x) \iff \forall y\, \exists z\, R(x,y,z)$ con $R$ pri
 flechas verificadas: las cuatro formas equivalentes de la conjetura, Terras, la densidad, las cotas de ciclos (con sus
 hipótesis a la vista) y las barreras.
 
-**Lo que sigue abierto.** Para ciclos con tres o más subidas no hay análogo de la desigualdad que mató a los 2-ciclos.
-Un sondeo numérico sugiere que existe: con la condición "cada subida de largo $k$ arranca en un número $\ge 2^k - 1$",
-no aparece ningún ciclo racional de tres subidas con $18 \le K \le 40$ ni con $K = 41, 53$. Pero falta la prueba. Y la
+**Lo que sigue abierto.** Para ciclos con tres o más subidas no había análogo de la desigualdad que mató a los
+2-ciclos (lo encontramos enseguida, en la ronda 19: capítulo 14h). Y la
 cota de largo de los ciclos no sube sin otra técnica: el próximo salto (a 10 781 274) pide verificar el descenso hasta
 $\approx 2^{39{,}84}$, unas 57 veces el cómputo de $2^{34}$. En $C_3$, la cota $G(t) \le \lceil 3t/2 \rceil$ vale para
 todo $t$: el crecimiento es subaditivo y $G(2) = 3$.
+
+## Capítulo 14h. Ronda 19: no hay 3-ciclos (con Laurent)
+
+Un **3-ciclo** sube tres veces (tres rachas de pasos impares) y baja tres veces. La ronda 18 había dejado anotado qué
+faltaba: una desigualdad que obligara a $2^{K+L}/3^K - 1$ a ser exponencialmente chico en $K$, como en los 2-ciclos.
+Salió con tres ingredientes.
+
+**Una identidad exacta.** Si una racha de $k$ impares y $l$ pares va de $n$ a $n'$, entonces
+$2^{k+l}(n'+1) = 3^k(n+1) + 2^{k+l} - 2^k$. Encadenando las tres rachas alrededor del ciclo, con $X = n_1 + 1$:
+$$X\,(2^{K+L} - 3^K) = R_2R_3\,b_1 + R_3P_1\,b_2 + P_1P_2\,b_3,$$
+donde $P_i = 2^{k_i+l_i}$, $R_i = 3^{k_i}$ y $b_i = P_i - 2^{k_i}$ (que es menor que $P_i$).
+
+**Integralidad.** De la ecuación de la racha, $2^{k_1}$ divide a $3^{k_1}(n_1+1)$, así que divide a $n_1 + 1$: el que
+arranca una racha de $k$ subidas es $\ge 2^k - 1$. Con eso, dividiendo por $2^{K+L}$,
+$$\frac{2^{K+L} - 3^K}{2^{K+L}} \le 2^{-k_1}\,(1 + r_3 + r_3 r_2), \qquad r_j = \frac{3^{k_j}}{2^{k_j + l_j}},$$
+y lo mismo empezando por cualquiera de las tres rachas.
+
+**Un programa lineal.** ¿Puede ser grande el lado derecho para las tres rachas a la vez? En logaritmos, cada
+$\log_2 r_j$ es a lo sumo $0{,}585\,k_j$ y la suma de los tres es $\le 0$. Minimizar el mejor de los tres exponentes es
+un programa lineal, y su óptimo es $0{,}196\,K$: alguna racha da $2^{-0{,}196 K}$. En Lean usamos $3K/16$ y `linarith`
+revisa los 27 casos (`lp3`). Así, $2^{K+L}/3^K - 1 \lesssim 6 \cdot 2^{-3K/16}$.
+
+Con la cota de Laurent ($\ge e^{-28 \cdot 20^2}$ para estos tamaños) y $K \ge 190\,537$, es imposible:
+**no hay 3-ciclos** (`ThreeCycle.no_three_cycle`, condicional a Laurent). El mismo método con cuatro rachas da exponente
+$0{,}110$, que todavía alcanza; con cinco, $0{,}065$, ya no. En la literatura, Simons y de Weger (2005) descartaron
+hasta 68 rachas y Hercher (2023) hasta 91, con formas lineales en logaritmos, reducción de retículos y mucho cómputo.
+Lo nuestro es una prueba elemental, chequeada en Lean, para tres rachas.
 
 ## Capítulo 15. Balance honesto
 
@@ -1212,6 +1238,7 @@ todo $t$: el crecimiento es subaditivo y $G(2) = 3$.
 | `Mixed.ball_ge`, `Mixed.no_bounded_descent` | ningún descenso de radio fijo alcanza, ni yendo hacia atrás | Propio (ronda 12; hacia adelante es clásico) |
 | `PresburgerBarrier.no_presburger_ranking` | ninguna función de rango definible en Presburger prueba Collatz | Propio (ronda 18); usa Ginsburg–Spanier de Mathlib |
 | `Laurent.no_one_cycle`, `Laurent.no_two_cycle` | sin 1- ni 2-ciclos, condicional a Laurent (2008), sin umbral | Steiner/Simons; la combinación con `K ≥ 190 537` es nuestra |
+| `ThreeCycle.no_three_cycle` | sin 3-ciclos, condicional a Laurent (identidad por tramos + programa lineal) | Simons–de Weger (2005); la prueba elemental es nuestra |
 | `Conway.allReachOne_pi2Complete` | "toda órbita llega a 1" (afín) es Π₂-completo | Kurtz–Simon (2007); formalización nuestra |
 | `Frontier.collatz_tfae` | cuatro formas equivalentes de la conjetura, en el atlas | Reúne resultados anteriores |
 

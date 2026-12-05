@@ -50,3 +50,29 @@ Los 2-ciclos quedaron en Lean (condicional a Rhin). El criterio para m-ciclos es
   (Λ máximo ≈ 2^{−0,27K}) y **ninguno** para `18 ≤ K ≤ 40`. Sugiere que la integralidad débil fuerza Λ exponencialmente
   chico también con tres tramos (lo que, con Laurent y `K ≥ 190 537`, cerraría `m = 3`), pero no hay prueba. Falta el
   "lema G3": `Λ ≤ C·2^{−αK}` con `α > 0,085` para todo 3-ciclo. Queda abierto.
+
+## Ronda 19 (2026-12-04): el lema G3, probado — no hay 3-ciclos (con Laurent)
+En Lean: `Collatz/ThreeCycle.lean`, `Collatz.ThreeCycle.no_three_cycle` (axiomas estándar + los de `native_decide` de
+`K ≥ 190 537`; `g3` y `lp3` sólo los tres estándar).
+
+**La identidad exacta.** Con `Xᵢ = nᵢ + 1`, `Pᵢ = 2^{kᵢ+lᵢ}`, `Rᵢ = 3^{kᵢ}`, `bᵢ = Pᵢ − 2^{kᵢ}`, cada racha da
+`Pᵢ X_{i+1} = Rᵢ Xᵢ + bᵢ`, y alrededor del ciclo (`D = 2^{K+L} − 3^K`):
+`X₁ D = R₂R₃ b₁ + R₃P₁ b₂ + P₁P₂ b₃`. Con `bᵢ ≤ Pᵢ` e integralidad `X₁ ≥ 2^{k₁}`:
+`D/2^{K+L} ≤ 2^{−k₁}(1 + r₃ + r₃r₂)`, `rⱼ = Rⱼ/Pⱼ`, y lo mismo rotando. (Para m rachas: `Xᵢ·E/(1+E) = Σₛ b·∏ r`.)
+
+**El paso que faltaba: un programa lineal.** En logaritmos, con `uⱼ = log₂ rⱼ ≤ (log₂3 − 1)kⱼ` y `Σu ≤ 0`
+(porque `D > 0`), alguna racha cumple `kᵢ − max(0, u_{i−1}, u_{i−1} + u_{i−2}) ≥ αK`. El óptimo es α₃ ≈ 0,196
+(0,194 con la cota cómoda 0,6 en lugar de log₂3 − 1); en Lean, `lp3` con α = 3/16 y `linarith` en 27 casos. La
+fuerza bruta exacta (`scripts/g3_brute.py`, K ≤ 45, con lᵢ ≥ 1) da exponentes 0,22–0,24 que bajan hacia 0,196.
+Clave: usar `max(0, u, u+u')` (monótono en los u) y no reemplazar `u_{i−1}+u_{i−2}` por `−uᵢ` (con eso el LP da 0).
+
+**Cierre.** `D/2^{K+L} ≤ 3·2^{−3K/16}`, así que `Λ ≤ 6·2^{−3K/16}`; Laurent da `Λ ≥ e^{−28M²}` con `28M² < K/8 − 1`
+(`key_real`) y `(3/16) log 2 > 1/8`. Contradicción para `K ≥ 190 537`.
+
+**Por qué el sondeo de la ronda 18 no lo veía:** buscaba ciclos racionales con integralidad débil (que son pocos y
+chicos); la cota buena sale de mirar la peor racha *según el LP*, no el Λ máximo de los patrones.
+
+**m general** (`scripts/g3_lp.py`): α₂ ≈ 0,387, α₃ ≈ 0,196, α₄ ≈ 0,110, α₅ ≈ 0,065, α₆ ≈ 0,039 (≈ ×0,58 por racha).
+Con Laurent y `K ≥ 190 537` hace falta α > 0,085: alcanza para **m = 4** (falta escribirlo: 256 casos y una variante de
+`key_real` con α = 1/10), no para m ≥ 5 sin subir K. Literatura: Simons–de Weger (2005) m ≤ 68, Hercher (2023) m ≤ 91,
+con Baker + reducción de retículos + cómputo; lo nuestro es una prueba elemental y formal de m = 3 (y m = 4 al alcance).

@@ -43,6 +43,9 @@ Proyecto Lake (Lean `v4.33.1` + Mathlib) para formalizar la conjetura de Collatz
   `Collatz/KurtzSimonPi2.lean` (`Conway.allReachOne_pi2Complete`, Π₂ explícita). `Collatz/Frontier.lean` (atlas de la
   frontera: enunciados abiertos como `def` + reducciones). Scripts `scripts/s2_*.py` (sobreviviente 2),
   `scripts/mcycle_weak_integrality.py`. Notas: `Ideas/certificados_marcadores.md`, `Ideas/presburger.md`.
+- Ronda 19: `Collatz/ThreeCycle.lean` (namespace `Collatz.ThreeCycle`): lema G3 y `no_three_cycle` (sin 3-ciclos,
+  condicional a `LaurentBound`; identidad por tramos + integralidad + programa lineal `lp3`). Scripts `scripts/g3_lp.py`
+  (exponentes αₘ), `scripts/g3_brute.py`.
 - `Collatz/Paradoxical.lean` (ronda 17, namespace `Paradoxical`): sándwich por bloques (`two_pow_mul_le`,
   `exists_small_of_paradoxical`). Cómputo asociado: `scripts/paradoxical_all.c` (todos los paradójicos con n ≤ N) y
   `scripts/paradoxical_exact.py` (por tipo, ramificación y poda). Nota: `Ideas/paradojicos.md`.

@@ -116,3 +116,9 @@ import Collatz
 #print axioms Collatz.Laurent.no_two_cycle
 #print axioms Collatz.PresburgerBarrier.no_presburger_ranking
 #print axioms Frontier.collatz_tfae
+
+-- Ronda 19: lema G3
+#print axioms Collatz.ThreeCycle.lp3
+#print axioms Collatz.ThreeCycle.g3
+#print axioms Collatz.ThreeCycle.no_three_cycle
+#print axioms Frontier.no_three_cycle_laurent

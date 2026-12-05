@@ -27,10 +27,9 @@ theorem no_divergent_orbits : NoDivergentOrbits := by
    `Mixed.no_bounded_descent`): ningún descenso de radio fijo alcanza, ni siquiera yendo hacia atrás en el grafo. La
    versión fuerte también quedó resuelta en la ronda 18: ninguna función de rango definible en Presburger alcanza
    (`PresburgerBarrier.no_presburger_ranking`).
-4. **Ciclos con tres subidas.** Para 1- y 2-ciclos hay teoremas (capítulo 5, condicionales a Laurent). Para tres o
-   más subidas falta la desigualdad que hizo funcionar el caso de dos. Un sondeo numérico sugiere que es cierta: con la
-   condición "cada subida de largo $k$ arranca en un número $\ge 2^k - 1$", no aparece ningún ciclo racional de tres
-   subidas con $18 \le K \le 40$. Probarla (el "lema G3") descartaría los 3-ciclos.
+4. **Ciclos con cuatro subidas.** Para 1-, 2- y 3-ciclos hay teoremas (capítulo 5, condicionales a Laurent). El mismo
+   método da exponente $0{,}110$ para cuatro rachas, que alcanza: falta escribirlo. Para cinco o más hace falta otra
+   idea, o subir la cota $K \ge 190\,537$.
 5. **Formalizar barreras ajenas.** Las barreras de rStation (collatz_32, collatz_40) sólo están en papel.
 
 ## El atlas en Lean

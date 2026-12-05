@@ -219,6 +219,30 @@ $K \ge 190\,537$ la cuenta cierra. **[Lean, condicional a Laurent]** `Laurent.no
 hipótesis `LaurentBound`. La citamos de segunda mano, de dos papers que transcriben el corolario con constantes un poco
 distintas, y tomamos el peor caso de los dos.
 
+### Tres subidas: tampoco (con Laurent)
+
+> Código: `Collatz/ThreeCycle.lean`.
+
+**[Lean, condicional a Laurent]** `ThreeCycle.no_three_cycle`: no hay ciclos con exactamente tres rachas impares. La
+prueba tiene tres pasos.
+
+1. **Identidad exacta.** Una racha de $k$ impares y $l$ pares que va de $n$ a $n'$ cumple
+   $2^{k+l}(n'+1) = 3^k(n+1) + (2^{k+l} - 2^k)$. Encadenando las tres rachas, con $X = n_1 + 1$ y
+   $D = 2^{K+L} - 3^K$:
+   $$X D = R_2 R_3\, b_1 + R_3 P_1\, b_2 + P_1 P_2\, b_3,$$
+   donde $P_i = 2^{k_i+l_i}$, $R_i = 3^{k_i}$, $b_i = P_i - 2^{k_i} < P_i$.
+2. **Integralidad.** $2^{k_1}$ divide a $3^{k_1}(n_1 + 1)$, así que divide a $n_1 + 1$: $X \ge 2^{k_1}$. Juntando,
+   $D/2^{K+L} \le 2^{-k_1}(1 + r_3 + r_3 r_2)$ con $r_j = 3^{k_j}/2^{k_j+l_j}$, y lo mismo para las otras dos rachas.
+3. **Un programa lineal.** En logaritmos, $\log_2 r_j \le 0{,}585\, k_j$ y $\sum_j \log_2 r_j \le 0$. El mejor de los tres
+   exponentes es siempre $\ge 0{,}196\, K$ (es el óptimo de un programa lineal). Lean usa $3K/16$ y `linarith` revisa
+   los 27 casos (`lp3`).
+
+Así $2^{K+L}/3^K - 1 \lesssim 6 \cdot 2^{-3K/16}$, que con $K \ge 190\,537$ contradice la cota de Laurent. Con cuatro
+rachas el exponente es $0{,}110$, que todavía alcanzaría; con cinco, $0{,}065$, ya no.
+
+**[Literatura]** Simons y de Weger (2005) descartaron hasta 68 rachas, y Hercher (2023) hasta 91, con formas lineales
+en logaritmos, reducción de retículos y cómputo. Lo nuestro es una prueba elemental, verificada en Lean, para tres.
+
 ### Una lección sobre la memoria
 
 La primera versión de este cálculo colgó la computadora varias veces. El kernel guarda todos los resultados
@@ -238,6 +262,8 @@ la memoria.
   15 601.
 - **[Lean]** La combinación de la cota de Laurent con $K \ge 190\,537$ para descartar 1- y 2-ciclos sin
   umbral es nuestra; los teoremas (Steiner 1977, Simons 2005) no.
+- **[Lean]** La prueba de que no hay 3-ciclos (identidad por tramos + programa lineal + Laurent) es nuestra; no la
+  encontramos en la literatura (búsqueda no exhaustiva).
 - La cota crece más o menos como $\sqrt{M}$ (con saltos, según los convergentes). Ninguna cantidad de cómputo convierte "muy largo" en "imposible". Para eso
   hace falta una idea.
 

@@ -178,7 +178,9 @@ cabeza. Probar "C_3 no diverge" pide la misma pared (cabeza contra paridades). V
 - [x] Sobreviviente 2: cerrada (`Ideas/certificados_marcadores.md`)
 - [x] Barrera de Presburger: ninguna función de rango definible en Presburger (`Collatz/Presburger.lean`, `Ideas/presburger.md`)
 - [x] Sin umbral de Rhin: 1- y 2-ciclos con Laurent 2008 (`Collatz/LaurentCycles.lean`), usa `native_decide` (K ≥ 190 537)
-- [ ] m-ciclos, m ≥ 3: falta el "lema G3" (Λ ≤ C·2^{−αK}, α > 0,085). Sondeo: con integralidad débil no hay patrones para 18 ≤ K ≤ 40 ni K = 41, 53
+- [x] m = 3: lema G3 probado (ronda 19), no hay 3-ciclos con Laurent (`Collatz/ThreeCycle.lean`); LP α₃ = 0,196
+- [ ] m = 4 con el mismo método (α₄ = 0,110 > 0,085): 256 casos de `linarith` + variante de `key_real` con α = 1/10
+- [ ] m ≥ 5: α₅ = 0,065 < 0,085; haría falta subir K o una cota mejor que Laurent
 - [ ] Cotas de ciclos más altas: el próximo salto pide ~57× el cómputo de 2^34; sin técnica nueva, no
 - [x] G(t) ≤ ⌈3t/2⌉ para todo t en C_2, C_3 (subaditividad)
 - [x] Kurtz–Simon Π₂-completo (`Conway.allReachOne_pi2Complete`, `Collatz/KurtzSimonPi2.lean`)
