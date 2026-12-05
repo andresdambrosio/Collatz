@@ -52,3 +52,20 @@ Teoremas:
 ## Próximos pasos posibles
 - 2-ciclos (Simons 2005) y m-ciclos (Simons–de Weger) con la misma hipótesis más la verificación de
   descenso hasta `81 788 928` (`cb_descendsBelow`).
+
+## Ronda 18 (2026-12-04): sin umbral, con Laurent (2008)
+`Collatz/LaurentCycles.lean` (namespace `Collatz.Laurent`) cambia la hipótesis. En vez de Rhin (umbral no verificado), usa
+una cota de **Laurent (2008)** para dos logaritmos, que vale para todo `H`:
+`|u₁ log 2 − u₂ log 3| ≥ exp(−28 · max(log(2u₁) + 0,38, 20)²)` si `1 ≤ u₂ ≤ u₁` (`LaurentBound`). Es mucho más débil
+que Rhin (no es una potencia de `u₁`). Alcanza porque los ciclos ya son largos: `K ≥ 190 537`
+(`syracuse_cycle_length_ge_190537`, con `native_decide`). Con esa cota, `exp(28·M²) + 1 ≤ 2^K` y
+`3^K (exp(28·M²) + 1)² < 4^K` (`exp_bounds`, prueba con `√K` y `log x ≤ x − 1`).
+- `Collatz.Laurent.no_one_cycle`: no hay 1-ciclos no triviales.
+- `Collatz.Laurent.no_two_cycle`: no hay 2-ciclos (reusa las cotas de `TwoCycle.core` sin Rhin: `core_bounds`).
+- Axiomas: los tres estándar más los de `native_decide` de `CycleBound34`.
+
+**Fidelidad de la cita.** No leímos el paper de Laurent. Lo citamos por dos fuentes secundarias que lo transcriben
+con constantes distintas: Corolario 2 (`max{log b' + 0,38, 10/D}`, arXiv:2002.11366, Prop. 2.1) y Corolario 1
+(`max{log b' + 0,21, 20/D, 1}`, Hajdu–Tijdeman, arXiv:2408.04982, Lema 3.1), las dos con `25,2 D⁴ … log A₁ log A₂`.
+Con `α = 2, 3`, `D = 1`, `log A = 1, log 3`, `b' ≤ 2u₁`, las dos implican `LaurentBound` (que toma el peor caso de cada
+término). Con el piso `10` alcanzaría la cota del kernel (`K ≥ 15 601`); con el piso `20` hace falta `K ≥ 190 537`.

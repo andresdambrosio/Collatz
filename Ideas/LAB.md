@@ -344,3 +344,24 @@ j/(3δ ln 2), y n ≤ T^k(n) está en la órbita de ese impar. (2) Con eso, fuer
 modelo de residuo uniforme falla por tipo (37 esperados contra 231). (4) La finitud de los paradójicos queda entre "no hay
 ciclos" y "Collatz con tiempos O(log n) y excursiones polinomiales": cuenta visitas a números chicos, y para tipos largos
 es la pregunta de ciclos con la barrera de Dirichlet. Cerrada, sin vía nueva.
+
+## Ronda 18: la lista de pendientes, entera (2026-12-04)
+Pedido del usuario: hacer los ocho pendientes de `PLAN.md` en una tanda.
+1. **Sobreviviente 2 (certificados con marcadores de fin)**: cerrada. Ni siquiera certifica el control resuelto
+   𝔽₂[x] (LP exacto, `λ* = 0` para `w ≤ 6`; testigos ralos `2^d + 1` con meseta `2d + 1`); el tiempo de parada no es una
+   serie racional ni en 𝔽₂[x] (rango de Hankel ~φ^m). `Ideas/certificados_marcadores.md`.
+2. **Barrera de Presburger**: probada en Lean. Ninguna función de rango con gráfico definible en Presburger baja en cada
+   paso de `T` (`Collatz/Presburger.lean`, vía Ginsburg–Spanier de Mathlib; testigo: la sombra de −1). Cubre lo
+   "lineal por clases de restos" con cualquier módulo, no sólo radio acotado. `Ideas/presburger.md`.
+3. **Sin el umbral de Rhin**: 1- y 2-ciclos condicionales a una cota de Laurent (2008) que vale para todo `H`, mucho más
+   débil que Rhin; alcanza porque `K ≥ 190 537` (`Collatz/LaurentCycles.lean`, usa `native_decide`). Cita de segunda mano.
+4. **m-ciclos, m ≥ 3**: sin prueba. Sondeo: con la integralidad débil `nᵢ ≥ 2^{kᵢ} − 1` no hay ciclos racionales de 3
+   tramos para `18 ≤ K ≤ 40` ni en `K = 41, 53`; falta un "lema G3" análogo a `key_ineq`.
+5. **Cotas de ciclos más altas**: el salto siguiente (10 781 274) pide descenso hasta ≈ 2^39,84, ~57× el cómputo de
+   2^34. Inviable sin técnica nueva; no se hizo.
+6. **C_3**: G(t) ≤ ⌈3t/2⌉ para todo t, por subaditividad desde G(2) = 3 (asistido por computadora, no en Lean).
+7. **Kurtz–Simon Π₂-completo**: en Lean, con una definición explícita de Π₂ (forma normal de Kleene)
+   (`Conway.allReachOne_pi2Complete`).
+8. **`Collatz/Frontier.lean`**: atlas de enunciados abiertos (como `def`, sin `sorry`) y reducciones verificadas.
+Balance: tres teoremas de barrera o de fidelidad nuevos en Lean (2, 3, 7), un atlas (8), un cierre (1) y dos
+pendientes que siguen abiertos (4, 5). Nada acerca la prueba; 3 y 4 son lo más cercano a matemática nueva sobre ciclos.

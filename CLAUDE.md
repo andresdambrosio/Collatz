@@ -37,6 +37,12 @@ Proyecto Lake (Lean `v4.33.1` + Mathlib) para formalizar la conjetura de Collatz
 - `Collatz/RunCycle.lean` (namespace `Collatz.RunCycle`): ciclos como listas de tramos (`RunsFrom`), `cycle_eq`, `prod_eq`
   (identidad por tramos) y `criterion` (condición necesaria para todo ciclo, condicional a Rhin).
 - `scripts/mcycle_runs_check.py`: identidad por tramos y cotas de `Ideas/ciclos_por_tramos.md` sobre ciclos de 3x+d.
+- Ronda 18: `Collatz/LaurentCycles.lean` (namespace `Collatz.Laurent`): 1- y 2-ciclos condicionales a `LaurentBound`
+  (Laurent 2008, dos logaritmos, sin umbral; usa `native_decide` vía `K ≥ 190 537`). `Collatz/Presburger.lean`
+  (`Collatz.PresburgerBarrier.no_presburger_ranking`: ninguna función de rango definible en Presburger, vía Mathlib).
+  `Collatz/KurtzSimonPi2.lean` (`Conway.allReachOne_pi2Complete`, Π₂ explícita). `Collatz/Frontier.lean` (atlas de la
+  frontera: enunciados abiertos como `def` + reducciones). Scripts `scripts/s2_*.py` (sobreviviente 2),
+  `scripts/mcycle_weak_integrality.py`. Notas: `Ideas/certificados_marcadores.md`, `Ideas/presburger.md`.
 - `Collatz/Paradoxical.lean` (ronda 17, namespace `Paradoxical`): sándwich por bloques (`two_pow_mul_le`,
   `exists_small_of_paradoxical`). Cómputo asociado: `scripts/paradoxical_all.c` (todos los paradójicos con n ≤ N) y
   `scripts/paradoxical_exact.py` (por tipo, ramificación y poda). Nota: `Ideas/paradojicos.md`.

@@ -221,3 +221,9 @@ Collatz y usaría el ingrediente que falta (tamaño contra últimas cifras).
   se conjetura lineal en L, con constante mayor): el mismo tipo de enunciado puntual. El colapso de la cabeza es propio
   de C_3 y no se traslada a ℤ. Una prueba para C_3 tendría que acoplar lo que fabrica la cabeza con las paridades de
   abajo, que es la misma pared. Estado: C_3 conserva la dificultad; lo nuevo y limpio es G(t) = ⌈3t/2⌉ (k = 2, 3).
+- **Ronda 18 (2026-12-04): la cota superior vale para todo t.** El crecimiento es subaditivo,
+  G(a + b) ≤ G(a) + G(b), porque largo(g^{a+b} x) − largo(x) es la suma de los crecimientos de cada tramo. Con
+  G(1) = 2 y G(2) = 3 (cálculo exacto con transductores sobre todas las tiras, `scripts/c3_growth.py`) sale
+  G(2s) ≤ 3s y G(2s+1) ≤ 3s + 2, o sea **G(t) ≤ ⌈3t/2⌉ para todo t** (para k = 2 y k = 3), con prueba asistida por
+  computadora. La igualdad sigue medida sólo para t ≤ 9. No está en Lean: haría falta formalizar el sumador truncado y el
+  lema de ventana (el crecimiento de arriba depende sólo de las cifras de arriba).

@@ -40,3 +40,13 @@ logaritmos más reducción de retículos para m chico; no se ve cómo sacar todo
 
 Los 2-ciclos quedaron en Lean (condicional a Rhin). El criterio para m-ciclos está en Lean (`RunCycle.criterion`); la consecuencia
 "dos tramos cortos" se lee de él a mano. No abre una vía a "no hay ciclos".
+
+## Ronda 18 (2026-12-04): m ≥ 3, sondeo
+- 1- y 2-ciclos ahora salen con Laurent (2008), sin umbral (`Collatz/LaurentCycles.lean`, ver `Ideas/steiner.md`).
+- Para `m = 3` no hay análogo de `key_ineq`. Con el criterio "dos tramos cortos" y Laurent, "corto" pasa a ser
+  `≲ 11 200 / log(4/3) ≈ 38 900`, y con `K ≥ 190 537` dos tramos cortos más uno largo no dan contradicción.
+- Sondeo numérico (`scripts/mcycle_weak_integrality.py`): ciclos racionales de 3 tramos con la integralidad débil
+  `nᵢ ≥ 2^{kᵢ} − 1` en los tres arranques y `L ≤ L_min + 3`. Hay patrones que la cumplen sólo para `K = 3, 5, 6, 8, 10, 17`
+  (Λ máximo ≈ 2^{−0,27K}) y **ninguno** para `18 ≤ K ≤ 40`. Sugiere que la integralidad débil fuerza Λ exponencialmente
+  chico también con tres tramos (lo que, con Laurent y `K ≥ 190 537`, cerraría `m = 3`), pero no hay prueba. Falta el
+  "lema G3": `Λ ≤ C·2^{−αK}` con `α > 0,085` para todo 3-ciclo. Queda abierto.

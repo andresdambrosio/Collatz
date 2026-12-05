@@ -110,3 +110,9 @@ import Collatz
 #print axioms Collatz.RunCycle.cycle_eq
 #print axioms Collatz.RunCycle.prod_eq
 #print axioms TerrasDensity.collatz_of_all_desc
+-- Ronda 18
+#print axioms Conway.allReachOne_pi2Complete
+#print axioms Collatz.Laurent.no_one_cycle
+#print axioms Collatz.Laurent.no_two_cycle
+#print axioms Collatz.PresburgerBarrier.no_presburger_ranking
+#print axioms Frontier.collatz_tfae

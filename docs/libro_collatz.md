@@ -1140,6 +1140,52 @@ $E \lesssim (3/4)^{K/2}$, y eso choca con la cota de Rhin, porque ya sabemos que
 la cota de Rhin es una hipótesis explícita. El truco no se generaliza tal cual a tres o más subidas: ahí el arranque de
 una subida puede ser chico.
 
+## Capítulo 14g. Ronda 18: la lista de pendientes, de una
+
+Después de la ronda 17 quedaban ocho cosas anotadas en el plan, y las hicimos todas en una tanda. Tres terminaron en
+teoremas nuevos en Lean, una en un mapa, una en un cierre y dos siguen abiertas.
+
+**Los certificados con "marcadores de fin" no pasan el control.** Era la última idea que había sobrevivido al filtro
+de la ronda 16: pesos que leen el número entero, con las dos puntas marcadas, como los que se usaron para el Busy
+Beaver. Antes de buscarlos para Collatz los probamos en un caso **resuelto**, los polinomios sobre $\mathbb{F}_2$, donde
+$n \mapsto n \oplus 2n \oplus 1$ (sin acarreos) siempre llega a 1. Tampoco ahí hay certificado de ese tipo. La razón es
+la de siempre, la de los números ralos: $2^d + 1$ tiene sólo dos unos y aun así tarda $2d+1$ pasos en achicarse, y un
+peso que se lee por pedacitos no tiene de dónde sacar $d$ unidades para ir gastando. Ni siquiera el tiempo de parada de
+ese caso fácil se puede calcular con un autómata con pesos de tamaño fijo. La idea queda cerrada.
+
+**La barrera de Presburger, ahora sí.** En la ronda 12 probamos que ningún descenso de "radio fijo" alcanza, y dijimos
+que la versión fuerte (reglas expresables en Presburger, la aritmética con suma pero sin producto) quedaba grande. La
+formulamos como un enunciado preciso. Una prueba de terminación clásica es una **función de rango** $f$ que baja en
+cada paso: $f(T(n)) < f(n)$. Si Collatz es cierta, existe (el tiempo de parada sirve). **Teorema:** ninguna puede ser
+definible en Presburger. Mathlib ya tiene el teorema de Ginsburg y Spanier: lo definible en Presburger es "semilineal".
+Con eso, el gráfico de $f$ resulta una unión finita de puntos y rayos, y sobre cada rayo $f$ crece. El testigo es
+otra vez la sombra de $-1$: para $x_0 = 2PM - 1$, dos pasos después se está en $x_0 + PM$, sobre el mismo rayo y más
+arriba, así que $f$ no pudo bajar (`no_presburger_ranking`). Cubre cualquier regla "lineal por clases de restos",
+con cualquier módulo. No cubre lo que use productos, como $\log n$.
+
+**Sin el umbral de Rhin.** Los teoremas de 1-ciclos y 2-ciclos dependían de una cota de Rhin (1987) cuyo umbral exacto
+no pudimos verificar en la fuente. Ahora dependen de una cota de **Laurent (2008)** para $|u_1 \log 2 - u_2 \log 3|$,
+mucho más débil ($e^{-28 (\log u)^2}$ en lugar de $u^{-13{,}3}$) pero válida para todo $u$. Alcanza porque ya sabemos
+que un ciclo tiene al menos $190\,537$ pasos impares: con eso, $e^{-28\cdot 20^2}$ queda muy por encima de lo que exigen
+las ecuaciones de los ciclos. La cita es de segunda mano (dos papers que transcriben el corolario de Laurent con
+constantes un poco distintas), así que tomamos el peor caso de los dos.
+
+**Kurtz–Simon completo.** Faltaba escribir la clase $\Pi_2$ (Mathlib no tiene la jerarquía aritmética): la definimos en
+forma normal de Kleene, $P(x) \iff \forall y\, \exists z\, R(x,y,z)$ con $R$ primitiva recursiva, y probamos que "toda
+órbita llega a 1" para funciones afines es $\Pi_2$ y que todo conjunto $\Pi_2$ se reduce a él
+(`allReachOne_pi2Complete`).
+
+**El atlas.** `Collatz/Frontier.lean` junta en un solo archivo lo abierto (como definiciones, sin `sorry`) y todas las
+flechas verificadas: las cuatro formas equivalentes de la conjetura, Terras, la densidad, las cotas de ciclos (con sus
+hipótesis a la vista) y las barreras.
+
+**Lo que sigue abierto.** Para ciclos con tres o más subidas no hay análogo de la desigualdad que mató a los 2-ciclos.
+Un sondeo numérico sugiere que existe: con la condición "cada subida de largo $k$ arranca en un número $\ge 2^k - 1$",
+no aparece ningún ciclo racional de tres subidas con $18 \le K \le 40$ ni con $K = 41, 53$. Pero falta la prueba. Y la
+cota de largo de los ciclos no sube sin otra técnica: el próximo salto (a 10 781 274) pide verificar el descenso hasta
+$\approx 2^{39{,}84}$, unas 57 veces el cómputo de $2^{34}$. En $C_3$, la cota $G(t) \le \lceil 3t/2 \rceil$ vale para
+todo $t$: el crecimiento es subaditivo y $G(2) = 3$.
+
 ## Capítulo 15. Balance honesto
 
 ### Lo que está verificado en Lean (nuestro trabajo)
@@ -1164,6 +1210,10 @@ una subida puede ser chico.
 | `out_injective_below` | la suma con acarreos truncados es inyectiva | Propio (chico) |
 | `collatz_iff_density_one`, `collatz_iff_logDensity_one` | con M2, Collatz ⇔ casi todo llega a 1 | De Mazur/ProofAtlas (2026, ya en Lean); propia la versión logarítmica y el puente |
 | `Mixed.ball_ge`, `Mixed.no_bounded_descent` | ningún descenso de radio fijo alcanza, ni yendo hacia atrás | Propio (ronda 12; hacia adelante es clásico) |
+| `PresburgerBarrier.no_presburger_ranking` | ninguna función de rango definible en Presburger prueba Collatz | Propio (ronda 18); usa Ginsburg–Spanier de Mathlib |
+| `Laurent.no_one_cycle`, `Laurent.no_two_cycle` | sin 1- ni 2-ciclos, condicional a Laurent (2008), sin umbral | Steiner/Simons; la combinación con `K ≥ 190 537` es nuestra |
+| `Conway.allReachOne_pi2Complete` | "toda órbita llega a 1" (afín) es Π₂-completo | Kurtz–Simon (2007); formalización nuestra |
+| `Frontier.collatz_tfae` | cuatro formas equivalentes de la conjetura, en el atlas | Reúne resultados anteriores |
 
 `collatz_conjecture` sigue con `sorry`.
 
@@ -1198,9 +1248,10 @@ rStation y el resultado de densidad positiva (`docs/prior_art_rstation.md`).
 4. (Hecho, ronda 11.) Cuatro ideas en paralelo (potenciales no locales, dinámica holomorfa, inducción reforzada, familia
    $3x+a$): las cuatro cerradas.
    (Hecho, ronda 12.) La conjetura C1 está probada y la barrera de radio acotado está en Lean (`Mixed.no_bounded_descent`).
-   Queda la versión fuerte: reglas definibles en Presburger con caminos de largo no acotado.
+   (Hecho, ronda 18.) Versión Presburger: ninguna función de rango definible en Presburger (`no_presburger_ranking`).
 5. Leer a fondo rstation y la matemática de M2.
-6. `Collatz/Frontier.lean`: un atlas de enunciados abiertos con sus reducciones verificadas.
+6. (Hecho, ronda 18.) `Collatz/Frontier.lean`: un atlas de enunciados abiertos con sus reducciones verificadas.
+7. Ciclos con tres o más subidas: probar el "lema G3" (Λ exponencialmente chico con integralidad débil).
 
 ---
 

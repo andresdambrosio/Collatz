@@ -40,7 +40,7 @@ aunque la prueba completa no llegue.
       período ≥ 2301 (`cycle_period_ge`, `Bridge.lean`)
 - [x] Bajo `VerifiedBelow 2^71` (Barina, hipótesis explícita): ≥ 72 057 431 991 pasos impares
       (`Collatz.hercher_lower_bound`)
-- [ ] Ciclos de un pico (Steiner) en Lean
+- [x] Ciclos de un pico (Steiner) en Lean: con Rhin (`Steiner.no_one_cycle`) y, sin umbral, con Laurent 2008 (`Collatz.Laurent.no_one_cycle`)
 - [ ] Explorar hasta dónde llegan cotas sobre |2^K − 3^L|
 
 ### Fase 4 — Frente reescritura / certificados (ataque principal)
@@ -147,7 +147,7 @@ reporta K ≥ 1,375·10¹¹ con verificación hasta 3·2⁶⁹ (no formal); el a
 ### Contexto — Ronda 13: C_3 por dentro (2026-12-02) — sin atajo
 Crecimiento máximo de la cabeza ⌈3t/2⌉ (k = 2, 3), vida máxima ~3,4 L (Collatz: 22,7 L con L = 26), colapso de la
 cabeza. Probar "C_3 no diverge" pide la misma pared (cabeza contra paridades). Ver `Ideas/acarreos.md`, ronda 13.
-- [ ] (opcional) Probar G(t) ≤ ⌈3t/2⌉ para todo t con un certificado de ventana finita y verificarlo en Lean
+- [x] G(t) ≤ ⌈3t/2⌉ para todo t (ronda 18): subaditividad + G(1) = 2, G(2) = 3 (cálculo exacto). Asistida por computadora, no en Lean
 
 ### Contexto — Ronda 16: cuatro direcciones en paralelo (2026-12-02)
 - [x] Rigidez de palabras de ciclo (`Ideas/rigidez_ciclos.md`): **no hay**; casi-máximos tienen entropía positiva. Barrera.
@@ -155,7 +155,7 @@ cabeza. Probar "C_3 no diverge" pide la misma pared (cabeza contra paridades). V
 - [x] Filtro de ideas (`scripts/idea_filter/`, `Ideas/filtro_ideas.md`): 47 ideas, 2 sobrevivientes débiles.
 - [x] Steiner en Lean (`Collatz/Steiner.lean`): sin 1-ciclos, condicional a la cota de Rhin; incondicional para k ≤ 240.
 - [x] Sobreviviente 1: bloques paradójicos → ronda 17 (abajo), cerrada
-- [ ] Sobreviviente 2: control positivo de certificados con pesos y marcadores de fin sobre 𝔽₂[x] y Farkas
+- [x] Sobreviviente 2 (ronda 18, `Ideas/certificados_marcadores.md`): no certifica ni el control 𝔽₂[x]; cerrada como débil
 - [x] 2-ciclos (Simons 2005) con `RhinBound`: `Collatz/TwoCycle.lean`, prueba elemental (sin la maquinaria de Simons)
 - [x] m-ciclos por tramos (`Ideas/ciclos_por_tramos.md`, `scripts/mcycle_runs_check.py`): todo ciclo tiene ≥ 2 tramos impares de largo O(log K) (con Rhin); criterio en Lean (`RunCycle.criterion`), condicional a Rhin; débil
 
@@ -172,13 +172,23 @@ cabeza. Probar "C_3 no diverge" pide la misma pared (cabeza contra paridades). V
 - [x] Korec exacto `tendsto_korec t`: casi todo n < 2^{2tm} cae a ≤ 2·3^{(t+1)m} ≈ n^{(1+1/t) log₄3} (Chernoff de la familia por Bernoulli)
 - [ ] Tao (2019): fuera de alcance razonable
 - [x] Ciclos ≥ 79 335 (`cycle_period_ge_79335`, descenso < 2^32 con `native_decide`). 
-- [x] Ciclos ≥ 190 537 (`cycle_period_ge_190537`, descenso < 2^34, ~3,9 h). Siguiente salto útil: 2^40 → 10 781 274 (64× más: inviable así)
+- [x] Ciclos ≥ 190 537 (`cycle_period_ge_190537`, descenso < 2^34, ~3,9 h). Siguiente salto útil: descenso hasta ≈ 9,85·10¹¹ (2^39,84) → 10 781 274, ≈ 57× el cómputo de 2^34 (~9 días de `native_decide`): inviable así (ronda 18)
+
+### Contexto — Ronda 18: la lista de pendientes (2026-12-04)
+- [x] Sobreviviente 2: cerrada (`Ideas/certificados_marcadores.md`)
+- [x] Barrera de Presburger: ninguna función de rango definible en Presburger (`Collatz/Presburger.lean`, `Ideas/presburger.md`)
+- [x] Sin umbral de Rhin: 1- y 2-ciclos con Laurent 2008 (`Collatz/LaurentCycles.lean`), usa `native_decide` (K ≥ 190 537)
+- [ ] m-ciclos, m ≥ 3: falta el "lema G3" (Λ ≤ C·2^{−αK}, α > 0,085). Sondeo: con integralidad débil no hay patrones para 18 ≤ K ≤ 40 ni K = 41, 53
+- [ ] Cotas de ciclos más altas: el próximo salto pide ~57× el cómputo de 2^34; sin técnica nueva, no
+- [x] G(t) ≤ ⌈3t/2⌉ para todo t en C_2, C_3 (subaditividad)
+- [x] Kurtz–Simon Π₂-completo (`Conway.allReachOne_pi2Complete`, `Collatz/KurtzSimonPi2.lean`)
+- [x] `Collatz/Frontier.lean`: atlas de la frontera
 
 ## Laboratorio de ideas (desde 2026-11-23)
 Cinco rondas documentadas en `Ideas/LAB.md`: minería de literatura, catálogo de Chang (29 paradigmas),
 etiquetado semántico + matrices (`scripts/labelled_*.py`), obstrucción de logaritmo discreto (colapsa en
 Hercher `m ≥ 92`), problema de Erdős. Síntesis: toda vía termina en probar algo sobre UNA órbita concreta.
-Próximo: `Collatz/Frontier.lean` (atlas de enunciados abiertos + reducciones verificadas).
+Hecho (ronda 18): `Collatz/Frontier.lean` (atlas de enunciados abiertos + reducciones verificadas).
 
 ## Estado de los `sorry`
 | Teorema | Archivo | Estado |

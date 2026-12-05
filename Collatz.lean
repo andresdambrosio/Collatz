@@ -12,6 +12,7 @@ import Collatz.Carries
 import Collatz.Density
 import Collatz.Conway
 import Collatz.KurtzSimon
+import Collatz.KurtzSimonPi2
 import Collatz.MixedPoint
 import Collatz.EliahouBounds
 import Collatz.Steiner
@@ -22,6 +23,9 @@ import Collatz.CycleBound32
 import Collatz.CycleBound32Period
 import Collatz.CycleBound34Period
 import Collatz.TwoCycle
+import Collatz.LaurentCycles
+import Collatz.Presburger
 import Collatz.RunCycle
 import Collatz.Forced.Certs
+import Collatz.Frontier
 import Collatz.Main
