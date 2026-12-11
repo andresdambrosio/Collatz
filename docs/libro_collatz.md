@@ -1170,7 +1170,9 @@ que un ciclo tiene al menos $190\,537$ pasos impares: con eso, $e^{-28\cdot 20^2
 las ecuaciones de los ciclos. Al principio la citamos de segunda mano (dos papers que transcriben el corolario de
 Laurent con constantes un poco distintas) y tomamos el peor caso de los dos; el 11/12 la verificamos en el paper
 original (Corolarios 1 y 2 y su Tabla 1): las dos transcripciones eran correctas, y nuestra hipótesis es más débil que
-lo que Laurent prueba.
+lo que Laurent prueba. Desde entonces la hipótesis está también enunciada al pie de la letra (`Collatz/LaurentCor.lean`:
+el Corolario 2 para $\alpha_1 = 3$, $\alpha_2 = 2$, con toda la Tabla 1), con una prueba en Lean de que implica la forma
+debilitada; los teoremas de 1, 2 y 3 ciclos valen bajo el enunciado literal.
 
 **Kurtz–Simon completo.** Faltaba escribir la clase $\Pi_2$ (Mathlib no tiene la jerarquía aritmética): la definimos en
 forma normal de Kleene, $P(x) \iff \forall y\, \exists z\, R(x,y,z)$ con $R$ primitiva recursiva, y probamos que "toda

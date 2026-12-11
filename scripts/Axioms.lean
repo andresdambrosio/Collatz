@@ -122,3 +122,7 @@ import Collatz
 #print axioms Collatz.ThreeCycle.g3
 #print axioms Collatz.ThreeCycle.no_three_cycle
 #print axioms Frontier.no_three_cycle_laurent
+#print axioms Collatz.LaurentCor.laurentBound_of_cor2
+#print axioms Collatz.LaurentCor.no_one_cycle
+#print axioms Collatz.LaurentCor.no_two_cycle
+#print axioms Collatz.LaurentCor.no_three_cycle

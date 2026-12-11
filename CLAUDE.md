@@ -43,6 +43,9 @@ Proyecto Lake (Lean `v4.33.1` + Mathlib) para formalizar la conjetura de Collatz
   `Collatz/KurtzSimonPi2.lean` (`Conway.allReachOne_pi2Complete`, Π₂ explícita). `Collatz/Frontier.lean` (atlas de la
   frontera: enunciados abiertos como `def` + reducciones). Scripts `scripts/s2_*.py` (sobreviviente 2),
   `scripts/mcycle_weak_integrality.py`. Notas: `Ideas/certificados_marcadores.md`, `Ideas/presburger.md`.
+- `Collatz/LaurentCor.lean` (namespace `Collatz.LaurentCor`): el Corolario 2 de Laurent (2008) **al pie de la letra** para
+  α₁ = 3, α₂ = 2 (`Cor2 m C`, `Cor2Table`; verificado en la fuente el 11/12) y `laurentBound_of_cor2` (implica la forma
+  debilitada `LaurentBound`); 1-, 2- y 3-ciclos bajo `Cor2 10 25.2`. Usar `Cor2` como hipótesis en lo nuevo.
 - Ronda 19: `Collatz/ThreeCycle.lean` (namespace `Collatz.ThreeCycle`): lema G3 y `no_three_cycle` (sin 3-ciclos,
   condicional a `LaurentBound`; identidad por tramos + integralidad + programa lineal `lp3`). Scripts `scripts/g3_lp.py`
   (exponentes αₘ), `scripts/g3_brute.py`.

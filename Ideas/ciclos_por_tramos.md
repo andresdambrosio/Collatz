@@ -87,3 +87,8 @@ Tabla 1 (`C₂(10) = 25,2`, `C₂(12) = 23,4`, …, `C₂(30) = 17,9`). Las dos 
 (α₅ = 0,0650, α₆ = 0,0394, α₇ = 0,0243) alcanzan **m = 5 y m = 6** (m = 6 con un margen del 10 %); m = 7 pediría
 K ≳ 300 000. Costo en Lean: 4⁴ = 256, 5⁵ = 3125 y 6⁶ = 46 656 ramas del LP; hay que generar certificados
 (combinaciones lineales explícitas) en lugar de `linarith` a ciegas, y enunciar la hipótesis como el Corolario 2 literal.
+**Hipótesis literal en Lean** (`Collatz/LaurentCor.lean`): `Cor2 m C` es el Corolario 2 para α₁ = 3, α₂ = 2 con los `Aᵢ`
+mínimos (`log A₂ = 1`, `log A₁ = log 3`), en la forma `|Λ| ≥ exp(…)`; `Cor2Table` es la Tabla 1 entera.
+`laurentBound_of_cor2 : Cor2 10 25.2 → LaurentBound` (axiomas estándar; usa `log 3 ≤ 1,6 log 2` y `25,2·1,11 < 28`), así que
+1-, 2- y 3-ciclos valen bajo la hipótesis literal. Lo nuevo (m = 4, 5, 6) se enuncia directo con `Cor2 12 23.4`.
+
