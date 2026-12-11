@@ -1235,6 +1235,18 @@ de rango definible sólo con el producto baja siempre: la dual de la de Presburg
 palabra sturmiana) y una pregunta de indecidibilidad. La lección más clara: es mucho más fácil generar teoremas sobre
 por qué Collatz es difícil que caminos hacia la prueba.
 
+**La primera candidata, probada.** Una órbita entera no puede seguir demasiado tiempo la palabra de paridad de un
+ciclo racional. Si las primeras $pj$ paridades de $n$ repiten $j$ veces un bloque de largo $p$ con $k$ pasos impares, y
+$n$ no es un punto periódico, entonces $2^{p(j-1)} \le (3/2)^k (n+1)$. La prueba es la de Liouville para la
+aproximación de racionales, hecha en los enteros: el bloque actúa como un mapa afín cuyo punto fijo es un racional, y
+cada repetición multiplica la distancia a ese punto por $3^k/2^p$, así que $2^{pj}$ divide a un entero que no es cero.
+Consecuencia: la palabra de paridad de $n$ no puede empezar con un cuadrado $VV$ de período mayor que
+$\approx 2{,}41 \log_2(n+1)$, salvo en un ciclo. Como toda palabra sturmiana (las "más equilibradas", como las que
+salen de una recta de pendiente irracional) empieza con infinitos cuadrados (Allouche, Davison, Queffélec y Zamboni,
+2001), **ningún entero tiene palabra de paridad sturmiana**. Está en Lean (`Collatz/Liouville2.lean`), salvo el teorema
+sobre palabras sturmianas, que citamos. Es una restricción pequeña (excluye un conjunto de medida cero de palabras) pero
+del lado de la divergencia, donde casi no teníamos nada.
+
 ## Capítulo 15. Balance honesto
 
 ### Lo que está verificado en Lean (nuestro trabajo)

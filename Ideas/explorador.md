@@ -1,6 +1,6 @@
 # Idea: un motor de exploración por calidad-diversidad (ronda 20)
 
-**Estado:** motor hecho; generación 1 cerrada (3 candidatas)
+**Estado:** motor hecho; generación 1 cerrada; candidata t1 + t3 probada (`Ideas/liouville2.md`)
 **Frente:** ambos (con la divergencia como objetivo explícito)
 **Código:** `scripts/explore/` (`python3 -m scripts.explore`), datos en `scripts/explore/data/poblacion.json`
 

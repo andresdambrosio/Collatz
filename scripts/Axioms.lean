@@ -126,3 +126,6 @@ import Collatz
 #print axioms Collatz.LaurentCor.no_one_cycle
 #print axioms Collatz.LaurentCor.no_two_cycle
 #print axioms Collatz.LaurentCor.no_three_cycle
+#print axioms Collatz.Liouville2.liouville
+#print axioms Collatz.Liouville2.no_long_square
+#print axioms Collatz.Liouville2.periodic_of_squares

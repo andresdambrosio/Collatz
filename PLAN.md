@@ -192,7 +192,8 @@ cabeza. Probar "C_3 no diverge" pide la misma pared (cabeza contra paridades). V
 ### Contexto — Ronda 20: motor de exploración (2026-12-11)
 - [x] Motor `scripts/explore/` (genoma, juez automático, Pareto, MAP-Elites, encargos) + historia de las rondas 1–19
 - [x] Generación 1: 30 ideas, 2 jueces adversarios; mapa en `Ideas/explorador_mapa.md`
-- [ ] Elegir y correr las candidatas: i6 (barrera de Skolem), t1 + t3 (Liouville 2-ádico), i7 (Kurtz–Simon relativamente primo)
+- [x] t1 + t3: `Collatz/Liouville2.lean` (`liouville`, `no_long_square`, `periodic_of_squares`); sin órbitas sturmianas (con ADQZ 2001)
+- [ ] Candidatas restantes: i6 (barrera de Skolem), i7 (Kurtz–Simon relativamente primo)
 - [ ] Generación 2 con cupo de enfoques y las 20 celdas vacías
 - [ ] (en pausa) m = 4, 5, 6 con `Cor2 12 23.4`
 

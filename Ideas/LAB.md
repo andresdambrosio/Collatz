@@ -380,4 +380,9 @@ adversarios de literatura y solidez): `scripts/explore/`, `Ideas/explorador.md`,
 Generación 1: 30 ideas, 36/56 celdas exploradas, 4 muertas con testigo, 2 cerradas por LP infactible. Candidatas:
 barrera de Skolem (i6), Liouville 2-ádico para palabras de paridad (t1 + t3, lado divergencia), Kurtz–Simon en mapas
 relativamente primos (i7). Lección: sobran barreras, faltan enfoques.
+**Candidata t1 + t3, probada** (`Collatz/Liouville2.lean`, `Ideas/liouville2.md`): si las primeras `pj` paridades de `n`
+repiten un bloque y `T^p n ≠ n`, `2^(pj)·2^k ≤ 2^p·3^k·(n+1)` (Liouville 2-ádico en ℤ); ninguna palabra de paridad empieza
+con un cuadrado de período > 2,41·log₂(n+1) salvo en un ciclo; cuadrados iniciales arbitrariamente largos ⇒ ciclo. Con
+Allouche–Davison–Queffélec–Zamboni (toda sturmiana empieza con infinitos cuadrados): ningún entero tiene palabra de
+paridad sturmiana. Restricción de medida cero, del lado de la divergencia; no excluye palabras genéricas.
 

@@ -1,14 +1,14 @@
 | objeto \ argumento | pot | inv | mín | erg | dio | cont | cert | transf |
 |---|---|---|---|---|---|---|---|---|
-| orbita | ✗3 | · | ✗2 | ✗1 | **g1-t8** (r5) | ✗1 | **g1-s9** (r4) | **g1-t5** (r3) |
-| arbol_inverso | · | · | **g1-i4** (r2) | · | ✗1 | · | **g1-s1** (r3) | · |
-| ciclo | · | ✗1 | **g1-i5** (r3) | · | **g1-t7** (r4) | · | ✗1 | **g1-s6** (r5) |
+| orbita | ✗3 | · | ✗2 | ✗1 | **g1-t8** (r4) | ✗1 | **g1-s9** (r3) | **g1-t5** (r2) |
+| arbol_inverso | · | · | **g1-i4** (r1) | · | ✗1 | · | **g1-s1** (r2) | · |
+| ciclo | · | ✗1 | **g1-i5** (r2) | · | **g1-t7** (r3) | · | ✗1 | **g1-s6** (r4) |
 | medida | · | · | · | **g1-s8** (r1) | · | ✗2 | ✗1 | · |
-| extension | ✗1 | · | · | **g1-t10** (r0) | **g1-t2** (r3) | · | **g1-s7** (r3) | ✗2 |
-| automata | ✗2 | ✗1 | · | **g1-t6** (r2) | **g1-t3** (r1) | · | ✗2 | **g1-t1** (r1) |
-| logica | ✗1 | **g1-i6** (r0) | **g1-i8** (r4) | **g1-s3** (r2) | · | **g1-t9** (r2) | **g1-i1** (r2) | ✗1 |
+| extension | ✗1 | · | · | **g1-t10** (r0) | **g1-t2** (r2) | · | **g1-s7** (r2) | ✗2 |
+| automata | ✗2 | ✗1 | · | **g1-t6** (r1) | ✗1 | · | ✗2 | ✗1 |
+| logica | ✗1 | **g1-i6** (r0) | **g1-i8** (r3) | **g1-s3** (r1) | · | **g1-t9** (r2) | **g1-i1** (r1) | ✗1 |
 
-Celdas con élite viva: 20/56; exploradas (vivas o muertas): 36/56.
+Celdas con élite viva: 18/56; exploradas (vivas o muertas): 36/56.
 `**id** (rN)` = élite viva y su rango de Pareto; `✗k` = k ideas muertas o cerradas; `·` = sin explorar.
 
 ## Frente de Pareto (rango 0)

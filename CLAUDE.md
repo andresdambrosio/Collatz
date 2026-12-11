@@ -93,6 +93,9 @@ Proyecto Lake (Lean `v4.33.1` + Mathlib) para formalizar la conjetura de Collatz
 - Ronda 11 (`Ideas/potenciales_no_locales.md`, `dinamica_holomorfa.md`, `induccion_reforzada.md`, `familia_3xa.md`):
   scripts `scripts/nl_*.py`, `hol_*.py`, `ind_*.py`, `fam_*.py`.
 - `Ideas/LAB.md`: laboratorio de ideas hacia la prueba completa (protocolo, rondas, síntesis).
+- `Collatz/Liouville2.lean` (namespace `Collatz.Liouville2`, ronda 20): Liouville 2-ádico para palabras de paridad
+  (`liouville`, `no_long_square`: período de un cuadrado inicial ≤ 2,41 log₂(n+1); `periodic_of_squares`). Corolario en
+  papel con ADQZ 2001: ningún entero tiene palabra de paridad sturmiana. Nota: `Ideas/liouville2.md`.
 - Ronda 20: `scripts/explore/` (motor de calidad-diversidad: `python3 -m scripts.explore juzgar|ingerir|veredicto|mapa|frente|encargo`;
   población en `scripts/explore/data/poblacion.json`, historia en `historia.py`). Notas: `Ideas/explorador.md`, mapa generado
   `Ideas/explorador_mapa.md` (no editar a mano).
