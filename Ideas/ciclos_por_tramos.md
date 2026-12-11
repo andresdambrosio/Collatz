@@ -76,3 +76,14 @@ chicos); la cota buena sale de mirar la peor racha *según el LP*, no el Λ máx
 Con Laurent y `K ≥ 190 537` hace falta α > 0,085: alcanza para **m = 4** (falta escribirlo: 256 casos y una variante de
 `key_real` con α = 1/10), no para m ≥ 5 sin subir K. Literatura: Simons–de Weger (2005) m ≤ 68, Hercher (2023) m ≤ 91,
 con Baker + reducción de retículos + cómputo; lo nuestro es una prueba elemental y formal de m = 3 (y m = 4 al alcance).
+
+## Laurent verificado en la fuente (2026-12-11): el umbral baja a 0,036
+Leímos el paper (Acta Arith. 133 (2008), 325–348, descarga libre del editor; copia sólo local). Corolario 2 (α₁, α₂,
+log α₁, log α₂ reales positivos): `log|Λ| ≥ −C₂(m) D⁴ (max{log b' + 0,38, m/D, 1})² log A₁ log A₂` para cada par de la
+Tabla 1 (`C₂(10) = 25,2`, `C₂(12) = 23,4`, …, `C₂(30) = 17,9`). Las dos citas de segunda mano eran correctas y
+`LaurentBound` es más débil (piso 20 en lugar de 10, constante 28 en lugar de 25,2·log 3 ≈ 27,7, `2u₁` en lugar de `b'`).
+**Consecuencia:** con α₁ = 3, α₂ = 2 (D = 1, log A₁ = log 3, log A₂ = 1), `b' = u₂ + u₁/log 3 ≤ 2,83 K` y el par
+`m = 12`, el umbral para `K ≥ 190 537` es α > **0,0359** (antes 0,0848). Con los exponentes del LP
+(α₅ = 0,0650, α₆ = 0,0394, α₇ = 0,0243) alcanzan **m = 5 y m = 6** (m = 6 con un margen del 10 %); m = 7 pediría
+K ≳ 300 000. Costo en Lean: 4⁴ = 256, 5⁵ = 3125 y 6⁶ = 46 656 ramas del LP; hay que generar certificados
+(combinaciones lineales explícitas) en lugar de `linarith` a ciegas, y enunciar la hipótesis como el Corolario 2 literal.

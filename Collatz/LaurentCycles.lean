@@ -14,8 +14,12 @@ potencia de `H`). Alcanza porque los ciclos ya son largos: `K ≥ 190 537` pasos
 M. Laurent, *Linear forms in two logarithms and interpolation determinants II*, Acta Arith. 133 (2008), 325–348.
 Para `α₁, α₂` algebraicos multiplicativamente independientes y `Λ = b₂ log α₂ − b₁ log α₁` (`b₁, b₂ ≥ 1`):
 `log |Λ| ≥ −25,2 D⁴ (max{log b' + c, m/D, …})² log A₁ log A₂`, con `b' = b₁/(D log A₂) + b₂/(D log A₁)` y
-`log Aᵢ ≥ max{h(αᵢ), |log αᵢ|/D, 1/D}`. Lo citamos de segunda mano y en dos versiones: Corolario 2, `c = 0,38`, `m = 10`
-(arXiv:2002.11366, Prop. 2.1); Corolario 1, `c = 0,21`, `max{·, 20/D, 1}` (Hajdu–Tijdeman, arXiv:2408.04982, Lema 3.1).
+`log Aᵢ ≥ max{h(αᵢ), |log αᵢ|/D, 1/D}`. **Verificado en la fuente** (2026-12-11, PDF de Acta Arith., §1, p. 328, Tabla 1):
+Corolario 1 (`α₁, α₂` multiplicativamente independientes): `−C₁(m) D⁴ (max{log b' + 0,21, m/D, 1})² log A₁ log A₂`;
+Corolario 2 (además `α₁, α₂, log α₁, log α₂` reales positivos): `−C₂(m) D⁴ (max{log b' + 0,38, m/D, 1})² log A₁ log A₂`,
+para cada par de la Tabla 1 (`m = 10, 12, …, 30`; `C₁(20) = 25,2`, `C₂(10) = 25,2`, `C₂(12) = 23,4`). Las dos citas de
+segunda mano que usábamos (arXiv:2002.11366, Prop. 2.1: Cor. 2 con `m = 10`; arXiv:2408.04982, Lema 3.1: Cor. 1 con
+`m = 20`) son lecturas correctas de esa tabla. `D = [ℚ(α₁,α₂):ℚ]/[ℝ(α₁,α₂):ℝ] = 1`, `|αᵢ| ≥ 1`, `b₁, b₂ ≥ 1`.
 Con `α₂ = 2`, `α₁ = 3`, `D = 1`, `log A₂ = 1`, `log A₁ = log 3`, `b₂ = u₁`, `b₁ = u₂ ≤ u₁`: `b' = u₂ + u₁/log 3 ≤ 2u₁`
 y `25,2 log 3 < 28`. Las dos versiones implican entonces `LaurentBound`, que toma lo peor de cada una
 (`c = 0,38`, que vale para `b' ≤ 2u₁` porque `log` es creciente, y el piso `20`).

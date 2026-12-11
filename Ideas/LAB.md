@@ -354,7 +354,7 @@ Pedido del usuario: hacer los ocho pendientes de `PLAN.md` en una tanda.
    paso de `T` (`Collatz/Presburger.lean`, vía Ginsburg–Spanier de Mathlib; testigo: la sombra de −1). Cubre lo
    "lineal por clases de restos" con cualquier módulo, no sólo radio acotado. `Ideas/presburger.md`.
 3. **Sin el umbral de Rhin**: 1- y 2-ciclos condicionales a una cota de Laurent (2008) que vale para todo `H`, mucho más
-   débil que Rhin; alcanza porque `K ≥ 190 537` (`Collatz/LaurentCycles.lean`, usa `native_decide`). Cita de segunda mano.
+   débil que Rhin; alcanza porque `K ≥ 190 537` (`Collatz/LaurentCycles.lean`, usa `native_decide`). Cita verificada en la fuente el 2026-12-11 (Laurent 2008, Cor. 1 y 2, Tabla 1).
 4. **m-ciclos, m ≥ 3**: sin prueba. Sondeo: con la integralidad débil `nᵢ ≥ 2^{kᵢ} − 1` no hay ciclos racionales de 3
    tramos para `18 ≤ K ≤ 40` ni en `K = 41, 53`; falta un "lema G3" análogo a `key_ineq`.
 5. **Cotas de ciclos más altas**: el salto siguiente (10 781 274) pide descenso hasta ≈ 2^39,84, ~57× el cómputo de

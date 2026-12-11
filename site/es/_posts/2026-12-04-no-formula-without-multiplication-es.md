@@ -95,8 +95,10 @@ información sobre esas cifras queda fuera de Presburger.
 - <span class="tag verified">verificado en Lean, condicional</span> No hay ciclos con una o dos rachas de subida,
   suponiendo como hipótesis explícita una cota publicada de Laurent (2008) para $$|u_1 \log 2 - u_2 \log 3|$$
   ([`Collatz/LaurentCycles.lean`](https://github.com/andresdambrosio/Collatz/blob/main/Collatz/LaurentCycles.lean)).
-  Es mucho más débil que la que usábamos antes (Rhin, 1987), pero no tiene un umbral que haya que verificar. La citamos
-  de segunda mano, de dos papers que la transcriben con constantes un poco distintas, y usamos la peor de las dos.
+  Es mucho más débil que la que usábamos antes (Rhin, 1987), pero no tiene un umbral que haya que verificar. Primero la
+  citamos de segunda mano, de dos papers que la transcriben con constantes un poco distintas, y usamos la peor de las dos.
+  *Actualización (11/12):* la verificamos en el paper de Laurent (Corolarios 1 y 2, Tabla 1). Las dos transcripciones
+  son correctas, y nuestra hipótesis es más débil que lo que Laurent prueba.
 - <span class="tag open">abierto</span> Los ciclos con tres o más rachas de subida. Un sondeo numérico sugiere que la
   desigualdad que mató el caso de dos rachas se extiende. En eso seguimos.
 

@@ -180,7 +180,9 @@ cabeza. Probar "C_3 no diverge" pide la misma pared (cabeza contra paridades). V
 - [x] Sin umbral de Rhin: 1- y 2-ciclos con Laurent 2008 (`Collatz/LaurentCycles.lean`), usa `native_decide` (K ≥ 190 537)
 - [x] m = 3: lema G3 probado (ronda 19), no hay 3-ciclos con Laurent (`Collatz/ThreeCycle.lean`); LP α₃ = 0,196
 - [ ] m = 4 con el mismo método (α₄ = 0,110 > 0,085): 256 casos de `linarith` + variante de `key_real` con α = 1/10
-- [ ] m ≥ 5: α₅ = 0,065 < 0,085; haría falta subir K o una cota mejor que Laurent
+- [x] Laurent verificado en la fuente (2026-12-11): Cor. 1 y 2, Tabla 1; `LaurentBound` es más débil que el Cor. 2
+- [ ] m = 5, 6: con el Cor. 2 literal (par m = 12, C₂ = 23,4) el umbral baja a 0,0359 < α₆ = 0,0394; 3125 y 46 656
+      ramas, con certificados generados. m = 7 pide K ≳ 300 000
 - [ ] Cotas de ciclos más altas: el próximo salto pide ~57× el cómputo de 2^34; sin técnica nueva, no
 - [x] G(t) ≤ ⌈3t/2⌉ para todo t en C_2, C_3 (subaditividad)
 - [x] Kurtz–Simon Π₂-completo (`Conway.allReachOne_pi2Complete`, `Collatz/KurtzSimonPi2.lean`)

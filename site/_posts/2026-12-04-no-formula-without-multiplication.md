@@ -96,8 +96,9 @@ It is **not** progress toward a proof. It is a barrier: it says which formulas c
   published lower bound of Laurent (2008) for $$|u_1 \log 2 - u_2 \log 3|$$ as an explicit hypothesis
   ([`Collatz/LaurentCycles.lean`](https://github.com/andresdambrosio/Collatz/blob/main/Collatz/LaurentCycles.lean)).
   The bound is much weaker than the one we used before (Rhin, 1987), but it has no threshold that we would need to check.
-  We cite it secondhand, from two papers that transcribe it with slightly different constants, and we use the worse of
-  the two.
+  We first cited it secondhand, from two papers that transcribe it with slightly different constants, and used the worse
+  of the two. *Update (Dec 11):* we have since checked it against Laurent's paper (Corollaries 1 and 2, Table 1). Both
+  transcriptions are correct, and our hypothesis is weaker than what Laurent proves.
 - <span class="tag open">open</span> Cycles with three or more climbing runs. A numerical probe suggests that the
   inequality that killed the two-run case extends. That is what we work on next.
 

@@ -216,8 +216,9 @@ $K$, mientras que Laurent sólo permite algo como $e^{-28 (\log K)^2}$. Para $K$
 $K \ge 190\,537$ la cuenta cierra. **[Lean, condicional a Laurent]** `Laurent.no_one_cycle` y `Laurent.no_two_cycle`.
 
 **[Literatura]** La cota de Laurent no está demostrada en Lean: es un resultado del método de Baker y entra como
-hipótesis `LaurentBound`. La citamos de segunda mano, de dos papers que transcriben el corolario con constantes un poco
-distintas, y tomamos el peor caso de los dos.
+hipótesis `LaurentBound`. La verificamos en el paper original (Corolarios 1 y 2, Tabla 1): `LaurentBound` es más débil
+que el Corolario 2 aplicado a $\alpha_1 = 3$, $\alpha_2 = 2$ ($D = 1$, $\log A_1 = \log 3$, $\log A_2 = 1$), porque
+$25{,}2 \log 3 < 28$ y $\max\{\log b' + 0{,}38, 10\} \le \max\{\log(2u_1) + 0{,}38, 20\}$.
 
 ### Tres subidas: tampoco (con Laurent)
 
