@@ -1,0 +1,2823 @@
+[
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "En Lean: collatz_iff_terminates, los 11 subsistemas terminan, Farkas; el sistema entero no cede.",
+  "estado": "cerrada",
+  "veredictos": [],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "Fase 4; Collatz/Rewriting/",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h01",
+  "nombre": "Terminación del SRS de Yolcu–Aaronson–Heule",
+  "objeto": "automata",
+  "argumento": "certificado",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad",
+   "multiplicacion"
+  ],
+  "afirmacion": "Collatz ⟺ terminación de un sistema de reescritura; buscar interpretaciones matriciales.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": true,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Cert.forced y 24 instancias en Lean; no cierra: el certificado es por clases.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F5",
+    "estado": "VIOLA",
+    "texto": "potencial o regla por clases de restos: cerrado por Kohl y la ronda 10",
+    "fuente": "Kohl 2008; ronda 10 (déficit de 1 bit por paso impar)"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "Collatz/Forced.lean",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h02",
+  "nombre": "Clases forzadas y certificado de deriva",
+  "objeto": "medida",
+  "argumento": "certificado",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad"
+  ],
+  "afirmacion": "Toda órbita que no llega a 1 pasa por una clase A mod 2^m; certificado entero de deriva.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": 8,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "LP exacto: no existe potencial local; C_k tienen ciclos espurios.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F2",
+    "estado": "VIOLA",
+    "texto": "no usa tamaño ni signo: no separa los ciclos negativos ni sus sombras positivas",
+    "fuente": "ciclos −1, −5, −17 y sus sombras 2-ádicas (idea_filter F2; rondas 8, 10, 11)"
+   },
+   {
+    "juez": "auto",
+    "regla": "F4",
+    "estado": "VIOLA",
+    "texto": "radio acotado (8): ningún radio fijo alcanza (puntos mixtos)",
+    "fuente": "`Mixed.no_bounded_descent` (Collatz/MixedPoint.lean)"
+   },
+   {
+    "juez": "auto",
+    "regla": "PB",
+    "estado": "VIOLA",
+    "texto": "función de rango sin multiplicación: ninguna definible en Presburger baja en cada paso",
+    "fuente": "`PresburgerBarrier.no_presburger_ranking` (Collatz/Presburger.lean)"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 6, Ideas/acarreos.md",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h03",
+  "nombre": "Potenciales locales sobre la escalera de acarreos C_k",
+  "objeto": "automata",
+  "argumento": "potencial",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "integralidad"
+  ],
+  "afirmacion": "Un potencial que lee una ventana finita de dígitos baja en C_k y sube a Collatz.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Colapsa en lo ya sabido (Hercher m ≥ 92).",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F2",
+    "estado": "VIOLA",
+    "texto": "no usa tamaño ni signo: no separa los ciclos negativos ni sus sombras positivas",
+    "fuente": "ciclos −1, −5, −17 y sus sombras 2-ádicas (idea_filter F2; rondas 8, 10, 11)"
+   },
+   {
+    "juez": "auto",
+    "regla": "MITAD",
+    "estado": "AVISO",
+    "texto": "sólo ciclos: aunque funcione, no prueba Collatz sin la divergencia",
+    "fuente": "collatz_iff: Collatz ⟺ sin ciclos ∧ sin divergencia"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "LAB.md ronda 4",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h04",
+  "nombre": "Obstrucción por logaritmo discreto para ciclos",
+  "objeto": "ciclo",
+  "argumento": "diofantico",
+  "frente": [
+   "ciclos"
+  ],
+  "ingredientes": [
+   "tres",
+   "integralidad",
+   "multiplicacion"
+  ],
+  "afirmacion": "Restricciones de orden multiplicativo de 2 mod primos sobre los ciclos.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "predecesores con densidad positiva (hipótesis M2)",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "collatz_iff_density_one en Lean, condicional a PredDensity (M2); brecha exponencial.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F3",
+    "estado": "AVISO",
+    "texto": "el puente casi-todos → todos es el punto crítico; revisarlo a mano",
+    "fuente": "casi todos ≠ todos (Tao 2019; ronda 9)"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 9, Collatz/Density.lean",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h05",
+  "nombre": "Densidad 1 de los que llegan a 1 ⟺ Collatz",
+  "objeto": "medida",
+  "argumento": "conteo",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad"
+  ],
+  "afirmacion": "Collatz ⟺ densidad natural 1 de los que llegan a 1, con densidad positiva de predecesores.",
+  "puente": "casi_todos_a_todos"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": true,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Déficit exacto de 1 bit por paso impar, igual que con una base; −1 es punto fijo en ℤ₂ y ℤ₃.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F2",
+    "estado": "VIOLA",
+    "texto": "no usa tamaño ni signo: no separa los ciclos negativos ni sus sombras positivas",
+    "fuente": "ciclos −1, −5, −17 y sus sombras 2-ádicas (idea_filter F2; rondas 8, 10, 11)"
+   },
+   {
+    "juez": "auto",
+    "regla": "F5",
+    "estado": "VIOLA",
+    "texto": "potencial o regla por clases de restos: cerrado por Kohl y la ronda 10",
+    "fuente": "Kohl 2008; ronda 10 (déficit de 1 bit por paso impar)"
+   },
+   {
+    "juez": "auto",
+    "regla": "PB",
+    "estado": "VIOLA",
+    "texto": "función de rango sin multiplicación: ninguna definible en Presburger baja en cada paso",
+    "fuente": "`PresburgerBarrier.no_presburger_ranking` (Collatz/Presburger.lean)"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 10, scripts/two_base_exact.py",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h06",
+  "nombre": "Potenciales en dos bases",
+  "objeto": "automata",
+  "argumento": "potencial",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "integralidad"
+  ],
+  "afirmacion": "Un potencial que lee base 2 y base 3 a la vez baja en cada paso.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Equivale a la mitad de la conjetura (reformulación).",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "RF",
+    "estado": "AVISO",
+    "texto": "reduce a otro enunciado: verificar que no sea la conjetura reformulada",
+    "fuente": "Ideas/filtro_ideas.md: el filtro no ve reformulaciones"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 11A",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h07",
+  "nombre": "Potenciales no locales: excursión futura",
+  "objeto": "orbita",
+  "argumento": "potencial",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad",
+   "largo_no_acotado",
+   "multiplicacion"
+  ],
+  "afirmacion": "Potencial definido por la excursión futura de la órbita.",
+  "puente": "reduccion"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "La extensión no distingue 3x+1 de 5x+1.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F6",
+    "estado": "VIOLA",
+    "texto": "ataca ciclos sin usar la integralidad: no puede excluir ninguna palabra",
+    "fuente": "toda palabra periódica con 2^A > 3^k es un ciclo racional positivo (Böhm–Sontacchi)"
+   },
+   {
+    "juez": "auto",
+    "regla": "F7",
+    "estado": "AVISO",
+    "texto": "divergencia sin integralidad: probaría lo mismo para todo 3x+d",
+    "fuente": "ronda 15, Observación 3: sin integralidad, vale para todo 3x+d"
+   },
+   {
+    "juez": "auto",
+    "regla": "RF",
+    "estado": "AVISO",
+    "texto": "reduce a otro enunciado: verificar que no sea la conjetura reformulada",
+    "fuente": "Ideas/filtro_ideas.md: el filtro no ve reformulaciones"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 11B",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h08",
+  "nombre": "Dinámica holomorfa de extensiones enteras",
+  "objeto": "extension",
+  "argumento": "transferencia",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano"
+  ],
+  "afirmacion": "Usar Julia/Fatou de una extensión entera de Collatz (Letherman–Schleicher–Wood).",
+  "puente": "reduccion"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": 40,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Barrera del punto mixto en Lean: Mixed.no_bounded_descent.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F4",
+    "estado": "VIOLA",
+    "texto": "radio acotado (40): ningún radio fijo alcanza (puntos mixtos)",
+    "fuente": "`Mixed.no_bounded_descent` (Collatz/MixedPoint.lean)"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "rondas 11C y 12",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h09",
+  "nombre": "Inducción reforzada y descenso de radio acotado",
+  "objeto": "orbita",
+  "argumento": "minimo_contraejemplo",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad"
+  ],
+  "afirmacion": "Todo n tiene algo menor a distancia ≤ R en el grafo de T.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "El promedio diluye a = 1.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F1",
+    "estado": "VIOLA",
+    "texto": "no usa el 3: el mismo argumento valdría para 5x+1, que tiene ciclos",
+    "fuente": "5x+1 tiene ciclos y órbitas que crecen (idea_filter F1)"
+   },
+   {
+    "juez": "auto",
+    "regla": "F6",
+    "estado": "VIOLA",
+    "texto": "ataca ciclos sin usar la integralidad: no puede excluir ninguna palabra",
+    "fuente": "toda palabra periódica con 2^A > 3^k es un ciclo racional positivo (Böhm–Sontacchi)"
+   },
+   {
+    "juez": "auto",
+    "regla": "F7",
+    "estado": "AVISO",
+    "texto": "divergencia sin integralidad: probaría lo mismo para todo 3x+d",
+    "fuente": "ronda 15, Observación 3: sin integralidad, vale para todo 3x+d"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 11D",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h10",
+  "nombre": "Promediar sobre la familia 3x+a",
+  "objeto": "medida",
+  "argumento": "ergodico",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tamano"
+  ],
+  "afirmacion": "Probar algo en promedio sobre a y especializar a a = 1.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "G(t) = ⌈3t/2⌉: no hay t₀ con G(t₀) < t₀; la misma pared.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F2",
+    "estado": "VIOLA",
+    "texto": "no usa tamaño ni signo: no separa los ciclos negativos ni sus sombras positivas",
+    "fuente": "ciclos −1, −5, −17 y sus sombras 2-ádicas (idea_filter F2; rondas 8, 10, 11)"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 13, Ideas/acarreos.md",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h11",
+  "nombre": "C_3 por dentro: crecimiento de la cabeza",
+  "objeto": "automata",
+  "argumento": "invariante",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "integralidad",
+   "largo_no_acotado"
+  ],
+  "afirmacion": "Un juguete con el ingrediente que falta (acarreo) tiene cabeza que decrece.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Levantamiento n_k + t_k = ξM_k, pero sin ventana que violar.",
+  "estado": "cerrada",
+  "veredictos": [],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 14, Ideas/flp_mahler.md",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h12",
+  "nombre": "Flatto–Lagarias–Pollington / Mahler 3/2 → Syracuse",
+  "objeto": "extension",
+  "argumento": "transferencia",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad"
+  ],
+  "afirmacion": "Levantar la órbita a ξ(3/2)^n y usar ventanas de FLP.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Sin pares que choquen; 19/25 clases forzadas usan integralidad.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F4",
+    "estado": "AVISO",
+    "texto": "no declara caminos de largo no acotado",
+    "fuente": "`Mixed.no_bounded_descent` (Collatz/MixedPoint.lean)"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 15, Ideas/anfitrion.md",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h13",
+  "nombre": "El anfitrión del contraejemplo",
+  "objeto": "orbita",
+  "argumento": "minimo_contraejemplo",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "signo",
+   "integralidad"
+  ],
+  "afirmacion": "Un contraejemplo fuerza clases y pares que chocan.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Es la barrera de Dirichlet otra vez.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F2",
+    "estado": "VIOLA",
+    "texto": "no usa tamaño ni signo: no separa los ciclos negativos ni sus sombras positivas",
+    "fuente": "ciclos −1, −5, −17 y sus sombras 2-ádicas (idea_filter F2; rondas 8, 10, 11)"
+   },
+   {
+    "juez": "auto",
+    "regla": "MITAD",
+    "estado": "AVISO",
+    "texto": "sólo ciclos: aunque funcione, no prueba Collatz sin la divergencia",
+    "fuente": "collatz_iff: Collatz ⟺ sin ciclos ∧ sin divergencia"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 16, Ideas/rigidez_ciclos.md",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h14",
+  "nombre": "Rigidez de palabras de ciclo",
+  "objeto": "ciclo",
+  "argumento": "invariante",
+  "frente": [
+   "ciclos"
+  ],
+  "ingredientes": [
+   "tres",
+   "integralidad"
+  ],
+  "afirmacion": "Las palabras de paridad de ciclos son rígidas.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Banco útil; ninguna técnica pasa.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es juguete, no un enfoque de prueba: vale por su retorno parcial"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 16, Ideas/antihydra.md",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "juguete",
+  "id": "h15",
+  "nombre": "Antihydra como banco de prueba",
+  "objeto": "logica",
+  "argumento": "certificado",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tamano",
+   "integralidad"
+  ],
+  "afirmacion": "Técnicas que no prueban Antihydra (BB(6)) no pueden probar Collatz.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Sándwich por bloques en Lean; los 593 son todos para j ≤ 970; sin vía nueva.",
+  "estado": "cerrada",
+  "veredictos": [],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 17, Collatz/Paradoxical.lean",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h16",
+  "nombre": "Bloques paradójicos de Rozier–Terracol",
+  "objeto": "orbita",
+  "argumento": "conteo",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad",
+   "largo_no_acotado"
+  ],
+  "afirmacion": "Finitud de los paradójicos.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Ni siquiera certifica el control 𝔽₂[x]; Hankel ~φ^m.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F2",
+    "estado": "VIOLA",
+    "texto": "no usa tamaño ni signo: no separa los ciclos negativos ni sus sombras positivas",
+    "fuente": "ciclos −1, −5, −17 y sus sombras 2-ádicas (idea_filter F2; rondas 8, 10, 11)"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 18, Ideas/certificados_marcadores.md",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h17",
+  "nombre": "Certificados con marcadores de fin",
+  "objeto": "automata",
+  "argumento": "certificado",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "integralidad"
+  ],
+  "afirmacion": "Certificados de terminación con marcadores leen la parada como serie racional.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Barrera en Lean: no_presburger_ranking.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es barrera, no un enfoque de prueba: vale por su retorno parcial"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "ronda 18, Collatz/Presburger.lean",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "barrera",
+  "id": "h18",
+  "nombre": "Función de rango en Presburger",
+  "objeto": "logica",
+  "argumento": "potencial",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad"
+  ],
+  "afirmacion": "Una función de rango lineal por clases (cualquier módulo) baja en cada paso.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": true
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Π₂-completo (Kurtz–Simon) en Lean.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es barrera, no un enfoque de prueba: vale por su retorno parcial"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "Collatz/KurtzSimonPi2.lean",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "barrera",
+  "id": "h19",
+  "nombre": "Método uniforme para funciones afines por tramos",
+  "objeto": "logica",
+  "argumento": "transferencia",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tamano",
+   "integralidad"
+  ],
+  "afirmacion": "Un método que decida 'toda órbita llega a 1' para la familia de Conway.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "Sin m-ciclos para m ≤ 3 (Lean), m ≤ 6 al alcance; sólo ciclos.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "MITAD",
+    "estado": "AVISO",
+    "texto": "sólo ciclos: aunque funcione, no prueba Collatz sin la divergencia",
+    "fuente": "collatz_iff: Collatz ⟺ sin ciclos ∧ sin divergencia"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "rondas 18–19, ThreeCycle/LaurentCor",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h20",
+  "nombre": "Ciclos por tramos + Laurent",
+  "objeto": "ciclo",
+  "argumento": "diofantico",
+  "frente": [
+   "ciclos"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad",
+   "multiplicacion"
+  ],
+  "afirmacion": "Identidad por tramos + integralidad + LP + Laurent excluyen m-ciclos.",
+  "puente": "no_necesita"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "ninguno conocido",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "tendsto_nonDesc y Korec en Lean; el puente a todos no existe.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F3",
+    "estado": "AVISO",
+    "texto": "el puente casi-todos → todos es el punto crítico; revisarlo a mano",
+    "fuente": "casi todos ≠ todos (Tao 2019; ronda 9)"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "Collatz/Terras.lean",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h21",
+  "nombre": "Terras / Korec: casi todos descienden",
+  "objeto": "medida",
+  "argumento": "conteo",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad"
+  ],
+  "afirmacion": "Los n que nunca bajan de sí mismos tienen densidad 0.",
+  "puente": "casi_todos_a_todos"
+ },
+ {
+  "padres": [],
+  "mecanismo_puente": "Eliahou / Farey",
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "experimento": "",
+  "retorno_parcial": "15 601 (kernel), 190 537 (native_decide); el próximo salto cuesta 57×.",
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "MITAD",
+    "estado": "AVISO",
+    "texto": "sólo ciclos: aunque funcione, no prueba Collatz sin la divergencia",
+    "fuente": "collatz_iff: Collatz ⟺ sin ciclos ∧ sin divergencia"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 0
+  },
+  "fuente": "Fase 3b",
+  "generacion": 0,
+  "operador": "historia",
+  "tipo": "enfoque",
+  "id": "h22",
+  "nombre": "Cotas de período de ciclos por cómputo",
+  "objeto": "ciclo",
+  "argumento": "certificado",
+  "frente": [
+   "ciclos"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad"
+  ],
+  "afirmacion": "Descenso verificado hasta N + Eliahou ⇒ período ≥ f(N).",
+  "puente": "finito_a_infinito"
+ },
+ {
+  "id": "g1-s1",
+  "nombre": "Límite del método de Krasikov–Lagarias",
+  "generacion": 1,
+  "operador": "semilla",
+  "padres": [],
+  "objeto": "arbol_inverso",
+  "argumento": "certificado",
+  "puente": "reduccion",
+  "mecanismo_puente": "Collatz ⟺ densidad 1 de la cuenca de 1 sólo con PredDensity (M2); las desigualdades en diferencias de Krasikov–Lagarias dan π_a(x) ≥ x^{γ_k}. Aunque γ_k → 1 no da densidad positiva: el puente queda abierto y lo que se gana es medir hasta dónde llega el método.",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "afirmacion": "Los exponentes γ_k que salen del sistema de desigualdades en diferencias de Krasikov–Lagarias módulo 3^k (γ_11 ≈ 0,84) convergen a un límite γ_∞ < 1, estimable por extrapolación de k = 1…13, y por lo tanto el método no puede dar ni siquiera π_1(x) ≥ x^{1−ε}.",
+  "experimento": "Reimplementar el sistema no lineal de KL (programación lineal sobre las funciones auxiliares por clase mod 3^k, con el truco de la iteración monótona) para k = 1…12 o 13, registrar γ_k y ajustar γ_k = γ_∞ − c·ρ^k. Si la serie se aplana claramente por debajo de 1, la idea se sostiene como barrera; si crece sin aplanarse hacia 1, se cae la afirmación.",
+  "retorno_parcial": "Tabla γ_k reproducida (control de KL 2003) y, si se aplana, una barrera cuantitativa del método de desigualdades en diferencias; los certificados LP para k chico se pueden verificar en Lean con aritmética racional.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es barrera, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "La pregunta por el límite de γ_k ya está planteada: la conjetura de Krasikov (citada en Applegate–Lagarias 1995, Density bounds II) dice que los sistemas para k grande darían x^{1−ε}, y los autores dicen que la evidencia numérica la apoya fuertemente. La idea afirma lo contrario (γ_∞ < 1): es un chequeo útil contra una creencia publicada, no una pregunta nueva.",
+    "fuente": "Krasikov–Lagarias, Acta Arith. 109 (2003), arXiv:math/0205002; Applegate–Lagarias, Math. Comp. 64 (1995) 427–438 (Density bounds II: Krasikov inequalities)"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "Extrapolar γ_k para k ≤ 13 no demuestra γ_∞ < 1: a lo sumo da evidencia, no una barrera del método; y el costo de k = 12–13 (≈3^k clases en el programa no lineal) está subestimado en 1 día. Revisar qué dicen ya Applegate–Lagarias 1995 sobre el límite del método antes de reimplementar.",
+    "fuente": "argumento (sin cómputo)"
+   }
+  ],
+  "puntajes": {
+   "novedad": 1,
+   "falsable": 3,
+   "retorno": 1,
+   "costo_dias": 1
+  },
+  "fuente": "Krasikov–Lagarias 2003 (Acta Arith.), Applegate–Lagarias 1995; ronda 9 (h05) para el puente",
+  "tipo": "barrera"
+ },
+ {
+  "id": "g1-s2",
+  "nombre": "Ley armónica para la densidad de cuencas de ciclos",
+  "generacion": 1,
+  "operador": "semilla",
+  "padres": [],
+  "objeto": "arbol_inverso",
+  "argumento": "diofantico",
+  "puente": "casi_todos_a_todos",
+  "mecanismo_puente": "Si la cuenca de un ciclo hipotético de 3x+1 tiene densidad ≍ 3κΛ > 0 (Λ = A·log 2 − k·log 3, acotado por debajo por Laurent), un teorema tipo Tao con f constante la prohibiría. Ese teorema no existe: es la misma brecha de la ronda 9; la idea sólo convierte un ciclo en una cuenca de densidad positiva con constante explícita.",
+  "frente": [
+   "ciclos"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "afirmacion": "Para 3x+d (d impar, coprimo con 3), la densidad natural de la cuenca de un ciclo C es κ_d·Σ_{x∈C impar} 1/x·(1+o(1)), con κ_d independiente del ciclo; por la identidad Σ log(1 + d/(3x)) = A·log 2 − k·log 3 =: Λ(C), equivale a densidad ≈ (3κ_d/d)·Λ(C): la cuenca es proporcional a la forma lineal en logaritmos del ciclo.",
+  "experimento": "Para d ≤ 200, correr todos los n ≤ 10^8 bajo 3x+d hasta caer en un ciclo, contar la cuenca de cada ciclo y comparar δ(C) con Σ_{x∈C} 1/x. Se sostiene si el cociente δ(C)/Σ 1/x es constante (±10 %) entre los ciclos de un mismo d, para todos los d con ≥ 2 ciclos; muere si hay ciclos del mismo d con cocientes que difieren en un factor ≥ 2.",
+  "retorno_parcial": "Una ley empírica (o refutada) sobre cuencas de ciclos de 3x+d con tabla de datos, y la constante κ_d; da una predicción cuantitativa para la cuenca de un ciclo de 3x+1 con k ≥ 190 537 vía la cota de Laurent.",
+  "estado": "muerta",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es dato, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "OK",
+    "texto": "No encontré en una búsqueda rápida la fórmula 'densidad de la cuenca ∝ Σ 1/x ∝ Λ(C)' para 3x+d. Lo cercano: Belaga–Mignotte (Exp. Math. 1998) y Lagarias (1990) sobre ciclos de 3x+d, y el modelo de Poisson de Cox (JIS 2012) para la cantidad de ciclos, ninguno con densidades de cuencas. Antes de publicar conviene revisar Lagarias 1990 (Acta Arith. 56) a mano.",
+    "fuente": "búsqueda rápida; Belaga–Mignotte, Exp. Math. 7 (1998); Cox, J. Integer Seq. 15 (2012)"
+   },
+   {
+    "juez": "solidez",
+    "estado": "VIOLA",
+    "texto": "La ley armónica falla con margen: en 3x+5 (n impares ≤ 2·10⁶, coprimos con d) el cociente densidad/Σ1/x vale 5,9 para el ciclo de mínimo 19 y 0,18 para el ciclo {1} (factor ≈ 33); en 3x+13 los cinco ciclos de largo 5 con Σ1/x ≈ 0,0121 (iguales hasta 10⁻⁴) tienen densidades de 0,020 a 0,047 (factor 2,3), lo que cumple el propio criterio de muerte.",
+    "fuente": "/private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/s2_basins.py"
+   }
+  ],
+  "puntajes": {
+   "novedad": 2,
+   "falsable": 3,
+   "retorno": 0,
+   "costo_dias": 1
+  },
+  "fuente": "Analogía propia: identidad de ciclo (RunCycle) + densidad de árboles c_a ≍ 1/a medida en la ronda 9 (scripts/tree_density.py); no la encontré en Lagarias 1990 ni en Belaga–Mignotte, pero no lo revisé a fondo",
+  "tipo": "dato"
+ },
+ {
+  "id": "g1-s3",
+  "nombre": "Kurtz–Simon con deriva negativa",
+  "generacion": 1,
+  "operador": "semilla",
+  "padres": [],
+  "objeto": "logica",
+  "argumento": "ergodico",
+  "puente": "no_necesita",
+  "mecanismo_puente": "",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": true
+  },
+  "transferencia": null,
+  "afirmacion": "Las funciones afines por tramos kstep R M de Collatz/Conway/Affine.lean (reglas FRACTRAN q₁·(n/q₂) si q₂ ∣ n, si no (n+1)/2) tienen deriva logarítmica media negativa sobre los restos mod lcm(q₂) (o se pueden rellenar para tenerla sin alterar las órbitas codificadas). Entonces '¿toda órbita llega a 1?' sigue siendo Π₂-completo restringido a funciones con deriva negativa: la deriva negativa, el ingrediente que separa 3x+1 de 5x+1, no alcanza para ningún método uniforme.",
+  "experimento": "Reimplementar en Python rules/kstep para varias máquinas M chicas (las del test de Conway.lean), calcular la deriva Σ_r log(a_r)/m sobre los restos r mod m = lcm de los q₂ (a_r = q₁/q₂ o 1/2) y la deriva empírica en n ≤ 10^7. Si es negativa, se sostiene; si alguna es positiva, probar el relleno (más clases (n+1)/2) y chequear que las órbitas de los n codificados no cambian.",
+  "retorno_parcial": "Una barrera nueva formalizable en Lean: Π₂-completitud de la familia afín con deriva negativa (refina allReachOne_pi2Complete y la barrera KS del filtro).",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es barrera, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "No encontré un enunciado explícito de que el problema siga siendo Π₂-completo con deriva negativa. Hay precedentes de indecidibilidad para funciones periódicamente lineales (Conway 1972; Burckel 1994, TCS 123, 'toda n llega a 0' indecidible; Kurtz–Simon 2007; ver el survey de Michel–Margenstern en The Ultimate Challenge). Relleno para tener deriva negativa es probablemente fácil y de nivel folclore: el resultado sería una observación más que un teorema nuevo.",
+    "fuente": "Burckel 1994 (TCS 123, 397–406); Kurtz–Simon 2007; Michel–Margenstern 2010 (survey); búsqueda rápida"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "La deriva de Haar de kstep da negativa en todas las máquinas sin addc que probé (de −0,8 a −3,7, incluidas máquinas adversarias que saltan todas al final), pero con addc de k grande es positiva (M = [addc 0 20 0], R = 1: +1,47), así que hace falta el relleno addc → k·inc o restringirse a programas mortales, que no usan addc. Falta además una prueba para toda máquina (lo que domina es el borrado de pares n ↦ n/(q_i q_j)), y como las ramas no son relativamente primas Haar no es invariante: esta deriva no tiene el papel que tiene en 3x+1 frente a 5x+1, así que el enunciado sobre la 'deriva negativa' queda sobredimensionado.",
+    "fuente": "/private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/s3_kstep_drift.py, /private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/s3_kstep_drift_big.py, /private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/s3_adversarial.py"
+   }
+  ],
+  "puntajes": {
+   "novedad": 1,
+   "falsable": 3,
+   "retorno": 2,
+   "costo_dias": 1
+  },
+  "fuente": "Kurtz–Simon 2007; Collatz/KurtzSimonPi2.lean y Collatz/Conway/Affine.lean; LAB.md 'Dos hechos' (deriva)",
+  "tipo": "barrera"
+ },
+ {
+  "id": "g1-s4",
+  "nombre": "Crecimiento como sombra de ciclos racionales negativos",
+  "generacion": 1,
+  "operador": "semilla",
+  "padres": [],
+  "objeto": "extension",
+  "argumento": "ergodico",
+  "puente": "reduccion",
+  "mecanismo_puente": "Todo bloque de paridad expansivo w (3^k > 2^L) lo sigue exactamente el entero n ≡ x_w (mod 2^L), con x_w < 0 el punto periódico racional de w^∞ (Böhm–Sontacchi). Si el crecimiento de toda órbita que crece se concentra en sombras de ciclos negativos de período ≤ P, la divergencia se reduce a que un entero positivo siga esas sombras con frecuencia positiva, que es la barrera F2 dicha en forma cuantitativa.",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tamano"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "afirmacion": "En órbitas que crecen mucho tiempo (5x+1 desde 7; tramos ascendentes de los récords de trayectoria de 3x+1), al menos la mitad del crecimiento logarítmico neto se explica por bloques que siguen 2-ádicamente a ciclos racionales negativos de período ≤ P = 12; o sea, el crecimiento no es genérico sino que viene de sombras de período corto.",
+  "experimento": "Enumerar los ciclos racionales negativos de período ≤ 12 (palabras primitivas con 3^k > 2^L y su x_w), descomponer con programación dinámica las palabras de paridad de (i) 5x+1 desde 7, 10^6 pasos, (ii) los récords de trayectoria de 3x+1 hasta 2^60 (lista de Oliveira e Silva) en bloques sombra o genéricos, maximizando la cobertura, y medir qué fracción del crecimiento aportan las sombras en función de P. Comparar con palabras de Bernoulli condicionadas a crecer.",
+  "retorno_parcial": "Dato cuantitativo sobre cómo crecen las órbitas largas (sombras cortas o fluctuación genérica), útil para decidir si la dirección 2 de la ronda 8 tiene un núcleo finito.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es dato, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "Que los récords sigan sombras (2^k−1 sigue a −1, ciclos racionales negativos) es folclore; Rozier–Terracol (arXiv:2502.00948) y Lagarias 1990 (ciclos racionales) tratan cosas cercanas. La medición cuantitativa ('al menos la mitad del crecimiento') no la encontré.",
+    "fuente": "Rozier–Terracol, Discrete Math. 349 (2026), arXiv:2502.00948; Lagarias, Acta Arith. 56 (1990)"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "Tal como está definida, la cobertura es casi tautológica: todo bloque expansivo de largo ≤ 12 es por definición un período de un ciclo racional negativo, así que la programación dinámica cubre casi todo el crecimiento sin importar la órbita. Hay que exigir que cada sombra abarque ≥ 2 períodos (o largo ≥ c·p) y compararlo con palabras de Bernoulli condicionadas; si no, el dato no discrimina.",
+    "fuente": "argumento"
+   }
+  ],
+  "puntajes": {
+   "novedad": 1,
+   "falsable": 1,
+   "retorno": 1,
+   "costo_dias": 1
+  },
+  "fuente": "Ronda 8, dirección 2 (positividad a escala 2-ádica fina); Böhm–Sontacchi; filtro F2",
+  "tipo": "dato"
+ },
+ {
+  "id": "g1-s5",
+  "nombre": "Potencial con singularidades en los ciclos negativos",
+  "generacion": 1,
+  "operador": "semilla",
+  "padres": [],
+  "objeto": "extension",
+  "argumento": "potencial",
+  "puente": "local_a_global",
+  "mecanismo_puente": "El potencial V(n) = log₂ n + Σ_{c ∈ 𝒞_P} α_c·δ_c(n) usa la profundidad de coincidencia 2-ádica δ_c (no acotada, hasta log n) con los ciclos negativos de período ≤ P; se pide que baje en cada macropaso, donde un macropaso recorre entero un bloque sombra (largo no acotado). Si bajara en n ≤ 2^24 con P fijo, faltaría probarlo para todo n con un argumento de tamaño.",
+  "frente": [
+   "divergencia",
+   "ciclos"
+  ],
+  "ingredientes": [
+   "tamano",
+   "signo",
+   "largo_no_acotado"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "afirmacion": "El déficit de 1 bit por paso impar (ronda 10) baja estrictamente al agregar términos de sombra de los ciclos −1, −5, −17 y de los racionales negativos de período ≤ P, y tiende a 0 cuando P crece; si en cambio queda fijo en 1 para todo P, se obtiene la barrera de que ni siquiera la distancia 2-ádica a todos los ciclos negativos ayuda.",
+  "experimento": "LP sobre n impar ≤ 2^22: variables α_c (c en los ciclos negativos de período ≤ P, P = 1…10) y holgura ε; restricción V(macropaso(n)) ≤ V(n) − ε·(pasos impares del macropaso). Registrar el ε óptimo (o el déficit) en función de P; validar con las sombras 2^K m − 1 y los puntos mixtos.",
+  "retorno_parcial": "Curva déficit(P): o una barrera nueva (los ciclos negativos no bastan) o un indicio de que el obstáculo está en el conjunto infinito de ciclos negativos.",
+  "estado": "muerta",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F1",
+    "estado": "VIOLA",
+    "texto": "no usa el 3: el mismo argumento valdría para 5x+1, que tiene ciclos",
+    "fuente": "5x+1 tiene ciclos y órbitas que crecen (idea_filter F1)"
+   },
+   {
+    "juez": "auto",
+    "regla": "F6",
+    "estado": "VIOLA",
+    "texto": "ataca ciclos sin usar la integralidad: no puede excluir ninguna palabra",
+    "fuente": "toda palabra periódica con 2^A > 3^k es un ciclo racional positivo (Böhm–Sontacchi)"
+   },
+   {
+    "juez": "auto",
+    "regla": "F7",
+    "estado": "AVISO",
+    "texto": "divergencia sin integralidad: probaría lo mismo para todo 3x+d",
+    "fuente": "ronda 15, Observación 3: sin integralidad, vale para todo 3x+d"
+   },
+   {
+    "juez": "auto",
+    "regla": "PB",
+    "estado": "VIOLA",
+    "texto": "función de rango sin multiplicación: ninguna definible en Presburger baja en cada paso",
+    "fuente": "`PresburgerBarrier.no_presburger_ranking` (Collatz/Presburger.lean)"
+   }
+  ],
+  "puntajes": {
+   "novedad": 1,
+   "falsable": 3,
+   "retorno": 1,
+   "costo_dias": 1
+  },
+  "fuente": "Ronda 10 (scripts/two_base_exact.py), filtro C3 y C9; analogía con funciones de Lyapunov singulares en órbitas repulsoras",
+  "tipo": "enfoque"
+ },
+ {
+  "id": "g1-s6",
+  "nombre": "Heurística de conteo de ciclos calibrada en 3x+d",
+  "generacion": 1,
+  "operador": "transferencia",
+  "padres": [],
+  "objeto": "ciclo",
+  "argumento": "transferencia",
+  "puente": "reduccion",
+  "mecanismo_puente": "No hay puente a una prueba: el modelo tipo Cramér ('d·S_w es divisible por D = 2^A − 3^k con probabilidad gcd(D,d)/D') reduce la cantidad esperada de ciclos a una suma explícita; sirve sólo si se calibra en 3x+d, donde los ciclos existen.",
+  "frente": [
+   "ciclos"
+  ],
+  "ingredientes": [
+   "integralidad",
+   "tamano"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": "Modelo de Cramér para primos (probabilidad de divisibilidad independiente), aplicado a la ecuación x = d·S_w/(2^A − 3^k)",
+  "afirmacion": "El número esperado E(d) = Σ_{(k,A): 2^A > 3^k} (1/A)·Σ_w [condición de paridad]·gcd(D,d)/D predice dentro de un factor 2 la cantidad de ciclos primitivos de 3x+d para d ≤ 1000, y la misma suma para d = 1 con k ≥ 190 537 da una cantidad esperada < 10^{-1000}.",
+  "experimento": "Enumerar por fuerza bruta los ciclos de 3x+d (n ≤ 10^7 o lo que alcance, d ≤ 1000 impar, no múltiplo de 3) y comparar con E(d) calculado con sumas por (k, A) (los binomiales se suman en forma cerrada por par (k,A)). Muere si el cociente observado/E(d) no es estable (por ejemplo, depende fuertemente de d mod 3^j o de gcd(D, d)).",
+  "retorno_parcial": "Una heurística calibrada y publicable en el blog con etiqueta 'heuristic'; dice además qué parte de la estructura de 3x+d (gcd con D, d mod 3) la heurística no captura.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es dato, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "Heurísticas de conteo de ciclos de 3x+d ya existen: Cox (J. Integer Seq. 15, 2012, 'cycles of 3n+d') reporta que una Poisson modela bien la cantidad de ciclos para d < 100; Lagarias 1990 y Belaga–Mignotte también, y Tao hizo una cuenta heurística parecida para 3x+1. La suma E(d) concreta puede tener detalles propios, pero el núcleo es conocido.",
+    "fuente": "Cox, JIS 15 (2012) Art. 12.x (cs.uwaterloo.ca/journals/JIS/VOL15/Cox/cox10.pdf); Lagarias 1990; Belaga–Mignotte 1998"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "La cola para d = 1 es razonable: C(A,k)/D ≈ 2^{−0,05A}, que para A ≈ 3·10⁵ da ≪ 10⁻¹⁰⁰⁰. Pero en E(d) los términos con D | d (por ejemplo (k,A) = (1,2), D = 1) son deterministas y cuentan ciclos triviales o no primitivos (los múltiplos de ciclos de 3x+d' con d' | d): hay que sacarlos antes de comparar contra los ciclos primitivos. Sin cómputo propio.",
+    "fuente": "argumento"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 1,
+   "costo_dias": 1
+  },
+  "fuente": "Lagarias 1990 (ciclos de 3x+k), Belaga–Mignotte; modelo de Cramér",
+  "tipo": "dato"
+ },
+ {
+  "id": "g1-s7",
+  "nombre": "Dicotomía de deriva en 𝔽₂[x]: f ↦ g·f + 1",
+  "generacion": 1,
+  "operador": "semilla",
+  "padres": [],
+  "objeto": "extension",
+  "argumento": "certificado",
+  "puente": "reduccion",
+  "mecanismo_puente": "Ninguno directo a ℤ: el modelo de juguete separa la deriva (deg g − 2 por paso impar) del resto; volver a ℤ exige acarreos, que es lo que cerró la ronda 6. Se reduce la pregunta '¿qué usa la prueba de 𝔽₂[x]?' a un experimento.",
+  "frente": [
+   "divergencia",
+   "ciclos"
+  ],
+  "ingredientes": [],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "afirmacion": "Para T_g(f) = f/x si x ∣ f, si no g·f + 1 (con g(0) = 1) sobre 𝔽₂[x]: con deg g = 1 toda órbita llega a 1 (Hicks–Mullen–Yucas–Zavislak), con deg g ≥ 3 hay órbitas de grado no acotado con un certificado explícito (familia f_t con deg f_{t+1} > deg f_t), y deg g = 2, el caso crítico de deriva 0 que no tiene análogo en ℤ, tiene ciclos no triviales o crecimiento según g.",
+  "experimento": "Enumerar todas las f con deg ≤ 22 para g ∈ {x+1, x²+1, x²+x+1, x³+x+1, x³+x²+1}, detectar ciclos y crecimiento (grado > 200), y buscar un certificado automático de divergencia (palabra periódica de paridad con crecimiento de grado) para deg g = 3. Para g = x+1, extraer qué usa la prueba conocida: si no usa el grado (deriva), el juguete no informa sobre el ingrediente separador.",
+  "retorno_parcial": "Un modelo resuelto donde la dicotomía 3x+1 / 5x+1 (F1) se ve con teoremas, formalizable en Lean con Polynomial (ZMod 2); controla métodos (un método que no distinga g = x+1 de g = x³+x+1 en 𝔽₂[x] cae por F1).",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es juguete, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "Casi todo está en Nichols, 'Analogues of the 3x+1 problem in polynomial rings of characteristic 2' (arXiv:1610.02545, 2016): estudia mx+1 en F₂[t], encuentra un ciclo que refuta el análogo para m = t²+t+1, trayectorias que parecen divergir para deg m > 2, y la probabilidad de parada P_m = 1 si deg m ≤ 2 (raíz de z^d − 2z + 1 si d > 2). Lo único posiblemente nuevo es un certificado explícito de divergencia para deg g = 3.",
+    "fuente": "Nichols, arXiv:1610.02545; Hicks–Mullen–Yucas–Zavislak, Amer. Math. Monthly 2008; Inselmann arXiv:2401.12781"
+   },
+   {
+    "juez": "solidez",
+    "estado": "OK",
+    "texto": "Lo comprobé por fuerza bruta (todas las f de grado ≤ 14): con g = x+1 sólo aparece el ciclo de 1; con grado 2 hay muchos ciclos no triviales (x²+1: 1439 ciclos, por ejemplo f = 7 con largo 6) y órbitas que pasan de grado 200; con grado 3 predomina el crecimiento (6435 órbitas pasan de grado 200 con x³+x+1). Es consistente con la dicotomía enunciada.",
+    "fuente": "/private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/s7_f2x.py"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 2,
+   "costo_dias": 1
+  },
+  "fuente": "Hicks–Mullen–Yucas–Zavislak 2008 (análogo polinomial del 3N+1); ronda 6 (Ideas/acarreos.md)",
+  "tipo": "juguete"
+ },
+ {
+  "id": "g1-s8",
+  "nombre": "Exponente de Cramér–Lundberg γ = 1 para las excursiones",
+  "generacion": 1,
+  "operador": "semilla",
+  "padres": [],
+  "objeto": "medida",
+  "argumento": "ergodico",
+  "puente": "casi_todos_a_todos",
+  "mecanismo_puente": "La predicción #{n ≤ X : pico(n) ≥ n^{1+δ}} ≈ X^{1−δ} haría finitos (heurísticamente) los n con pico ≥ n^{2+ε}, pero pasar de conteo a 'ninguno' es exactamente F3: no hay puente, sólo una medida precisa de la cola.",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "afirmacion": "En el modelo de paseo al azar de Syracuse (paso log 3 − v·log 2, v geométrica), el exponente de Cramér–Lundberg γ, raíz de 3^γ = 2^{1+γ} − 1, es exactamente γ = 1 (porque 3 = 2² − 1); por lo tanto #{n ≤ X : máx de la órbita ≥ n^{1+δ}} = X^{1−δ+o(1)} para 0 < δ < 1, y los enteros reales siguen esa ley.",
+  "experimento": "Para n ≤ 2^32 calcular el pico de la órbita y contar, para δ = 0,1…0,9, los n con pico ≥ n^{1+δ}; ajustar log(conteo)/log X en varias escalas X = 2^20…2^32. Muere si el exponente ajustado se aparta de 1 − δ en más de 0,05 de forma estable; comparar con 5x+1, donde no hay γ > 0 (deriva positiva).",
+  "retorno_parcial": "Una ley de colas medida y con la explicación exacta γ = 1 (que usa 3 = 2² − 1); se puede citar en el libro como heurística verificada numéricamente.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es dato, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "El exponente de la cola del máximo en el modelo de paseo al azar es parte del análisis de grandes desvíos de Lagarias–Weiss (1992) y Kontorovich–Lagarias (arXiv:0910.1944), que predicen máximos ~ n²; la verificación numérica de picos es la de Oliveira e Silva (Math. Comp. 1999). Que γ = 1 por 3 = 2² − 1 es la misma cuenta. Sólo la verificación fina del conteo X^{1−δ} podría ser un aporte menor.",
+    "fuente": "Lagarias–Weiss, Ann. Appl. Probab. 2 (1992); Kontorovich–Lagarias arXiv:0910.1944; Oliveira e Silva, Math. Comp. 68 (1999)"
+   },
+   {
+    "juez": "solidez",
+    "estado": "OK",
+    "texto": "La cuenta es correcta: E[e^{γX}] = 3^γ/(2^{1+γ} − 1), que vale 1 en γ = 1 porque 3 = 4 − 1, de donde #{pico ≥ n^{1+δ}} ≈ X^{1−δ}. Es heurística conocida (modelos estocásticos de Lagarias–Weiss), con novedad ≈ 0. Ojo: las correcciones o(1) pueden superar la tolerancia de 0,05 a escala 2^32, así que el criterio de muerte puede dispararse por efectos de escala finita.",
+    "fuente": "argumento"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 1,
+   "costo_dias": 0.5
+  },
+  "fuente": "Lagarias–Weiss 1992 (modelos estocásticos, picos ~ n²); Kontorovich–Lagarias; teoría de ruina de Cramér–Lundberg",
+  "tipo": "dato"
+ },
+ {
+  "id": "g1-s9",
+  "nombre": "Familia de sombras 2^L·m − 1 certificada",
+  "generacion": 1,
+  "operador": "semilla",
+  "padres": [],
+  "objeto": "orbita",
+  "argumento": "certificado",
+  "puente": "finito_a_infinito",
+  "mecanismo_puente": "Sólo cubre una familia finita (L ≤ L₀, m ≤ M); la parte infinita sería una ley t(2^L m − 1) ≤ c·L + C(m) que no se sabe probar: el puente no se cruza, se mide.",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tamano",
+   "integralidad"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "afirmacion": "Toda sombra n = 2^L·m − 1 con L ≤ 2000 y m ≤ 100 impar llega a 1, con tiempo de parada total ≤ c·L + C(m) para una constante c medible; tras los L pasos de subida, el valor 3^L·m − 1 cae como un entero genérico (su comportamiento posterior depende sólo de L mod 2^j y de m).",
+  "experimento": "Calcular con gmpy2 las órbitas de 2^L m − 1 para L ≤ 2000, m ≤ 100 impar; ajustar t/L y la distribución del tiempo posterior a la subida contra el modelo de paseo al azar. En Lean, native_decide para L ≤ 300, m = 1 (teorema de familia).",
+  "retorno_parcial": "Un teorema finito en Lean sobre la familia de sombras de −1 (las que matan los potenciales) y datos sobre cuánto 'recuerda' la órbita de la sombra después de salir.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es dato, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "OK",
+    "texto": "La subida 2^L m − 1 → 3^L m − 1 es folclore, y hay datos de tiempos de parada de 2^n − 1 en OEIS. Es una verificación numérica sin pretensión de novedad, y la autoevaluación (0) es correcta.",
+    "fuente": "búsqueda rápida; OEIS"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "La parte finita es una verificación segura. Pero 'el comportamiento posterior depende sólo de L mod 2^j y de m' es falso tal como está escrito: L mod 2^{j−2} y m mod 2^j fijan sólo las ~j primeras paridades de 3^L·m − 1, no la órbita posterior.",
+    "fuente": "argumento"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 3,
+   "retorno": 1,
+   "costo_dias": 1
+  },
+  "fuente": "Filtro F2 (sombras); OEIS (tiempos de parada de 2^n − 1)",
+  "tipo": "dato"
+ },
+ {
+  "id": "g1-s10",
+  "nombre": "Normalidad de la palabra de paridad",
+  "generacion": 1,
+  "operador": "semilla",
+  "padres": [],
+  "objeto": "orbita",
+  "argumento": "ergodico",
+  "puente": "reduccion",
+  "mecanismo_puente": "Si toda órbita infinita de un entero tuviera palabra de paridad con frecuencia de impares 1/2, como 1/2 < log₃ 2 ≈ 0,631 no habría divergencia en 3x+1; en 5x+1 no se excluye nada porque log₅ 2 ≈ 0,43 < 1/2. Es una reducción a un enunciado más fuerte (riesgo RF), que sólo vale como hipótesis de trabajo contrastable.",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "afirmacion": "Las órbitas que crecen en 5x+1 (desde 7, 9, 13, …) tienen palabra de paridad normal (frecuencias de bloques de largo ≤ 12 iguales a las de Bernoulli(1/2) dentro del error estadístico): el crecimiento en 5x+1 es típico; una órbita divergente de 3x+1 tendría que ser fuertemente no normal (sesgo ≥ 0,13 en la frecuencia de impares).",
+  "experimento": "Iterar 5x+1 (y 7x+1, 3x+1 en tramos ascendentes) con gmpy2 por 10^6 pasos impares, medir frecuencias de bloques de largo 1…12 y discrepancia contra Bernoulli(1/2) con test χ². Muere si las órbitas de 5x+1 que crecen muestran sesgo sistemático (lo que significaría que el crecimiento típico también es atípico y la reducción no separa).",
+  "retorno_parcial": "Dato sobre la normalidad de órbitas que crecen y un enunciado 'normalidad ⇒ no divergencia' limpio para el atlas de la frontera (Frontier.lean), etiquetado como reformulación más fuerte.",
+  "estado": "muerta",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F2",
+    "estado": "VIOLA",
+    "texto": "no usa tamaño ni signo: no separa los ciclos negativos ni sus sombras positivas",
+    "fuente": "ciclos −1, −5, −17 y sus sombras 2-ádicas (idea_filter F2; rondas 8, 10, 11)"
+   },
+   {
+    "juez": "auto",
+    "regla": "F7",
+    "estado": "AVISO",
+    "texto": "divergencia sin integralidad: probaría lo mismo para todo 3x+d",
+    "fuente": "ronda 15, Observación 3: sin integralidad, vale para todo 3x+d"
+   },
+   {
+    "juez": "auto",
+    "regla": "F4",
+    "estado": "AVISO",
+    "texto": "no declara caminos de largo no acotado",
+    "fuente": "`Mixed.no_bounded_descent` (Collatz/MixedPoint.lean)"
+   },
+   {
+    "juez": "auto",
+    "regla": "RF",
+    "estado": "AVISO",
+    "texto": "reduce a otro enunciado: verificar que no sea la conjetura reformulada",
+    "fuente": "Ideas/filtro_ideas.md: el filtro no ve reformulaciones"
+   }
+  ],
+  "puntajes": {
+   "novedad": 1,
+   "falsable": 2,
+   "retorno": 1,
+   "costo_dias": 0.5
+  },
+  "fuente": "LAB.md 'Dos hechos' (divergencia ⇒ estadística atípica); Forge divergent_dose_density; Lagarias–Weiss",
+  "tipo": "enfoque"
+ },
+ {
+  "id": "g1-i1",
+  "generacion": 1,
+  "operador": "inversion",
+  "padres": [
+   "h18"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "Hay solapamiento con trabajo reciente: Dhiman–Pandey (arXiv:2601.12772) prueban que la relación de transición de varios pasos no es definible en aritmética de Büchi en base 2, y arXiv:2602.06066 lo mismo para la alcanzabilidad en ⟨ℕ,+,V_q⟩, ambos vía Cobham–Semenov. Además Yolcu–Aaronson–Heule buscan certificados automáticos (interpretaciones matriciales). No encontré la búsqueda de un rango sincrónicamente 2-automático con f(Tn) < f(n), pero hay que citar esos trabajos y chequear si su argumento ya mata a esos rangos.",
+    "fuente": "Dhiman–Pandey arXiv:2601.12772; arXiv:2602.06066; Yolcu–Aaronson–Heule (J. Autom. Reason. 2022, arXiv:2105.14697)"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "El planteo es correcto (3n+1 es síncronamente 2-automático, el enunciado ∀n ≥ N f(Tn) < f(n) es decidible en Büchi, y por Cobham–Semenov el candidato tiene que no ser 3-automático). Pero 'signo' e 'integralidad' están declarados y no se usan, y la dicotomía (o hay rango con pocos estados o hay bombeo) no tiene ningún argumento de que una de las dos ramas ocurra.",
+    "fuente": "argumento"
+   }
+  ],
+  "mecanismo_puente": "La aritmética de Büchi (ℕ,+,V₂) es decidible y T es 2-automático: para cada transductor candidato f, el enunciado '∀n≥N f(T n) < f n' se decide por construcción de autómatas (producto + vacuidad, o Walnut). Una búsqueda finita de candidatos da, si encuentra uno, un certificado para todo n.",
+  "nombre": "Rangos 2-automáticos decididos en la aritmética de Büchi",
+  "objeto": "logica",
+  "argumento": "certificado",
+  "puente": "finito_a_infinito",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "signo",
+   "integralidad"
+  ],
+  "afirmacion": "Inversión de PB: la clase de rangos f sincrónicamente 2-automáticos contiene estrictamente a la de Presburger (define V₂), y cada candidato se verifica en ℕ entero por decisión. Por Cobham–Semenov, un f que además sea 3-automático es Presburger y muere por PB; así que el candidato tiene que ser 2-automático y no 3-automático. Afirmo una dicotomía a decidir: o existe un rango 2-automático con pocos estados, o hay una barrera de bombeo (sombras 2^K·M−1) que los mata a todos.",
+  "experimento": "(1) Implementar T como transductor LSB-first sobre ℕ (palabras finitas: el −1 2-ádico no es palabra finita). (2) Búsqueda SAT (pysat/z3) de transductores sincrónicos f con ≤ 6 estados y constraint f(T n) < f(n) para 2^6 ≤ n < 2^13. (3) Cada candidato que sobreviva se verifica para todo n con el producto de autómatas. (4) En paralelo, intentar el bombeo: sobre x = 2^K·M − 1 el autómata cicla en el bloque 1^K; ver si eso fuerza f(T²x) ≥ f(x) como en Presburger.lean. Mata la idea: ningún candidato con ≤ 6 estados sobrevive a (2) y el bombeo cierra.",
+  "retorno_parcial": "O una barrera nueva 'no hay rango 2-automático' (extiende no_presburger_ranking de (ℕ,+) a (ℕ,+,V₂), y por Cobham–Semenov a todo lo 2- o 3-automático), o un certificado verificable, que sería un hecho nuevo (aunque sea con N enorme).",
+  "puntajes": {
+   "novedad": 2,
+   "falsable": 2,
+   "retorno": 2,
+   "costo_dias": 1
+  },
+  "fuente": "Collatz/Presburger.lean; Büchi–Bruyère (aritmética de Büchi); Cobham–Semenov; Walnut (Shallit)",
+  "tipo": "enfoque"
+ },
+ {
+  "id": "g1-i2",
+  "generacion": 1,
+  "operador": "inversion",
+  "padres": [
+   "h18",
+   "h06"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F4",
+    "estado": "AVISO",
+    "texto": "no declara caminos de largo no acotado",
+    "fuente": "`Mixed.no_bounded_descent` (Collatz/MixedPoint.lean)"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "Que ⟨ℕ,+,V₂,V₃⟩ define el producto es Villemaire (1992), citado bien. Potenciales por clases tienen una barrera conocida: Kohl (2008, doi:10.1142/S1793042108001237) prueba que no hay conjugación RCWA a un mapa decreciente. Con log n más sumas de cifras no lo encontré en la literatura, pero es variante de las búsquedas por LP del propio proyecto (rondas 6 y 10).",
+    "fuente": "Villemaire 1992; Kohl 2008; búsqueda rápida"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "Respondí la dicotomía por la negativa: el LP es infactible para Φ(Tn) ≤ Φ(n) − 1 en n impar y Φ(n/2) ≤ Φ(n) (sin estricto) sobre n ∈ [2^10, 2^14) y también sobre [2^12, 2^17), con T = (3n+1)/2 o 3n+1. Testigo de Farkas: 0,20·Δ(1038) + 0,025·Δ(1218) + 0,14·Δ(6560) + 0,63·Δ(16355) = 0 en las cinco coordenadas. No hay rango de esa familia con N ≤ 4096; la rama positiva está muerta.",
+    "fuente": "/private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/i2_lp.py, /private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/i2_farkas.py"
+   }
+  ],
+  "mecanismo_puente": "Identidades exactas: s₃(3n+1) = s₃(n)+1 y s₂(n/2) = s₂(n). Los únicos términos no acotados son Δs₂ bajo n↦3n+1 y Δs₃ bajo n↦n/2, ambos funciones de acarreos (en base 2 y en base 3 por separado); si el LP encuentra pesos en un rango, la desigualdad global se reduce a cotas sobre acarreos que se chequean con transductores en cada base.",
+  "nombre": "Rango lineal en estadísticas de cifras en base 2 y base 3",
+  "objeto": "orbita",
+  "argumento": "potencial",
+  "puente": "finito_a_infinito",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad",
+   "multiplicacion"
+  ],
+  "afirmacion": "Inversión de PB y F2: Φ(n) = a·log n + b·s₂(n) + c·s₃(n) + d·v₂(n+1) + e·v₃(n) (s_b = suma de cifras) no es definible en Presburger (⟨ℕ,+,V₂,V₃⟩ ya define el producto, Villemaire) y 've' la sombra de −1 (muchos 1 en base 2, muchos 2 en base 3 después del tramo). Afirmo: existe (o no) un vector de pesos con Φ(T n) ≤ Φ(n) − ε para todo n impar ≥ N y Φ(n/2) < Φ(n) para todo par.",
+  "experimento": "LP exacto (pesos a..e, ε > 0) con las restricciones de un paso para todo n < 2^24, más familias adversarias hasta 2^2000: sombras 2^K·m−1, sombras de −5 y −17, puntos mixtos (−1 en ℤ₂, 0 en ℤ₃). Si es infactible, extraer el dual de Farkas (combinación de pasos que hace subir cualquier Φ de la familia). Si es factible, probar las cotas de acarreos.",
+  "retorno_parcial": "LP infactible en [2^10,2^14) y [2^12,2^17) (testigos de Farkas n = 1038, 1218, 6560, 16355): no hay rango lineal en log n, s₂, s₃, v₂(n+1), v₃(n).",
+  "puntajes": {
+   "novedad": 1,
+   "falsable": 3,
+   "retorno": 1,
+   "costo_dias": 1
+  },
+  "fuente": "Ideas/presburger.md ('no mata certificados que usen el producto'); ronda 10 (dos bases)",
+  "tipo": "enfoque"
+ },
+ {
+  "id": "g1-i3",
+  "generacion": 1,
+  "operador": "inversion",
+  "padres": [
+   "h18",
+   "h19"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es barrera, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "La parte (a) es un corolario casi inmediato de Monks, 'The sufficiency of arithmetic progressions for the 3x+1 conjecture' (Proc. AMS 134, 2006). Ese paper prueba que toda progresión aritmética no constante es suficiente, y su lema clave da predecesores de todo n ≢ 0 (mod 3) en toda progresión. Hay más en Monks et al., 'Strongly sufficient sets' (arXiv:1204.3904). Lo nuevo sería sólo la formulación 'E semilineal ⇒ E = ∅' y la versión automática (b), que roza Dhiman–Pandey (arXiv:2601.12772).",
+    "fuente": "Monks, Proc. AMS 134 (2006); Monks–Monks–Monks–Monks arXiv:1204.3904; Dhiman–Pandey arXiv:2601.12772"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "La parte (a) es correcta si el lema de Monks dice lo citado (1 tiene un predecesor en toda progresión aritmética): un E semilineal no vacío contiene un rayo porque es cerrado por n ↦ 2n. No prueba nada falso; en 3x−1 sólo diría que su E no es semilineal. Pero 'signo' y 'largo_no_acotado' no se usan, y hay que verificar el enunciado exacto de Monks (PAMS 134, 2006), en particular para progresiones de múltiplos de 3.",
+    "fuente": "argumento"
+   }
+  ],
+  "mecanismo_puente": "",
+  "nombre": "El conjunto de contraejemplos no es semilineal ni (quizás) 2-automático",
+  "objeto": "logica",
+  "argumento": "invariante",
+  "puente": "no_necesita",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "signo",
+   "integralidad",
+   "largo_no_acotado"
+  ],
+  "afirmacion": "Sea E = {n ≥ 1 : n no llega a 1}; E es cerrado por T y por T⁻¹. (a) Si E es Presburger-definible (semilineal), E = ∅: un E semilineal no vacío es infinito (cerrado por n↦2n), contiene un rayo a + kd, y por el lema de Monks (2006) todo n ≢ 0 (mod 3), en particular 1, tiene un predecesor en toda progresión aritmética, así que el rayo contiene un número que llega a 1. (b) Conjetura: lo mismo vale si E es 2-automático.",
+  "experimento": "(a) Escribir la prueba y localizar el enunciado exacto del lema de Monks (sufficient sets, PAMS 134); esbozar la versión Lean usando presburger.definable_iff_isSemilinearSet como en Presburger.lean. (b) Enumerar todos los DFA LSB-first y MSB-first con ≤ 5 estados y chequear cierre bajo T y T⁻¹ en [1, 2^16]; si sólo aparecen ∅ y ℕ, intentar el bombeo (cierre por n↦2n y por (n−1)/3 desde 4^j-familias).",
+  "retorno_parcial": "(a) es un teorema chico y formalizable: 'el conjunto de contraejemplos, si existe, no es semilineal' (complemento lógico de no_presburger_ranking). (b) da o una barrera más fuerte o un contraejemplo automático cerrado por T (que sería un objeto raro e informativo).",
+  "puntajes": {
+   "novedad": 1,
+   "falsable": 3,
+   "retorno": 2,
+   "costo_dias": 1
+  },
+  "fuente": "Collatz/Presburger.lean; Monks, Sufficient sets for the 3x+1 conjecture (2006); Cobham–Semenov",
+  "tipo": "barrera"
+ },
+ {
+  "id": "g1-i4",
+  "generacion": 1,
+  "operador": "inversion",
+  "padres": [
+   "h09"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "literatura",
+    "estado": "OK",
+    "texto": "No encontré en una búsqueda rápida trabajos sobre radios de descenso en el grafo no dirigido de Collatz. Es continuación de resultados propios (MixedPoint.lean). La autoevaluación (1) es razonable.",
+    "fuente": "búsqueda rápida"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "El enunciado es Π₁ e implica Collatz (componente débil de 1 = cuenca de 1 en el grafo funcional), y la barrera de MixedPoint se respeta por construcción. Pero G(n) es información de dinámica hacia adelante, así que R(n) puede terminar siendo ≈ el tiempo de parada sin que el grafo no dirigido aporte nada (el propio criterio de muerte lo prevé). Sin cómputo propio.",
+    "fuente": "argumento"
+   }
+  ],
+  "mecanismo_puente": "El radio no es fijo: R(n) = R₀ + α·v₂(n+1) + β·v₃(n) + γ·G(n), con G(n) = largo del mayor prefijo de la palabra de paridad con 3^o > 2^t (la sombra creciente que sigue n). Las coordenadas son exactamente las que usa Mixed.ball_ge, así que la barrera se cumple por construcción. El enunciado '∀n ∃m<n a distancia ≤ R(n) en el grafo no dirigido' es Π₁ e implica Collatz por inducción fuerte (componente débil de 1).",
+  "nombre": "Inducción no dirigida con radio dictado por la barrera",
+  "objeto": "arbol_inverso",
+  "argumento": "minimo_contraejemplo",
+  "puente": "local_a_global",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad",
+   "largo_no_acotado"
+  ],
+  "afirmacion": "Inversión de F4: existe un radio R(n) lineal en (v₂(n+1), v₃(n), G(n)) con constantes absolutas tal que todo n > 1 tiene en su bola no dirigida de radio R(n) un m < n. La pregunta concreta es si el grafo no dirigido le gana al descenso hacia adelante: si R(n) − γ·G(n) queda acotado con γ < 1.",
+  "experimento": "Para todo n impar ≡ 0 (mod 3) con n < 10^7 (las demás clases bajan en ≤ 2 pasos no dirigidos), BFS no dirigida con tope de tamaño 4^R·n para obtener r(n) = radio mínimo de descenso. Regresión de r(n) contra v₂(n+1), v₃(n), G(n) y el tiempo de parada σ(n); mirar los récords de r(n) − ajuste. Muere si el residuo crece como log n en los récords, o si r(n) ≈ σ(n) (el grafo no dirigido no aporta).",
+  "retorno_parcial": "Datos exactos sobre cuánto le gana la inducción no dirigida al descenso de Terras con radio variable; si hay meseta, un enunciado Π₁ más fuerte que Collatz y bien medido; si no, una generalización de Mixed.ball_ge a puntos cerca de cualquier sombra creciente.",
+  "puntajes": {
+   "novedad": 1,
+   "falsable": 3,
+   "retorno": 2,
+   "costo_dias": 1
+  },
+  "fuente": "Ideas/induccion_reforzada.md (criba no dirigida, meseta 0,024); Collatz/MixedPoint.lean",
+  "tipo": "enfoque"
+ },
+ {
+  "id": "g1-i5",
+  "generacion": 1,
+  "operador": "inversion",
+  "padres": [
+   "h20",
+   "h14"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "MITAD",
+    "estado": "AVISO",
+    "texto": "sólo ciclos: aunque funcione, no prueba Collatz sin la divergencia",
+    "fuente": "collatz_iff: Collatz ⟺ sin ciclos ∧ sin divergencia"
+   },
+   {
+    "juez": "literatura",
+    "estado": "OK",
+    "texto": "No encontré operaciones sobre palabras de ciclo que transporten integralidad entre 3x+d y 3x+d'. Lo cercano: Lagarias 1990 (ciclos racionales), Belaga–Mignotte y Halbeisen–Hungerbühler (palabras de ciclos). Es especulativa pero no repetida.",
+    "fuente": "búsqueda rápida; Lagarias 1990; Belaga–Mignotte 1998"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "Hay un hueco: con d = 1 la condición d' ≤ d obliga a d' = 1, y la cadena de ρ puede terminar en el ciclo trivial {1, 2} (un ciclo de 1 tramo), que existe y no da contradicción. ρ tiene que preservar la no trivialidad (x_mín > 2, o primitividad respecto del ciclo de 1), y eso no se menciona.",
+    "fuente": "argumento"
+   }
+  ],
+  "mecanismo_puente": "Descenso en el número de tramos m: una operación ρ sobre palabras de ciclo que manda todo ciclo entero positivo primitivo de 3x+d con m tramos a un ciclo entero positivo de 3x+d' con m−1 tramos y d' ≤ d; iterando se llega a m ≤ 3, cerrado por ThreeCycle/TwoCycle/Steiner (condicionales a Laurent/Rhin).",
+  "nombre": "Descenso entre ciclos de la familia 3x+d por fusión de tramos",
+  "objeto": "ciclo",
+  "argumento": "minimo_contraejemplo",
+  "puente": "finito_a_infinito",
+  "frente": [
+   "ciclos"
+  ],
+  "ingredientes": [
+   "tres",
+   "signo",
+   "integralidad"
+  ],
+  "afirmacion": "Inversión de F6 con integralidad no local: la integralidad de un ciclo (D = 2^A − 3^k divide a S_w para todas las rotaciones) se transporta por alguna operación natural sobre la palabra (fusionar los dos tramos con menor resto, borrar el tramo mínimo, factor de Lyndon) a la integralidad de un ciclo más corto de otro 3x+d' con d' controlado.",
+  "experimento": "Generar todos los ciclos primitivos positivos de 3x+d para d impar, 3 ∤ d, d ≤ 3000 (períodos hasta ~200, método de Lagarias), con su estructura de tramos. Probar un catálogo de ~20 operaciones ρ: para cada ciclo, ver si ρ(w) es palabra de ciclo entero positivo de algún 3x+d' y medir d'/d. Muere si ninguna ρ funciona en más del 95% de los ciclos o si d' no queda acotado por d.",
+  "retorno_parcial": "Catálogo de qué operaciones sobre palabras preservan integralidad en la familia 3x+d (dato nuevo sobre la estructura de los ciclos); si alguna funciona sin excepciones, un lema de reducción a probar en Lean con RunCycle.",
+  "puntajes": {
+   "novedad": 2,
+   "falsable": 3,
+   "retorno": 1,
+   "costo_dias": 1
+  },
+  "fuente": "Collatz/RunCycle.lean, Collatz/ThreeCycle.lean; Lagarias (ciclos de 3x+d)",
+  "tipo": "enfoque"
+ },
+ {
+  "id": "g1-i6",
+  "generacion": 1,
+  "operador": "inversion",
+  "padres": [
+   "h18"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": "Maynard (2015, Annals, Thm 3.1): en toda k-upla admisible de formas lineales a_i·m + b_i hay infinitos m con al menos dos valores primos (k ≥ 50 alcanza para dos)",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es barrera, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "OK",
+    "texto": "No encontré una barrera de funciones de rango definibles en aritmética de Skolem para Collatz. Los ingredientes son estándar: automorfismos de (ℕ,·) que permutan primos (Mostowski; Kamiński arXiv:2510.02062 caracteriza los definibles), y Maynard 2015 para formas lineales admisibles a_i n + b_i con coeficientes generales. Hay que verificar en el paper la hipótesis exacta de admisibilidad para coeficientes distintos. Lo más cercano en espíritu son Dhiman–Pandey y arXiv:2602.06066, del lado de Büchi/Presburger.",
+    "fuente": "Maynard, Ann. of Math. 181 (2015); Kamiński arXiv:2510.02062; búsqueda rápida"
+   },
+   {
+    "juez": "solidez",
+    "estado": "OK",
+    "texto": "Revisé el núcleo y es correcto. Los automorfismos de (ℕ,·, ≡ mod M) que fijan los primos de los parámetros y de M permutan arbitrariamente los primos dentro de cada clase mod M, y por Dirichlet f(p) = p^e·c en cada clase. L_{i+1} = (3L_i+1)/2 vale exactamente. Las formas son admisibles trivialmente (m ≡ 0 da −1 módulo todo primo), y con m ≡ 0 (mod M) los primos p < q de la cadena caen en la misma clase −1, lo que da f(q) ≥ f(p) contra la cadena de descensos. La parte Presburger sale porque g es lineal en cada clase para n grande. Para K = 12, M = 30 hay 2005 valores de t < 3000 (m = 30t) con ≥ 2 primos en la cadena. Hay que corregir la cita: la versión para formas a_i·m + b_i generales es Maynard, 'Dense clusters of primes in subsets' (Compositio 152, 2016, Thm 3.1), no el paper de Annals; y k = 50 (Polymath) es para n + h_i, así que conviene tomar K grande sin fijar 50.",
+    "fuente": "/private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/i6_chains.py + argumento de automorfismos"
+   }
+  ],
+  "mecanismo_puente": "",
+  "nombre": "Barrera de Skolem: ningún rango definible sólo con el producto",
+  "objeto": "logica",
+  "argumento": "invariante",
+  "puente": "no_necesita",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tamano",
+   "integralidad",
+   "multiplicacion"
+  ],
+  "afirmacion": "Teorema propuesto (dual de PB): si f : ℕ → ℕ tiene gráfico definible en (ℕ,·) con parámetros (también con predicados de congruencia mod M), no existe N con f(T n) < f(n) para todo n ≥ N; tampoco f = Φ(g,h) con g Presburger, h Skolem y Φ monótona en cada argumento. Prueba: los automorfismos de (ℕ,·) permutan primos fuera de un conjunto finito P, así que f(p) = p^e·c para todo primo p ∉ P (e, c fijos). Las formas L_i(m) = 3^i·2^(K−i)·m − 1, i < K, cumplen L_{i+1} = T²(L_i), son crecientes y siempre admisibles (las raíces mod ℓ están en el coseno de ⟨3/2⟩, nunca cubren ℤ/ℓ). Maynard da infinitos primos p = L_i(m) < q = L_j(m) en la misma órbita, y entonces f(q) = q^e·c ≥ f(p), contra f(q) < f(p). Con m ≡ 0 (mod M), p ≡ q ≡ −1 (mod M), lo que cubre congruencias y la parte Presburger. Es una barrera: vale también para 5x+1, como debe (no declaro 'tres').",
+  "experimento": "Escribir la prueba completa (1 día): (i) automorfismos de (ℕ,·) y forma de f en primos; (ii) chequear las hipótesis exactas del Thm 3.1 de Maynard para formas con coeficientes distintos; (iii) admisibilidad (ya chequeado: para K = 12, 1761 de los m < 3000 dan ≥ 2 primos en la cadena). Lean: enunciar con la hipótesis explícita 'PrimePairsInChains' (como RhinBound) y probar la barrera condicional; la parte Ginsburg–Spanier no hace falta. Muere si (ii) falla y no hay sustituto (p. ej. una versión con casi-primos E₂ y signatura igual).",
+  "retorno_parcial": "Barrera nueva y limpia: PB prohíbe rangos sin ×, ésta prohíbe rangos sin + (y sumas monótonas de ambos). Especificación resultante: un rango tiene que mezclar + y × de forma no monótona, y distinguir primos de la misma cadena de sombra de −1. Formalizable en Lean condicional a una hipótesis de primos explícita.",
+  "puntajes": {
+   "novedad": 2,
+   "falsable": 3,
+   "retorno": 3,
+   "costo_dias": 1
+  },
+  "fuente": "Collatz/Presburger.lean (sombra de −1); aritmética de Skolem (Mostowski); Maynard 2015",
+  "tipo": "barrera"
+ },
+ {
+  "id": "g1-i7",
+  "generacion": 1,
+  "operador": "inversion",
+  "padres": [
+   "h19"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es barrera, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "OK",
+    "texto": "No encontré resultados de indecidibilidad restringidos a la clase relativamente prima de Matthews–Watts. Burckel 1994 y Kurtz–Simon 2007 usan funciones generales, y Kohl (tesis y artículos sobre RCWA) estudia permutaciones RCWA sin dar, que yo encontrara, este enunciado. Antes de afirmar novedad conviene revisar el survey de Michel–Margenstern (The Ultimate Challenge, 2010, pp. 105–128) y Kohl.",
+    "fuente": "búsqueda rápida; Michel–Margenstern 2010; Burckel 1994"
+   },
+   {
+    "juez": "solidez",
+    "estado": "OK",
+    "texto": "La pregunta está bien planteada: kstep usa ramas n ↦ (q₁/q₂)·n con q₂ | n, que no son relativamente primas. Es decidible por búsqueda bibliográfica más un intento de relleno. 'integralidad' está apenas justificado. Sin cómputo.",
+    "fuente": "argumento"
+   }
+  ],
+  "mecanismo_puente": "",
+  "nombre": "Kurtz–Simon dentro de los mapas relativamente primos",
+  "objeto": "logica",
+  "argumento": "invariante",
+  "puente": "no_necesita",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "integralidad"
+  ],
+  "afirmacion": "Inversión de KS: la reducción de Kurtz–Simon (kstep en Collatz/Conway/Affine.lean) usa ramas tipo FRACTRAN n ↦ (q₁/q₂)·n sobre q₂ | n, que no son 'relativamente primas' (rama x ↦ (a_i x + b_i)/m con gcd(a_i, m) = 1, la clase de Matthews–Watts, que preserva Haar y es conjugada al shift completo, como 3x+1). Pregunta decidible en un día de análisis: ¿sigue siendo Π₂-completo 'toda órbita llega a 1' restringido a mapas relativamente primos? Si sí, la estructura de shift de 3x+1 no sirve como propiedad uniforme (barrera más fuerte); si la construcción necesita ramas no coprimas, esa clase es la candidata natural a un método uniforme.",
+  "experimento": "Calcular para kstep los pares (a_i, m) con m = mcm de los q₂ y ver qué ramas violan gcd(a_i,m) = 1; intentar el truco de 'relleno' (codificar con primos extra o componer con un mapa coprimo para que cada rama sea biyectiva en ℤ_m); buscar en la literatura indecidibilidad para la clase relativamente prima (Matthews, Lagarias 'generalized 3x+1'). Muere si ya está resuelto en la literatura en cualquiera de los dos sentidos sin aporte nuestro.",
+  "retorno_parcial": "O una versión de allReachOne_pi2Complete restringida a mapas que preservan Haar (barrera más fina, formalizable reusando Conway/), o una clase explícita donde la barrera KS no aplica.",
+  "puntajes": {
+   "novedad": 2,
+   "falsable": 2,
+   "retorno": 2,
+   "costo_dias": 1
+  },
+  "fuente": "Collatz/KurtzSimonPi2.lean, Collatz/Conway/Affine.lean; Matthews–Watts (mapas relativamente primos)",
+  "tipo": "barrera"
+ },
+ {
+  "id": "g1-i8",
+  "generacion": 1,
+  "operador": "inversion",
+  "padres": [
+   "h18"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es barrera, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "OK",
+    "texto": "No encontré trabajos sobre modelos no estándar de Presburger más un predicado de alcanzabilidad de Collatz con inducción. Es una pregunta lógica plausible y no repetida, a nivel de búsqueda rápida.",
+    "fuente": "búsqueda rápida"
+   },
+   {
+    "juez": "solidez",
+    "estado": "OK",
+    "texto": "Es consistente: (ℕ, cuenca de 1) es modelo de S, así que S ⊢ ∀n R(n) implicaría Collatz, y probar S ⊬ ∀n R(n) no contradice nada. La dificultad real es construir el modelo no estándar con ¬R inductivamente cerrado: R = 'llega a 1 en una cantidad estándar de pasos' falla, porque ¬R no tendría mínimo. Falsabilidad baja, como ya declara la idea.",
+    "fuente": "argumento"
+   }
+  ],
+  "mecanismo_puente": "",
+  "nombre": "Teoría de inducción sobre alcanzabilidad sin producto",
+  "objeto": "logica",
+  "argumento": "minimo_contraejemplo",
+  "puente": "no_necesita",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [],
+  "afirmacion": "Sea S = Presburger + un predicado R con R(1), ∀n>1 (R(n) ↔ R(T n)), y el esquema de inducción (o del mínimo) para todas las fórmulas de L(+,<,R). S prueba todos los descensos de Terras (son hechos de Presburger) y 'el mínimo contraejemplo es ≡ 3 (mod 4)', etc. Afirmo que S ⊬ ∀n R(n): hay un modelo no estándar (M,R) con R ≠ M. Eso diría que ninguna prueba por contraejemplo mínimo cuyas inducciones sólo usen + y alcanzabilidad alcanza: la versión con inducción de PB.",
+  "experimento": "Un día de trabajo de modelos: (1) mostrar que R tiene que contener componentes no estándar (si no, ¬R no tiene mínimo); (2) intentar construir M ⊨ Presburger y R unión de componentes débiles de T con ¬R inductivamente cerrado, usando un elemento c ≡ −1 (mod 2^k) para todo k estándar (sombra 2-ádica de −1 en el modelo, cuya órbita crece) y saturación; (3) alternativamente, probar que S ⊢ ∀n R(n) es imposible vía eliminación de cuantificadores para (ℤ-grupo, R). Muere si se encuentra una derivación en S de algo que no sea un descenso de Terras y que acote los contraejemplos.",
+  "retorno_parcial": "Un resultado de independencia relativo (pruebas por inducción sin × no alcanzan) que generaliza no_presburger_ranking de rangos a esquemas de inducción, o la sorpresa de que S prueba más de lo esperado.",
+  "puntajes": {
+   "novedad": 2,
+   "falsable": 1,
+   "retorno": 2,
+   "costo_dias": 2
+  },
+  "fuente": "Collatz/Presburger.lean; modelos no estándar de Presburger (ℤ-grupos)",
+  "tipo": "barrera"
+ },
+ {
+  "id": "g1-i9",
+  "generacion": 1,
+  "operador": "inversion",
+  "padres": [
+   "h18",
+   "h07"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "estado": "cerrada",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "F4",
+    "estado": "AVISO",
+    "texto": "no declara caminos de largo no acotado",
+    "fuente": "`Mixed.no_bounded_descent` (Collatz/MixedPoint.lean)"
+   },
+   {
+    "juez": "literatura",
+    "estado": "OK",
+    "texto": "No encontré potenciales que mezclen log, core₆(n+1), valuaciones y rad(n). La barrera de Kohl 2008 (potenciales por clases RCWA) no lo cubre porque rad y core no son por clases. Es una búsqueda por LP en la línea del proyecto.",
+    "fuente": "búsqueda rápida; Kohl 2008"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "Respondí la dicotomía por la negativa: el LP tramo a tramo es infactible sobre los impares de [2^10, 2^14) y de [2^14, 2^17). Testigo de Farkas: 0,355·Δ(1243→1399) + 0,355·Δ(14763→16609) + 0,29·Δ(14977→11233) = 0 en las cinco coordenadas (log n, log core₆(n+1), v₂, v₃, log rad n). No hay pesos con N ≤ 16384. La identidad de tramos (core₆(n+1) invariante) es correcta.",
+    "fuente": "/private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/i9_lp.py"
+   }
+  ],
+  "mecanismo_puente": "Identidad exacta en los tramos impares: si v₂(n+1) = r, durante el tramo n+1 ↦ (3/2)(n+1), así que la parte de n+1 coprima a 6 es invariante y v₂, v₃ se mueven en ±1. La verificación global se reduce a los finales de tramo (pasos pares), donde el LP sobre un rango propone pesos y la desigualdad se prueba en la forma n = 3^j·u − 1 con u par.",
+  "nombre": "Rango mixto sobre las factorizaciones de n y n+1",
+  "objeto": "orbita",
+  "argumento": "potencial",
+  "puente": "finito_a_infinito",
+  "frente": [
+   "ciclos",
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad",
+   "multiplicacion"
+  ],
+  "afirmacion": "Diseño contra PB y contra la barrera de Skolem (g1-i6) a la vez: Φ(n) = a·log n + b·log core₆(n+1) + c·v₂(n+1) + d·v₃(n+1) + e·log rad(n) mezcla + (por n+1) y × (factorizaciones) de forma no monótona. Afirmo que existe (o que no existe, con dual de Farkas) un vector de pesos con Φ(T(n)) < Φ(n) para todo n ≥ N en el mapa de Syracuse con tramos.",
+  "experimento": "LP exacto sobre todo n impar < 10^6 (paso tramo-a-tramo), más familias adversarias: sombras 2^K·m − 1, cadenas de primos de g1-i6, puntos mixtos. Si es infactible, extraer el dual; si es factible, chequear hasta 10^9 con los pesos fijos y atacar el final de tramo.",
+  "retorno_parcial": "LP por tramos infactible en los impares de [2^10,2^14) y [2^14,2^17) (testigos 1243, 14763, 14977): no hay rango mixto sobre las factorizaciones de n y n+1.",
+  "puntajes": {
+   "novedad": 2,
+   "falsable": 3,
+   "retorno": 1,
+   "costo_dias": 1
+  },
+  "fuente": "Identidad de tramos 2^K·m − 1 ↦ 3^K·m − 1; Ideas/presburger.md; g1-i6",
+  "tipo": "enfoque"
+ },
+ {
+  "id": "g1-i10",
+  "generacion": 1,
+  "operador": "inversion",
+  "padres": [
+   "h21",
+   "h06"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": null,
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es dato, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "Los grandes desvíos del tiempo de parada en el modelo libre están en Lagarias–Weiss (1992) y Kontorovich–Lagarias (arXiv:0910.1944). Applegate–Lagarias (arXiv:math/0103054) construyen enteros con σ(n) ≥ 6,14 log n, usando la estructura de árboles para enteros. El déficit entero exacto h_int < h_free no lo vi enunciado, pero se espera que coincidan, como dice la propia idea.",
+    "fuente": "Lagarias–Weiss 1992; Kontorovich–Lagarias arXiv:0910.1944; Applegate–Lagarias arXiv:math/0103054"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "La pregunta tiene sentido: para σ ≤ L la biyección de Terras hace exacto el modelo libre, y la diferencia sólo puede aparecer más allá de L. Pero el conteo exacto hasta L = 40 por DFS no entra en un día: ~2^{0,95L} clases sobreviven y después hay que seguir cada entero. Y el resultado esperado (sin déficit, Lagarias–Weiss) ya está anticipado.",
+    "fuente": "argumento"
+   }
+  ],
+  "mecanismo_puente": "Si h_int(c) < h_free(c) con margen uniforme en L, la cola N(L,c) cae a 0 para c más chico que el predicho por el modelo libre; el paso a todo L pediría probar el déficit vía el transductor de acarreos (los bits de n por encima de L son 0), que es de largo no acotado.",
+  "nombre": "Déficit de entropía por integralidad en las colas del tiempo de parada",
+  "objeto": "automata",
+  "argumento": "ergodico",
+  "puente": "finito_a_infinito",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tres",
+   "tamano",
+   "integralidad",
+   "largo_no_acotado"
+  ],
+  "afirmacion": "Inversión de F7: sea N(L,c) = #{n < 2^L : σ(n) > c·L} y h_int(c) = lim (1/L)·log₂ N(L,c). El modelo libre (Haar en ℤ₂, parities i.i.d.) predice h_free(c) = 1 − I(c) (gran desvío del paseo). Después de L pasos los bits de un entero están determinados por ceros por arriba, así que podría haber un déficit h_int(c) < h_free(c): un efecto que sólo existe para enteros.",
+  "experimento": "Conteo exacto de N(L,c) para L ≤ 40 por DFS sobre palabras de paridad (cada palabra de largo L ↔ una clase mod 2^L, luego seguir el entero concreto), c ∈ {2,3,…,12}; comparar con h_free(c) calculado exactamente. Muere si h_int(c) coincide con h_free(c) dentro del error de L finito (lo esperable según Lagarias–Weiss).",
+  "retorno_parcial": "Medida exacta de las colas del tiempo de parada contra el modelo de Haar, y el c* empírico donde N(L,c) se anula; si hay déficit, el primer efecto de integralidad medido en estadística de órbitas.",
+  "puntajes": {
+   "novedad": 1,
+   "falsable": 3,
+   "retorno": 1,
+   "costo_dias": 1
+  },
+  "fuente": "Terras; Lagarias–Weiss (modelos estocásticos); ronda 15 (Observación 3)",
+  "tipo": "dato"
+ },
+ {
+  "id": "g1-t1",
+  "nombre": "Liouville 2-ádico: las palabras de paridad de enteros no tartamudean",
+  "tipo": "lema",
+  "generacion": 1,
+  "operador": "transferencia",
+  "padres": [],
+  "objeto": "automata",
+  "argumento": "transferencia",
+  "puente": "reduccion",
+  "mecanismo_puente": "No cruza el puente: achica el frente. Excluye toda órbita divergente cuya palabra de paridad repita un bloque mucho más allá de lo que permite el tamaño actual; lo que queda abierto son las órbitas divergentes con palabra 'poco repetitiva', que es el caso genérico.",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "integralidad",
+   "tamano"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": "Teorema de Liouville / argumento de Adamczewski–Bugeaud ('stammering words', Annals 2007) para objetivos racionales, en ℚ₂: un racional sólo se aproxima por racionales con exponente 1 respecto de la altura. Hipótesis clave en AB: la aproximante periódica tiene altura ≈ b^{|U|+|V|}. Análogo Collatz: la aproximante es el punto del ciclo racional r_V = c_V/(2^p − 3^k), de altura inflada por las potencias de 3 (factor (3/2)^k). El análogo vale (es un cálculo), con una pérdida explícita de 0,585·k.",
+  "afirmacion": "Sea T el mapa (3x+1)/2, x/2. Si la palabra de paridad de un entero positivo n empieza con V·(primeros q símbolos de V^∞), |V| = p, V con k unos, y V no es potencia de una rotación de '10' (ni '0'), entonces q < log₂(n+1) + (log₂3 − 1)·k. Prueba: n ≡ r_V (mod 2^{p+q}) y N = n(2^p − 3^k) − c_V ≠ 0 cumple 2^{p+q} | N y |N| < 2^p(n+1)·máx(1,(3/2)^k)... (cota c_V < 2^{p−k}3^k). Aplicado en cada tiempo t: un tramo que sigue a la sombra de r_V desde t dura menos que p + log₂(n_t+1) + 0,585k. Corolario: ninguna órbita de un entero tiene palabra sturmiana característica (empiezan con cuadrados s_n s_n arbitrariamente largos y 2 > 1,585).",
+  "experimento": "Script de un día: (1) verificar la desigualdad sin violaciones sobre todos los n < 2^26 y todos los (V, q) con p ≤ 20 (si aparece una violación, la idea muere); (2) medir qué tan ajustada es: máximo de q − log₂(n+1) − 0,585k observado; (3) chequear numéricamente que la palabra característica de pendiente α (α = log₃2 y 20 pendientes al azar en (0,63; 1)) empieza con cuadrados s_n s_n hasta |s_n| = 10^5; (4) correrla sobre la órbita de 7 en 5x+1 (con 0,585 → log₂5 − 1) y sobre los récords de excursión de 3x+1 para ver cuánto margen deja.",
+  "retorno_parcial": "Un teorema elemental, formalizable en Lean en pocos cientos de líneas (usa la biyección de Terras ya formalizada): la cota de largo de sombras, que cuantifica F2 (las sombras de −1, −5, −17 duran a lo sumo log₂ n_t + O(p)) y excluye las palabras sturmianas características. Da el 'decisor de translated cyclers' del estilo BB(5) para Collatz.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es lema, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "La desigualdad es el argumento clásico de aproximación de tipo Liouville: un entero que coincide 2-ádicamente con un racional de denominador 2^p − 3^k en p+q bits tiene que ser grande. Es la técnica de repeticiones de Ferenczi–Mauduit (1997) y Adamczewski–Bugeaud (Ann. of Math. 2007), y la estructura de ciclos racionales es la de Lagarias 1990 y Bernstein–Lagarias (mapa conjugado). No encontré esta cota explícita aplicada a sombras en órbitas de 3x+1, así que la aplicación puede ser nueva aunque el método no lo es.",
+    "fuente": "Ferenczi–Mauduit, J. Number Theory 67 (1997); Adamczewski–Bugeaud, Ann. of Math. 165 (2007); Lagarias 1990; búsqueda rápida"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "La desigualdad es correcta: 2^{p+q} | N, |N| < n·máx(2^p, 3^k) + 2^{p−k}(3^k − 2^k), de donde 2^q < (n+1)(3/2)^k. La verifiqué sin violaciones para todo n < 2^21, p ≤ 24 y palabras de 160 pasos (peor holgura −0,73 en n = 9040, p = 5, q = 13). Hueco: N ≠ 0 exige que n no sea el punto x_V de un ciclo; tal como está enunciado (excluyendo sólo rotaciones de 10 y 0) el lema implica que no hay ciclos no triviales de ningún período. Hay que agregar la hipótesis 'n no es periódico con palabra V' (inocua para el frente de divergencia).",
+    "fuente": "/private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/t1_liouville.py, /private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/t1_out_21.txt"
+   }
+  ],
+  "puntajes": {
+   "novedad": 2,
+   "falsable": 3,
+   "retorno": 2,
+   "costo_dias": 1
+  },
+  "fuente": "Adamczewski–Bugeaud 2007 (Ann. of Math. 165); Liouville; conexión con g1-s4 (crecimiento por sombras de ciclos racionales negativos) y con los 'translated cyclers' de bbchallenge"
+ },
+ {
+  "id": "g1-t2",
+  "nombre": "Juegos de Schmidt: la barrera de las cotas tipo Liouville",
+  "tipo": "barrera",
+  "generacion": 1,
+  "operador": "transferencia",
+  "padres": [],
+  "objeto": "extension",
+  "argumento": "diofantico",
+  "puente": "reduccion",
+  "mecanismo_puente": "Prueba (o refuta) que las restricciones diofánticas 2-ádicas de g1-t1, aun tomadas todas juntas, las cumple un conjunto de palabras de dimensión plena dentro del conjunto fino de densidad impar ≥ log₃2; si es así, ninguna combinación de ellas cruza a 'no hay divergencia' sin otro ingrediente.",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "integralidad",
+   "tamano"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": "Teorema de Schmidt (1966): los números mal aproximables forman un conjunto ganador del juego (α,β), de dimensión plena, y las intersecciones numerables de ganadores son ganadoras; versión de McMullen 'absolutamente ganador' (intersecta fractales Ahlfors-regulares en dimensión plena). Análogo: W_c = {x ∈ ℤ₂ : para todo t y todo bloque V, la sombra de r_V desde t dura < p + c·(t+1) + 0,585k}, que contiene las palabras de las órbitas divergentes con crecimiento lineal (log₂ n_t ≈ λt). Plausible que W_c sea ganador en ℤ₂ (es una condición de mala aproximación por los racionales r_V con altura controlada).",
+  "afirmacion": "Para todo c > 0, el conjunto W_c ∩ F_ρ (F_ρ = palabras con densidad impar ≥ ρ en todo prefijo largo, ρ = log₃2 + δ) tiene la misma dimensión de Hausdorff que F_ρ, (H(ρ)/ln 2). Por lo tanto las cotas de largo de sombras no pueden excluir la divergencia: la palabra de una órbita divergente puede ser 'mal aproximable por ciclos racionales' sin contradicción.",
+  "experimento": "Construcción explícita en un día: un algoritmo voraz que genera palabras con densidad impar 0,65 evitando toda sombra de largo > p + c·t + 0,585k (chequeo incremental con autómata de Aho–Corasick sobre los bloques de período ≤ 30) y mide la entropía del árbol de extensiones permitidas por paso (conteo exacto hasta largo 40, Monte Carlo hasta 10^5). Si la entropía por símbolo queda en H(0,65) ± 0,01 para c chico, se sostiene; si cae a 0 (el árbol muere), la idea muere y g1-t1 se vuelve mucho más fuerte de lo esperado.",
+  "retorno_parcial": "O una barrera con prueba (las restricciones tipo Liouville son 'ganadoras', no excluyen nada con dimensión positiva) o, si falla, la sorpresa de que g1-t1 sola restringe la entropía de las palabras divergentes por debajo de H(ρ), que sería un teorema nuevo sobre el conjunto fino.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es barrera, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "OK",
+    "texto": "No encontré resultados de dimensión de Hausdorff ni juegos de Schmidt para palabras de paridad que evitan sombras. Las herramientas (Schmidt 1966, McMullen 2010) son estándar, y la aplicación como meta-barrera no aparece.",
+    "fuente": "búsqueda rápida"
+   },
+   {
+    "juez": "solidez",
+    "estado": "OK",
+    "texto": "Es coherente con t1: el W_c definido contiene las palabras de órbitas divergentes con crecimiento lineal, y dim F_ρ = H(ρ) en bits es correcto. Es plausible que sea un conjunto ganador, pero no está verificado. Sin cómputo.",
+    "fuente": "argumento"
+   }
+  ],
+  "puntajes": {
+   "novedad": 2,
+   "falsable": 2,
+   "retorno": 2,
+   "costo_dias": 2
+  },
+  "fuente": "Schmidt 1966 (Trans. AMS 123); McMullen 2010 (absolute winning); sobre g1-t1"
+ },
+ {
+  "id": "g1-t3",
+  "nombre": "Ninguna órbita entera es sturmiana (Dubickas + tres distancias)",
+  "tipo": "lema",
+  "generacion": 1,
+  "operador": "transferencia",
+  "padres": [],
+  "objeto": "automata",
+  "argumento": "diofantico",
+  "puente": "reduccion",
+  "mecanismo_puente": "Excluye una clase entera de candidatas a órbita divergente (las palabras balanceadas, que son las que minimizan la fluctuación de tamaño y que la optimización ergódica de Bousch señala como extremales); no toca las demás.",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "integralidad",
+   "tamano"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": "Dubickas (Glasgow Math. J. 51, 2009): la sucesión de dígitos de x_{n+1} = ⌈p x_n/q⌉ no es sturmiana (usado en Antihydra.md, Corolario 4), más el teorema de las tres distancias (Steinhaus). Hipótesis clave en Dubickas: una sola rama afín con redondeo. Análogo Collatz: dos ramas afines elegidas por la paridad; el sustituto es g1-t1 aplicado en tiempos t elegidos por las tres distancias, donde el sufijo sturmiano empieza con un cuadrado de período q_n. Plausible: para palabra sturmiana de pendiente ρ el crecimiento es (ρ log₂3 − 1) bits por paso (ínfimo), así que log₂ n_t casi no crece y el margen es grande (hace falta exponente > 1 + 0,585ρ ≈ 1,38, y hay cuadrados).",
+  "afirmacion": "Ninguna órbita de un entero (positivo o negativo) tiene palabra de paridad sturmiana, para ninguna pendiente irracional ni intercepto. Si ρ < log₃2 la órbita es acotada y la palabra sería ultimadamente periódica; si ρ ≥ log₃2, por tres distancias hay t ≤ C·q_n tal que el sufijo desde t empieza con un cuadrado de largo 2q_n, y g1-t1 exige q_n < log₂(n_t+1) + 0,585·ρq_n, falso para n grande porque log₂ n_t ≤ log₂ n_0 + (ρ log₂3 − 1 + o(1))t.",
+  "experimento": "En un día: (1) calcular la constante C de tres distancias que hace falta y verificar la desigualdad para pendientes con cocientes parciales acotados (áurea desplazada a densidad 0,64, log₃2, 0,7) y 10^4 interceptos al azar, usando aritmética exacta de la rotación; (2) buscar el peor caso de C·(ρ log₂3 − 1) + 0,585ρ contra 1; (3) revisar si msharpe248/collatz (Shadow.lean, 'maquinaria sturmiana') ya lo prueba: si está, la idea pasa a ser sólo verificación y cita.",
+  "retorno_parcial": "Si cierra: teorema 'ninguna órbita entera es sturmiana' formalizable, que junto con g1-t1 da el primer resultado de complejidad para palabras de órbitas divergentes (complejidad > m+1). Si falla en algún rango de pendientes: el rango exacto donde las cotas tipo Liouville no alcanzan.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es lema, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "López–Stoll (arXiv:2101.12747; Integers 2009) estudian órbitas 2-ádicas con palabras de paridad sturmianas, sin probar la imposibilidad para enteros. El enunciado es un caso muy particular de la conjetura de periodicidad (Lagarias 1985; Bernstein–Lagarias 1996), que para enteros implica que no hay divergencia. Sólo tiene contenido para órbitas divergentes, porque las acotadas son ultimadamente periódicas. No lo encontré probado: si g1-t1 se sostiene, es un corolario nuevo modesto.",
+    "fuente": "López–Stoll arXiv:2101.12747; Bernstein–Lagarias, Canad. J. Math. 48 (1996); Ferenczi–Mauduit 1997"
+   },
+   {
+    "juez": "solidez",
+    "estado": "OK",
+    "texto": "Lo comprobé numéricamente: en palabras sturmianas de pendientes en [log₃2; 0,985] (8 pendientes irracionales, 4 interceptos cada una, 4·10⁵ símbolos), M(p) = máx_t [q(t,p) − 0,585·k − g·t] crece sin cota con el denominador p del convergente (por ejemplo, pendiente 0,894: 149 → 48 637), así que siempre hay un t que viola t1. El margen es grande, como se afirma. Hay que heredar la corrección de t1 (vale porque una sturmiana no es periódica) y escribir t1 para n negativos con |n|.",
+    "fuente": "/private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/t3_sturm.py"
+   }
+  ],
+  "puntajes": {
+   "novedad": 2,
+   "falsable": 3,
+   "retorno": 2,
+   "costo_dias": 1
+  },
+  "fuente": "Dubickas 2009; Steinhaus (tres distancias); Bousch 2000 (optimización ergódica, medidas sturmianas); Ideas/antihydra.md"
+ },
+ {
+  "id": "g1-t4",
+  "nombre": "Suma-producto en ⟨2⟩ mod p: no hay obstrucción local a ciclos",
+  "tipo": "barrera",
+  "generacion": 1,
+  "operador": "transferencia",
+  "padres": [],
+  "objeto": "ciclo",
+  "argumento": "transferencia",
+  "puente": "local_a_global",
+  "mecanismo_puente": "Muestra que el puente local→global no existe para ciclos: todo argumento que sólo mire S mod p para primos (o productos de primos chicos) p | D = 2^A − 3^k no puede excluir ciclos largos.",
+  "frente": [
+   "ciclos"
+  ],
+  "ingredientes": [
+   "integralidad"
+  ],
+  "banderas": {
+   "por_clases": true,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": "Bourgain–Glibichuk–Konyagin (2006): si H ≤ 𝔽_p^* es un subgrupo con |H| ≥ p^δ, entonces toda suma de N(δ) elementos de H cubre 𝔽_p (sumas de subgrupos multiplicativos). Hipótesis clave: |⟨2⟩ mod p| ≥ p^δ. Análogo: la condición de ciclo D | S con S = Σ 3^{k−1−i} 2^{aᵢ} es, mod p | D, una suma ponderada de k elementos de ⟨2⟩ con exponentes crecientes; plausible porque ord_p(2) es grande para casi todo primo (Erdős–Murty) y la monotonía de los aᵢ sólo quita un factor polinomial.",
+  "afirmacion": "Para todo δ > 0 hay K(δ) tal que, si p | 2^A − 3^k con ord_p(2) ≥ p^δ y k ≥ K(δ), entonces toda clase c mod p es S(w) mod p para alguna palabra w con k unos y largo A (en particular c = 0): ninguna obstrucción por un factor primo de D, y por CRT por un producto de pocos factores. Convierte en teorema la observación empírica de la ronda 15 ('S mod p uniforme').",
+  "experimento": "Para los pares (A,k) de convergentes y semiconvergentes de log₂3 con A ≤ 400, factorizar parcialmente D (primos < 10^7), y para cada p | D calcular por programación dinámica sobre (posición, cantidad de unos, S mod p) el conjunto de valores alcanzados por S mod p; registrar el k mínimo a partir del cual se cubre 𝔽_p y compararlo con log p / log ord_p(2). Muere si aparece un p | D con ord_p(2) grande donde 0 no es alcanzable para k grande.",
+  "retorno_parcial": "Barrera demostrable (citando BGK) que cierra formalmente toda la familia de 'obstrucciones por residuos' para ciclos, más una tabla de primos de D con su umbral de cobertura; el ingrediente que queda es D entero (F6), no sus factores.",
+  "estado": "muerta",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es barrera, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "OK",
+    "texto": "No encontré en una búsqueda rápida resultados de sobreyectividad de S(w) mod p para p | 2^A − 3^k. Lo cercano: Tao 2019 (decaimiento de Fourier de las variables de Syracuse mod 3^n), y Bourgain–Glibichuk–Konyagin (2006) para sumas sobre subgrupos, la herramienta natural. Es plausible como aporte, pero la reducción a BGK no es inmediata porque los exponentes a_i son crecientes, no libres.",
+    "fuente": "búsqueda rápida; Tao, Forum Math. Pi 10 (2022), arXiv:1909.03562; Bourgain–Glibichuk–Konyagin, JLMS 73 (2006)"
+   },
+   {
+    "juez": "solidez",
+    "estado": "VIOLA",
+    "texto": "Es falso sin una cota de p en términos de A: S(w) toma a lo sumo C(A,k) valores, y hay primos p | 2^A − 3^k mayores que eso con ord_p(2) = p − 1. Ejemplos: k = 61, A = 97, p = 31282850202880064644204601069 > C(97,61) ≈ 5,1·10²⁶; también k = 63, A = 101 y k = 31, A = 51. Ahí la mayoría de las clases mod p no se alcanzan, para k tan grande como se quiera si D tiene un factor primo > 2^{0,95A}. BGK pide sumandos libres en H; acá la monotonía de los exponentes no 'quita sólo un factor polinomial'. Para salvarla: restringir a p ≤ 2^{cA} con c < H(log₃2) ≈ 0,95.",
+    "fuente": "/private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/t4_count.py"
+   }
+  ],
+  "puntajes": {
+   "novedad": 2,
+   "falsable": 3,
+   "retorno": 1,
+   "costo_dias": 1
+  },
+  "fuente": "Bourgain–Glibichuk–Konyagin, J. London Math. Soc. 73 (2006); ronda 15 (S mod p uniforme); F6"
+ },
+ {
+  "id": "g1-t5",
+  "nombre": "Collatz temperado: Mignosi con β = 2^{j/k} → 3/2",
+  "tipo": "juguete",
+  "generacion": 1,
+  "operador": "transferencia",
+  "padres": [],
+  "objeto": "orbita",
+  "argumento": "transferencia",
+  "puente": "reduccion",
+  "mecanismo_puente": "Familia de problemas resueltos (si la prueba de Mignosi se generaliza) que se acerca a 3/2 por los convergentes j/k de log₂(3/2): 1/2, 3/5, 7/12, 24/41, ... El puente sería un límite k → ∞; lo honesto es que la resonancia β^k = 2^j se pierde en el límite (F5), así que lo que se gana es ver qué constante explota.",
+  "frente": [
+   "divergencia",
+   "ciclos"
+  ],
+  "ingredientes": [
+   "tamano",
+   "integralidad",
+   "multiplicacion"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": "Mignosi (J. Number Theory 55, 1995): para T(n) = ⌈√2·n⌉ si n impar, n/2 si par, toda órbita es ultimadamente periódica; falso para β áureo y Pisot/Salem (Brocco). Hipótesis clave: la resonancia β² = 2 (una potencia de β es potencia entera de 2). Análogo: β = 2^{j/k} cumple β^k = 2^j y aproxima 3/2 (2^{7/12} = 1,4983, 2^{24/41} = 1,50005, 'temperamento igual'). Plausible para cada k fijo; implausible uniformemente en k.",
+  "afirmacion": "Para cada j/k convergente de log₂(3/2), el mapa T_{j/k}(n) = ⌈2^{j/k} n⌉ (n impar), n/2 (n par) tiene todas sus órbitas ultimadamente periódicas, con una cantidad finita de ciclos; la prueba de Mignosi se generaliza a β^k = 2^j y sus constantes (cota de excursión, cantidad de ciclos) crecen con k de una forma medible que no tiene límite en β = 3/2.",
+  "experimento": "En un día: (1) iterar T_β para β ∈ {2^{1/2}, 2^{3/5}, 2^{7/12}, 2^{24/41}, 2^{65/111}} (aritmética exacta: ⌈β n⌉ vía raíz k-ésima entera de 2^j n^k) para todo n ≤ 10^7: ¿todas las órbitas caen en ciclos? listar ciclos, máximas excursiones y tiempos; muere la idea si aparece una órbita que crece sin parar en alguna β temperada; (2) leer la prueba de Mignosi y aislar dónde usa β² = 2; escribir la versión β^k = 2^j; (3) graficar excursión máxima y cantidad de ciclos contra k.",
+  "retorno_parcial": "Si se generaliza: una familia infinita nueva de 'Collatz resueltos' arbitrariamente cerca de 3/2 (controles positivos para el filtro) y una medida exacta de cómo se degrada la prueba. Si no: el punto preciso donde la resonancia deja de alcanzar, que cuantifica F5.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es juguete, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "Mignosi (JNT 55, 1995) define T_β con ⌈βn⌉, plantea la Conjetura C_β, la prueba para β = √2 y la refuta para β áureo. Brocco (JNT 52, 1995) la refuta para todo Pisot o Salem, y 2^{j/k} no es Pisot ni Salem, así que no queda cubierto. Según la entrada de Lagarias, Mignosi dice que 'para ciertos β algebraicos' la conjetura a veces se decide, y no pude leer si su prueba ya cubre β^k = 2^j. Hay que leer el paper antes de dar novedad 3, y la parte 'sin límite en 3/2' es heurística.",
+    "fuente": "Lagarias, annotated bibliography I (arXiv:math/0309224), entradas Mignosi 1995 (doi:10.1006/jnth.1995.1125) y Brocco 1995"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "Iteré T_β para β = 2^{1/2}, 2^{3/5}, 2^{7/12}, 2^{24/41} (n ≤ 10⁵) y 2^{65/111} (n ≤ 3·10⁴): siempre un único ciclo {1, 2}, y la excursión máxima no crece con k (46 341, 5405, 8680, 10 924, 73 338 veces n₀). No hay señal de que 'las constantes crezcan con k'. El experimento numérico no discrimina: toda β < 2 tiene deriva ½·log(β/2) < 0, y en β = 3/2 el mapa es exactamente Collatz acelerado. El único contenido es si la prueba de Mignosi se generaliza a β^k = 2^j, y eso no está argumentado.",
+    "fuente": "/private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/t5_tempered.py"
+   }
+  ],
+  "puntajes": {
+   "novedad": 2,
+   "falsable": 2,
+   "retorno": 1,
+   "costo_dias": 1
+  },
+  "fuente": "Mignosi 1995 (doi:10.1006/jnth.1995.1125); Brocco 1995; docs/prior_art_global.md §2; analogía musical (quinta temperada)"
+ },
+ {
+  "id": "g1-t6",
+  "nombre": "Sesgo de cifras binarias de las órbitas divergentes",
+  "tipo": "dato",
+  "generacion": 1,
+  "operador": "transferencia",
+  "padres": [],
+  "objeto": "automata",
+  "argumento": "ergodico",
+  "puente": "reduccion",
+  "mecanismo_puente": "Reduce 'no hay divergencia' a un enunciado de cifras: los números n_t = (3^j n_0 + c_t)/2^t tendrían que tener densidad de unos binarios b(ρ) ≠ 1/2 en toda su extensión. Es una reformulación con un observable nuevo, no una prueba.",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tamano",
+   "integralidad"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": "Erdős (cifras ternarias de 2^n), Lagarias 2009 (versión 3-ádica, cotas de dimensión) y Senge–Straus/Stewart (cifras no nulas en dos bases → ∞). Hipótesis clave en esos resultados: la sucesión es una órbita de multiplicación pura (×2 o ×3). Análogo: n_t es casi 3^j n_0/2^t salvo el término c_t; plausible sólo heurísticamente que sus cifras sean normales.",
+  "afirmacion": "Sea b_m(ρ) la densidad media de unos binarios de los restos r mod 2^m cuya palabra de paridad de largo m tiene densidad impar ρ. Entonces b(ρ) = lím b_m(ρ) existe, es creciente, b(1/2) = 1/2 y b(1) = 1 (sombra de −1). Como n_t (con ℓ_t bits) está determinado por sus próximas ℓ_t paridades, en toda ventana donde la órbita divergente tiene densidad impar ≥ ρ* > log₃2 los bits de n_t tienen densidad ≈ b(ρ*) > 1/2.",
+  "experimento": "Enumeración exacta para m ≤ 26 agrupando por cantidad de unos de la palabra (Q⁻¹ mod 2^m por la biyección de Terras), Monte Carlo para m = 200; ajustar b(ρ). Control F1: en 5x+1 las órbitas que crecen tienen ρ ≈ 1/2 y deberían tener bits sin sesgo (medir en la órbita de 7). Muere si b(ρ) = 1/2 para todo ρ (la densidad de bits no ve la paridad).",
+  "retorno_parcial": "La función b(ρ) exacta (un dato nuevo del conjunto fino en lenguaje de cifras) y un enunciado preciso que conecta divergencia con problemas tipo Erdős sobre cifras de 3^j·n; si b ≡ 1/2, una barrera más para los observables de cifras.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es dato, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "OK",
+    "texto": "No encontré la función b(ρ) (densidad de unos binarios según la densidad impar de la palabra) en una búsqueda rápida. Se apoya en la biyección de Terras y es elemental. Las referencias citadas (Erdős 1979, Lagarias 2009 sobre expansiones ternarias) son de otro tema.",
+    "fuente": "búsqueda rápida"
+   },
+   {
+    "juez": "solidez",
+    "estado": "OK",
+    "texto": "El sesgo existe: b_20(ρ) = 0,523 en ρ = 0,6 y 0,548 en ρ = 0,7, con b(1/2) = 0,500 y b(1) = 1, creciente. Matiz: b es un promedio sobre clases y no garantiza que cada n_t concreto tenga esa densidad de unos (falta un argumento de concentración).",
+    "fuente": "/private/tmp/claude-501/s/239634741846/scratchpad/r20/judge/t6_bits.py"
+   }
+  ],
+  "puntajes": {
+   "novedad": 2,
+   "falsable": 3,
+   "retorno": 1,
+   "costo_dias": 1
+  },
+  "fuente": "Erdős 1979; Lagarias, 'Ternary expansions of powers of 2' (J. London Math. Soc. 2009); Senge–Straus 1973; known.md (conjunto fino)"
+ },
+ {
+  "id": "g1-t7",
+  "nombre": "Ciclos por bloques de sombras: Simons–de Weger con palabras primitivas",
+  "tipo": "enfoque",
+  "generacion": 1,
+  "operador": "transferencia",
+  "padres": [
+   "h20"
+  ],
+  "objeto": "ciclo",
+  "argumento": "diofantico",
+  "puente": "no_necesita",
+  "mecanismo_puente": "",
+  "frente": [
+   "ciclos"
+  ],
+  "ingredientes": [
+   "tres",
+   "integralidad",
+   "tamano"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": "Steiner / Simons–de Weger / Hercher (m-ciclos vía Baker + LLL) y Corvaja–Zannier (Invent. Math. 2002, cocientes enteros de recurrencias lineales). Hipótesis clave: el ciclo es una concatenación de pocos bloques potencia (1^{kᵢ}0^{lᵢ}), lo que hace de la ecuación del ciclo una forma lineal en pocos logaritmos. Análogo: bloques w_i^{j_i} con w_i palabras primitivas de largo ≤ P (las sombras de ciclos racionales negativos y positivos), plausible porque cada bloque aporta un denominador 2^{A_i} − 3^{k_i} fijo y la forma lineal sigue siendo en log 2 y log 3 con coeficientes acotados.",
+  "afirmacion": "Sea un 'r-bloque-ciclo' un ciclo entero cuya palabra es w_1^{j_1} ⋯ w_r^{j_r} con |w_i| ≤ P. Para r = 2 y P ≤ 6 no hay ninguno con x_mín ≥ 2^71 (más allá de los ya excluidos como m-ciclos), con prueba por cota de Laurent/Rhin para |A log 2 − K log 3| y reducción LLL de los exponentes j_i.",
+  "experimento": "Escribir la ecuación x·(2^A − 3^K) = Σ_i (constante del bloque i)·(S-unidades) para r = 2, derivar la forma lineal en log 2, log 3 y logaritmos de las constantes de bloque, aplicar la cota de Laurent (2008) como en LaurentCycles.lean y reducir con LLL; en un día para P ≤ 4, chequeando contra los ciclos de 3x+d conocidos (deben aparecer como soluciones de los análogos con d ≠ 1).",
+  "retorno_parcial": "Un teorema nuevo y formalizable (condicional a Laurent, como h20) que excluye ciclos hechos de pocas sombras largas: exactamente el tipo de ciclo que la heurística de g1-s4 predice para órbitas que crecen. Si la cota explota con P, la medida de cuánto.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "MITAD",
+    "estado": "AVISO",
+    "texto": "sólo ciclos: aunque funcione, no prueba Collatz sin la divergencia",
+    "fuente": "collatz_iff: Collatz ⟺ sin ciclos ∧ sin divergencia"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "Es una generalización directa de los m-ciclos (Simons–de Weger 2005, Hercher 2023), que excluyen ciclos con m tramos. Con bloques de palabras primitivas, las formas lineales involucran más logaritmos (constantes de bloque), y la cota de Laurent de dos logaritmos no alcanza directamente: hace falta Baker–Wüstholz/Matveev y LLL, el método estándar de de Weger. Es nueva como caso, no como método.",
+    "fuente": "Simons–de Weger, Acta Arith. 117 (2005); Hercher 2023; Laurent 2008"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "Laurent 2008 es una cota para dos logaritmos y no se aplica tal como se propone: la ecuación de un ciclo de 2 bloques w₁^{j₁}w₂^{j₂} da una forma lineal en log 2, log 3 y los logaritmos de las constantes racionales de los bloques (alturas fijas, pero 3–4 logaritmos). Hace falta Matveev o Baker–Wüstholz más LLL, con cotas mucho peores. Costo subestimado.",
+    "fuente": "argumento"
+   }
+  ],
+  "puntajes": {
+   "novedad": 1,
+   "falsable": 2,
+   "retorno": 2,
+   "costo_dias": 2
+  },
+  "fuente": "Simons–de Weger 2005; Hercher 2023; Laurent 2008; Corvaja–Zannier 2002; mutación de h20 (tramos → bloques de palabras primitivas)"
+ },
+ {
+  "id": "g1-t8",
+  "nombre": "S-unidades: las órbitas abandonan todo semigrupo finitamente generado",
+  "tipo": "lema",
+  "generacion": 1,
+  "operador": "transferencia",
+  "padres": [],
+  "objeto": "orbita",
+  "argumento": "diofantico",
+  "puente": "no_necesita",
+  "mecanismo_puente": "",
+  "frente": [
+   "divergencia",
+   "ciclos"
+  ],
+  "ingredientes": [
+   "integralidad"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": "Teorema de Evertse–Győry (finitud de soluciones de ecuaciones de S-unidades a·u + b·v = 1) y su resolución efectiva (de Weger, LLL). Hipótesis clave: dos términos S-unidad. Análogo: un paso impar 3n + 1 = 2^e·n' con n y n' ambos S-suaves es una ecuación de S-unidades en S ∪ {2,3}; el análogo vale exactamente.",
+  "afirmacion": "Para todo conjunto finito S de primos ≥ 5, hay sólo finitos pares (n, n') de impares S-suaves con n' = (3n+1)/2^e; con S = {5,7,11,13} la lista es explícita. En consecuencia ningún ciclo no trivial (x ≥ 2^71) tiene dos impares consecutivos S-suaves, y toda órbita divergente tiene, desde algún momento, a lo sumo uno de cada dos impares consecutivos S-suave.",
+  "experimento": "Resolver 3u + 1 = 2^e v en S-unidades con el solver de S-unidades de Sage (o una implementación LLL de de Weger) para S = {5,7}, {5,7,11}, {5,7,11,13}; listar soluciones y la mayor. Barato (horas); muere si el solver no termina en S chicos.",
+  "retorno_parcial": "Un lema pequeño, honesto y formalizable sobre la aritmética multiplicativa de las órbitas (P(n_t·n_{t+1}) → ∞ en órbitas divergentes), útil como ingrediente; no se espera que cruce ningún frente solo.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es lema, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "La finitud es Evertse (1984) para ecuaciones de S-unidades de tres términos. Las soluciones de x + y = z con primos ≤ 13 están tabuladas en de Weger (1989, 'Algorithms for Diophantine equations'), así que la lista para S = {5,7,11,13} es en esencia una consulta. Verger-Gaugry (arXiv:2611.14569) ya usa S-unidades (Bennett–Billerey) para impares sucesivos de una órbita divergente. Queda sólo el corolario de una línea.",
+    "fuente": "Evertse 1984; de Weger, CWI Tract 65 (1989); Verger-Gaugry arXiv:2611.14569"
+   },
+   {
+    "juez": "solidez",
+    "estado": "OK",
+    "texto": "Correcto: 3u − 2^e·v = −1, con u y v S-suaves, es una ecuación de S-unidades en S ∪ {2,3} con finitas soluciones (Evertse). Para primos ≤ 13 las tablas de de Weger (1987) ya listan todas las soluciones, así que no hace falta implementar un solver. Retorno bajo, como se declara.",
+    "fuente": "argumento"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 2,
+   "retorno": 1,
+   "costo_dias": 1
+  },
+  "fuente": "Evertse 1984; Győry; de Weger 1989 (Algorithms for Diophantine equations); prior art §3 (Senge–Straus/Stewart)"
+ },
+ {
+  "id": "g1-t9",
+  "nombre": "Barrera de Kolmogorov: los contraejemplos viven en un conjunto de tamaño polilogarítmico",
+  "tipo": "barrera",
+  "generacion": 1,
+  "operador": "transferencia",
+  "padres": [],
+  "objeto": "logica",
+  "argumento": "conteo",
+  "puente": "casi_todos_a_todos",
+  "mecanismo_puente": "Cuantifica por qué el puente casi-todos→todos falla: una órbita divergente vive en {n < 2^ℓ : K(n) ≤ K(n_0) + 2 log ℓ + O(1)}, que tiene (log x)^{O(1)} elementos bajo x; todo teorema cuyo conjunto excepcional tenga cardinal ≥ (log x)^C es compatible con la divergencia.",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "integralidad",
+   "tamano"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": "Método de incompresibilidad (Li–Vitányi) y teorema de Brudno (complejidad de órbitas = entropía para puntos genéricos). Hipótesis clave de Brudno: el punto es μ-genérico; los enteros son computables, así que tienen complejidad de órbita 0 y nunca son genéricos para medidas de entropía positiva. El análogo falla a propósito: eso es la barrera.",
+  "afirmacion": "(i) Todo n incompresible (K(n) ≥ log₂ n − c) baja de n^{0,79+ε} en ≤ log₂ n pasos (Terras puntual). (ii) Los puntos de una órbita divergente tienen deficiencia de aleatoriedad ℓ_t − K(n_t) ≥ λt − O(log t). (iii) Por lo tanto el conjunto excepcional de cualquier argumento de conteo/densidad (Terras, Korec, Krasikov–Lagarias, Tao) puede contener la órbita entera: F3 como teorema cuantitativo.",
+  "experimento": "Comprobar con un proxy computable (largo de descripción explícita '(n_0, t)' y compresión LZMA de las expansiones binarias) que las familias difíciles conocidas (sombras 2^L m − 1, puntos mixtos, récords de Oliveira e Silva) tienen deficiencia creciente, y que las cotas de conjunto excepcional publicadas (x^{0,84}, x^{1−ε}) superan (log x)^C. Falsable sólo débilmente.",
+  "retorno_parcial": "Una formulación limpia de F3 en lenguaje de complejidad para el libro y el filtro (regla: 'un argumento sin cota polilogarítmica del conjunto excepcional no puede cerrar'); no se espera más.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es barrera, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "AVISO",
+    "texto": "El método de incompresibilidad (Li–Vitányi) aplicado a promedios es estándar. (i) es la versión puntual de Terras para n incompresibles, que sale por conteo. (ii) es casi trivial, porque n_t se describe con (n_0, t). (iii) es la observación F3 conocida: los argumentos de densidad no ven una órbita. No encontré un paper de Collatz que lo escriba, salvo un preprint de Zenodo de 2025 no revisado.",
+    "fuente": "Li–Vitányi (libro); Zenodo 15278064 (preprint, no verificado); búsqueda rápida"
+   },
+   {
+    "juez": "solidez",
+    "estado": "OK",
+    "texto": "Las cuentas (i)–(iii) son correctas: la palabra de un n incompresible tiene densidad ≈ 1/2, n_L ≈ n^{log₂3/2} ≈ n^{0,79}, K(n_t) ≤ K(n₀) + O(log t), y el conjunto de deficiencia es O(ℓ²). Es la formulación conocida de F3, con novedad y falsabilidad bajas.",
+    "fuente": "argumento"
+   }
+  ],
+  "puntajes": {
+   "novedad": 0,
+   "falsable": 1,
+   "retorno": 1,
+   "costo_dias": 0.5
+  },
+  "fuente": "Li–Vitányi (incompressibility method); Brudno 1983; Tao 2019; ronda 9"
+ },
+ {
+  "id": "g1-t10",
+  "nombre": "Ledrappier–Young por lugares: las órbitas divergentes son 3-ádicamente finas",
+  "tipo": "dato",
+  "generacion": 1,
+  "operador": "transferencia",
+  "padres": [],
+  "objeto": "extension",
+  "argumento": "ergodico",
+  "puente": "no_necesita",
+  "mecanismo_puente": "",
+  "frente": [
+   "divergencia"
+  ],
+  "ingredientes": [
+   "tamano"
+  ],
+  "banderas": {
+   "por_clases": false,
+   "radio": null,
+   "uniforme_afin": false
+  },
+  "transferencia": "Fórmula de entropía-dimensión de Ledrappier–Young y la fórmula del producto para exponentes de Lyapunov por lugar (λ_∞ + λ_2 + λ_3 = 0 con λ_∞ = ρ ln 3 − ln 2, λ_2 = ln 2, λ_3 = −ρ ln 3). Hipótesis clave: medida invariante ergódica con la coordenada 3-ádica determinada por el pasado. Análogo: los límites de medidas empíricas de una órbita divergente; vale porque n_t mod 3^m depende sólo de las últimas paridades que contienen m pasos impares.",
+  "afirmacion": "Toda medida límite de las medidas empíricas de una órbita divergente, proyectada a ℤ₃, tiene dimensión ≤ h(μ)/(ρ ln 3) ≤ H(ρ)/(ρ ln 3) ≤ 0,95 < 1, mientras que una órbita típica (ρ = 1/2) llena ℤ₃. Para ax+1 general la cota es H(ρ)/(ρ ln a): en 5x+1 las órbitas que crecen (ρ ≈ 1/2) deberían tener dimensión 5-ádica ≈ 0,861.",
+  "experimento": "Control F1 en horas: iterar 5x+1 desde 7 por 10^6 pasos impares y medir la entropía empírica de n_t mod 5^m para m ≤ 8; predicción: pendiente ≈ 0,861·ln 5 por cifra. Lo mismo en 3x+1 con tramos ascendentes de récords (pendiente local ≈ H(ρ_local)/ρ_local). Muere si la pendiente medida no sigue la fórmula.",
+  "retorno_parcial": "Una versión 3-ádica (y por lugares) del 'conjunto fino' ya conocido en Forge; es casi seguro equivalente en contenido, pero da un control numérico limpio con 5x+1 y un enunciado por lugares para el libro.",
+  "estado": "viva",
+  "veredictos": [
+   {
+    "juez": "auto",
+    "regla": "TIPO",
+    "estado": "AVISO",
+    "fuente": "genoma.TIPOS",
+    "texto": "es dato, no un enfoque de prueba: vale por su retorno parcial"
+   },
+   {
+    "juez": "literatura",
+    "estado": "OK",
+    "texto": "No encontré cotas de dimensión 3-ádica para medidas límite de órbitas divergentes. Las herramientas (Ledrappier–Young, entropía/exponente) son estándar, y Tao 2019 usa variables 3-ádicas de Syracuse. La predicción para 5x+1 es un control razonable.",
+    "fuente": "búsqueda rápida; Tao arXiv:1909.03562"
+   },
+   {
+    "juez": "solidez",
+    "estado": "AVISO",
+    "texto": "Las constantes son correctas: H(log₃2)/(log₃2·ln 3) ≈ 0,949 y en 5x+1 ln2/(½·ln 5) ≈ 0,861. Pero falta el marco: T no está definido en ℤ₃ (la paridad no es continua 3-ádicamente), así que las medidas límite proyectadas no son invariantes por ninguna dinámica en ℤ₃ y Ledrappier–Young no se aplica tal cual. Habría que trabajar en ℤ₂ × ℤ₃ o en el solenoide.",
+    "fuente": "argumento"
+   }
+  ],
+  "puntajes": {
+   "novedad": 1,
+   "falsable": 3,
+   "retorno": 1,
+   "costo_dias": 0.5
+  },
+  "fuente": "Ledrappier–Young 1985; fórmula del producto; Forge known.md (conjunto fino); Tao 2019 (variables de Syracuse 3-ádicas)"
+ }
+]

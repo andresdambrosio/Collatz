@@ -1216,6 +1216,25 @@ $0{,}110$, que todavía alcanza; con cinco, $0{,}065$, ya no. En la literatura, 
 hasta 68 rachas y Hercher (2023) hasta 91, con formas lineales en logaritmos, reducción de retículos y mucho cómputo.
 Lo nuestro es una prueba elemental, chequeada en Lean, para tres rachas.
 
+## Capítulo 14i. Ronda 20: mirar el bosque
+
+Después de diecinueve rondas nos dimos cuenta de un sesgo: desde la ronda 12 casi todo fue sobre ciclos, porque ahí
+hay herramientas y los resultados salen. Pero aunque no hubiera ningún ciclo, Collatz no se seguiría: falta la
+divergencia. Para salir del árbol armamos un **motor de exploración**. Cada idea es un punto en una grilla (qué objeto
+mira: órbita, árbol inverso, ciclo, medida, extensión, autómata, lógica; y qué tipo de argumento usa: potencial,
+invariante, ergódico, diofántico, conteo, certificado, transferencia). Un juez automático aplica las barreras que ya
+probamos (por ejemplo: si no usa el 3, valdría para 5x+1, que tiene ciclos) y dos jueces adversarios buscan la idea en
+la literatura y la ponen a prueba con cuentas. Se guarda la mejor idea de cada celda (MAP-Elites), para premiar la
+cobertura y no la convergencia.
+
+La primera generación produjo 30 ideas. Cuatro murieron con un contraejemplo concreto (por ejemplo, un primo de 29
+cifras que divide a $2^{97} - 3^{61}$ y rompe una afirmación sobre ciclos), dos quedaron cerradas porque su programa
+lineal no tiene solución, y varias resultaron conocidas. Las que quedaron arriba son una barrera nueva (ninguna función
+de rango definible sólo con el producto baja siempre: la dual de la de Presburger), un lema del lado de la divergencia
+(una órbita entera no puede seguir demasiado tiempo la palabra de un ciclo racional; en particular, ninguna tiene
+palabra sturmiana) y una pregunta de indecidibilidad. La lección más clara: es mucho más fácil generar teoremas sobre
+por qué Collatz es difícil que caminos hacia la prueba.
+
 ## Capítulo 15. Balance honesto
 
 ### Lo que está verificado en Lean (nuestro trabajo)

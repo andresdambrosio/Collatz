@@ -372,3 +372,12 @@ integralidad `2^{kᵢ} ∣ nᵢ + 1` + un programa lineal en los logaritmos (α�
 `linarith` en 27 casos). El mismo método da α₄ = 0,110: los 4-ciclos están al alcance; m ≥ 5 no sin subir K.
 Detalle en `Ideas/ciclos_por_tramos.md`. Literatura: Simons–de Weger (m ≤ 68) y Hercher (m ≤ 91) con Baker y cómputo;
 la prueba elemental de m = 3 no la encontramos (búsqueda no exhaustiva).
+
+## Ronda 20: el motor de exploración (2026-12-11)
+Vista de bosque: del 12 al 19 casi todo fue ciclos, que no alcanzan solos (`collatz_iff`). Motor de calidad-diversidad
+(MAP-Elites sobre objeto × argumento, frente de Pareto, juez automático con las barreras del proyecto, jueces
+adversarios de literatura y solidez): `scripts/explore/`, `Ideas/explorador.md`, mapa en `Ideas/explorador_mapa.md`.
+Generación 1: 30 ideas, 36/56 celdas exploradas, 4 muertas con testigo, 2 cerradas por LP infactible. Candidatas:
+barrera de Skolem (i6), Liouville 2-ádico para palabras de paridad (t1 + t3, lado divergencia), Kurtz–Simon en mapas
+relativamente primos (i7). Lección: sobran barreras, faltan enfoques.
+

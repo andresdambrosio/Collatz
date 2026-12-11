@@ -1,0 +1,2 @@
+B= 21 violaciones: 0 []
+peor holgura q-bound=-0.7272 en (n,p,q,k)= (9040, 5, 13, 1)

@@ -93,6 +93,9 @@ Proyecto Lake (Lean `v4.33.1` + Mathlib) para formalizar la conjetura de Collatz
 - Ronda 11 (`Ideas/potenciales_no_locales.md`, `dinamica_holomorfa.md`, `induccion_reforzada.md`, `familia_3xa.md`):
   scripts `scripts/nl_*.py`, `hol_*.py`, `ind_*.py`, `fam_*.py`.
 - `Ideas/LAB.md`: laboratorio de ideas hacia la prueba completa (protocolo, rondas, síntesis).
+- Ronda 20: `scripts/explore/` (motor de calidad-diversidad: `python3 -m scripts.explore juzgar|ingerir|veredicto|mapa|frente|encargo`;
+  población en `scripts/explore/data/poblacion.json`, historia en `historia.py`). Notas: `Ideas/explorador.md`, mapa generado
+  `Ideas/explorador_mapa.md` (no editar a mano).
 - `docs/prior_art_rewriting.md`: prior art de la Fase 4 (Nashida 2026: barreras en Lean).
 - `book/es/`: curso didáctico (mdBook, como el de IndivisibleStochasticMechanics): `mdbook build book/es` → `book/html/es/` (ignorado). Sólo ES; se publica en el sitio bajo `/libro/` (job de `pages.yml`).
 - `docs/libro_collatz.md`: el recorrido completo del proyecto, en castellano, didáctico y autocontenido (mantenerlo al día).
