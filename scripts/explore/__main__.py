@@ -4,7 +4,7 @@
   python3 -m scripts.explore ingerir ARCHIVO.json   valida, juzga y suma ideas nuevas
   python3 -m scripts.explore frente                 frente de Pareto (rango 0) y rangos siguientes
   python3 -m scripts.explore mapa [SALIDA.md]       grilla MAP-Elites en markdown (por defecto a stdout)
-  python3 -m scripts.explore encargo OP N GEN PREFIJO SALIDA.json [SEMILLA]   prompt para un generador
+  python3 -m scripts.explore encargo OP N GEN PREFIJO SALIDA.json [SEMILLA] [CUPO]   prompt para un generador
   python3 -m scripts.explore veredicto ARCHIVO.json agrega veredictos de jueces adversarios
        ([{"id":..., "juez":..., "estado":"VIOLA|AVISO|OK", "texto":..., "fuente":...,
           "puntajes": {opcional, corrige novedad/...}}])
@@ -108,7 +108,8 @@ def main(args):
             print(s)
     elif cmd == 'encargo':
         op, n, gen, pref, sal = args[1], int(args[2]), int(args[3]), args[4], args[5]
-        print(encargo(pob, op, n, gen, pref, sal, semilla=int(args[6]) if len(args) > 6 else 0))
+        print(encargo(pob, op, n, gen, pref, sal, semilla=int(args[6]) if len(args) > 6 else 0,
+                      cupo=int(args[7]) if len(args) > 7 else 0))
     else:
         print(__doc__)
 

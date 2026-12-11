@@ -1,22 +1,21 @@
 | objeto \ argumento | pot | inv | mín | erg | dio | cont | cert | transf |
 |---|---|---|---|---|---|---|---|---|
-| orbita | ✗3 | · | ✗2 | ✗1 | **g1-t8** (r4) | ✗1 | **g1-s9** (r3) | **g1-t5** (r2) |
-| arbol_inverso | · | · | **g1-i4** (r1) | · | ✗1 | · | **g1-s1** (r2) | · |
-| ciclo | · | ✗1 | **g1-i5** (r2) | · | **g1-t7** (r3) | · | ✗1 | **g1-s6** (r4) |
-| medida | · | · | · | **g1-s8** (r1) | · | ✗2 | ✗1 | · |
-| extension | ✗1 | · | · | **g1-t10** (r0) | **g1-t2** (r2) | · | **g1-s7** (r2) | ✗2 |
-| automata | ✗2 | ✗1 | · | **g1-t6** (r1) | ✗1 | · | ✗2 | ✗1 |
-| logica | ✗1 | **g1-i6** (r0) | **g1-i8** (r3) | **g1-s3** (r1) | · | **g1-t9** (r2) | **g1-i1** (r1) | ✗1 |
+| orbita | ✗3 | **g2-i6** (r1) | ✗2 | ✗1 | **g1-t8** (r6) | ✗1 | **g1-s9** (r5) | **g1-t5** (r4) |
+| arbol_inverso | **g2-i5** (r2) | **g2-c3** (r2) | **g1-i4** (r3) | ✗1 | ✗1 | **g2-s10** (r3) | **g1-s1** (r4) | ✗1 |
+| ciclo | **g2-i4** (r4) | ✗1 | **g1-i5** (r4) | · | **g1-t7** (r5) | ✗1 | ✗1 | **g1-s6** (r6) |
+| medida | ✗1 | **g2-c9** (r0) | ✗1 | **g1-s8** (r4) | **g2-i10** (r4) | ✗3 | ✗1 | **g2-s8** (r7) |
+| extension | ✗1 | ✗1 | **g2-i8** (r1) | **g1-t10** (r3) | **g1-t2** (r4) | **g2-i1** (r3) | **g1-s7** (r4) | ✗2 |
+| automata | ✗2 | ✗1 | **g2-i7** (r3) | **g1-t6** (r3) | **g2-c1** (r2) | **g2-i3** (r2) | ✗2 | ✗1 |
+| logica | ✗1 | **g1-i6** (r1) | **g1-i8** (r5) | **g1-s3** (r3) | **g2-i2** (r2) | **g1-t9** (r5) | **g1-i1** (r3) | ✗2 |
 
-Celdas con élite viva: 18/56; exploradas (vivas o muertas): 36/56.
+Celdas con élite viva: 32/56; exploradas (vivas o muertas): 55/56.
 `**id** (rN)` = élite viva y su rango de Pareto; `✗k` = k ideas muertas o cerradas; `·` = sin explorar.
 
 ## Frente de Pareto (rango 0)
 
 | id | nombre | celda | frente | violas/avisos | nov/fals/ret | días |
 |---|---|---|---|---|---|---|
-| g1-i6 | Barrera de Skolem: ningún rango definible sólo con el producto | logica/invariante | ciclos+divergencia | 0/1 | 2/3/3 | 1 |
-| g1-t10 | Ledrappier–Young por lugares: las órbitas divergentes son 3-ádicamente finas | extension/ergodico | divergencia | 0/2 | 1/3/1 | 0.5 |
+| g2-c9 | Invisibilidad de Liouville para las medidas límite | medida/invariante | divergencia | 0/1 | 2/3/3 | 0.5 |
 
 ## Muertas (con el testigo)
 
@@ -24,3 +23,14 @@ Celdas con élite viva: 18/56; exploradas (vivas o muertas): 36/56.
 - g1-s5 Potencial con singularidades en los ciclos negativos: [auto:F1] no usa el 3: el mismo argumento valdría para 5x+1, que tiene ciclos
 - g1-s10 Normalidad de la palabra de paridad: [auto:F2] no usa tamaño ni signo: no separa los ciclos negativos ni sus sombras positivas
 - g1-t4 Suma-producto en ⟨2⟩ mod p: no hay obstrucción local a ciclos: [solidez:] Es falso sin una cota de p en términos de A: S(w) toma a lo sumo C(A,k) valores, y hay primos p | 2^A − 3^k mayores que eso con ord_p(2) = p − 1. Ejemplos: k = 61, A = 97, p = 31282850202880064644204601069 > C(97,61) ≈ 5,1·10²⁶; también k = 63, A = 101 y k = 31, A = 51. Ahí la mayoría de las clases mod p no se alcanzan, para k tan grande como se quiera si D tiene un factor primo > 2^{0,95A}. BGK pide sumandos libres en H; acá la monotonía de los exponentes no 'quita sólo un factor polinomial'. Para salvarla: restringir a p ≤ 2^{cA} con c < H(log₃2) ≈ 0,95.
+- g2-c4 Exponente 2 de las excursiones: Cramér–Lundberg γ = 1 más tramos de Liouville: [solidez:] (i) es falsa tal como está, para δ > ~0,2: en ≤ log₂ n pasos acelerados el crecimiento máximo es n^{0,585}, así que para δ ≥ 0,6 el conjunto es vacío, y en el medio la restricción de tiempo sube la tasa por encima de γ = 1. Medido (n ≤ 2^24): exponente 0,94 / 0,886 / 0,77 / 0,63 / 0,47 / 0,26 / vacío para δ = 0,05 / 0,1 / 0,2 / 0,3 / 0,4 / 0,5 / 0,6, frente a 1 − δ = 0,95 / 0,9 / 0,8 / 0,7 / 0,6 / 0,5 / 0,4. La cota superior X^{1−δ+o(1)} sí vale y es fácil. (ii) admite que le falta el mecanismo (F3).
+- g2-c5 Tiempo de parada acotado por la aproximación diofántica: [solidez:] Refutada por datos: en los récords de tiempo de parada, σ crece de 59 (n = 27) a 376 (n = 63 728 127), pero A₁₂ (acuerdo inicial con cualquier palabra periódica de período ≤ 12, menos el período) se queda en [5, 9]. En n impares al azar < 2^40 con σ ≥ 120 pasa lo mismo: A₁₂ ∈ [4, 9]. Las paradas largas son genéricas, como predice el tilt.
+- g2-c10 Liouville vale para toda función afín por tramos: con Kurtz–Simon no alcanza: [solidez:] La hipótesis de coprimalidad no se cumple para las kstep de Collatz/Conway/Affine.lean: la regla (1, pr r) es n ↦ n/p, que mod d = 2·Π p se escribe como (d/p·n)/d con mcd(d/p, d) > 1. Con denominadores por clase, el multiplicador A = Π q₁ y el divisor D = Π q₂ de un ciclo de reglas FRACTRAN comparten primos (una regla multiplica por p y otra divide), y entonces falla D^j | Y₀ (y si A = D no hay punto fijo). La conclusión '¿ningún método uniforme decide la familia?' ya sale directamente de Kurtz–Simon; el puente vía Liouville generalizado, tal como está, es falso.
+- g2-s1 Dual superior de Krasikov–Lagarias: anticoncentración de a_w mod 3^k: [solidez:] La deducción AC ⇒ |tree(n) ∩ [1,x]| ≤ C'(x/n)(log x)^a no cierra: para cada k, los largos t con m ≤ x válidos ocupan una ventana de ancho ≈ log₂ x, así que el término aditivo k^a sumado da Σ_k k^a·log₂ x = ∞. Además la conclusión para todo n es falsa: por monotonía d(3^k − 1) ≥ d(2^k − 1), así que exigiría n·d(n) ≲ k^a(2/3)^k para n = 2^k − 1. Medido: Ψ(2^k − 1) = 3,7 / 1,2 / 9,5 / 16,8 para k = 7..13, sin ningún decaimiento exponencial. AC puede valer como enunciado sobre palabras mod 3^k, pero no da la cota puntual de árboles.
+- g2-s2 Lema de ventana: masa de árbol relativa a escala n: [solidez:] H_A es falsa para todo A > 1 y cualesquiera constantes, y lo muestra el mismo argumento del lema: con n = 2^k − 1 (k impar) y n_j = 3^j·2^{k−j} − 1 en su órbita (≢ 0 mod 3), tree(n) ⊆ tree(n_j) y X = n^A da n_j/n ≤ (C/c)(A·k·ln2)^{2a}, pero n_j/n ≈ (3/2)^j se puede tomar ≈ n^{A−1}. O sea, H_A ⇒ 'ninguna órbita crece más que un factor polilog', y el lema 'H_A ⇒ no hay divergencia' es vacío. Numérico (X = 2^25): Ψ va de 0,41 a 1336 en [2^9, 2^12), Ψ(9232) = 3627, y a lo largo de la órbita de 2^13 − 1 Ψ crece ×618.
+- g2-s3 Galton–Watson multitipo crítico determinista (des-aleatorizado por 2 mod 3^k): [solidez:] Apunta a probar W(n) ∈ [c, C] uniforme, que es falso: W_X(n) = n·|tree(n) ∩ [1,X]|/X cumple exactamente W_X(3^j·2^{k−j} − 1) ≥ ((3^j·2^{k−j} − 1)/(2^k − 1))·W_X(2^k − 1), y el cociente es ≈ (3/2)^j sin cota. Medido: en la órbita de 8191, W crece ×618. Además lleva a H_A, que es falsa (g2-s2).
+- g2-s4 Serie de Dirichlet del árbol y Wiener–Ikehara punto a punto: [solidez:] ρ(n) ≍ 1/n para todo n es falso por monotonía: ρ(3^k − 1) ≥ ρ(2^k − 1), así que c/2^k ≤ C/3^k, imposible para k grande. Sin eso la conclusión H_A desaparece (y H_A es falsa, g2-s2). Detalle: la ecuación funcional se rompe en el ciclo {1, 2} del mapa acelerado.
+- g2-s6 Lema de subidas rápidas por conteo 2-ádico: [solidez:] La prueba sólo funciona para t ≤ log₂ x pasos: para t > log₂ x cada palabra aporta '+1' y la cantidad de palabras de largo t que suben x^{B−1} crece como x^{C·h} con h ≈ 0,95. Testigo (x = 2^20, B = 1,3): término x·P = 2^12 dentro del objetivo x^{0,7} = 2^14, pero el término '+1' vale 2^19,6 con C = 1,5, 2^27 con C = 2 y 2^47 con C = 3 (en x = 2^40, C = 2: 2^60,5 contra 2^28). La versión C ≤ 1 (pasos acelerados) sí es demostrable, pero cubre una minoría de S_B(x).
+- g2-s7 Densidad de cuenca de un ciclo: la hipótesis de ventana obliga a ciclos equilibrados: [solidez:] La premisa H_A es falsa (g2-s2: n = 2^k − 1), así que 'H_A ⇒ ciclos casi Christoffel' es vacío. Para ciclos alcanzaría una versión de H_A restringida a la cuenca, pero cualquier forma bilateral n·d(n) ≍ polilog falla por la misma monotonía. El experimento en 3x+d (densidad de cuenca contra max/min) sigue siendo un dato interesante.
+- g2-s9 Inducción por escalas para la desigualdad maximal de subidas: [solidez:] Es circular: la recursión cierra con e(B) = 2 − B < 0 para B ∈ (2; 2,8], o sea S_B(x) = ∅, y eso solo ya excluye la divergencia (KL queda decorativo). La fuerza está escondida en la 'cota de sojourns' x^{1−c(C)} con c(C) creciente: por conteo de restos sólo vale hasta C ≈ 1, donde el exponente medido es 0,89 (> 0,84; x = 2^26, θ = 0,9: 9,9·10^6 casos), y hace falta C ≈ 2–3 (exponentes 0,83/0,77) justo donde el método se rompe (g2-s6). Además usa la cota superior uniforme AC de árboles, que es falsa (ver g2-s1/g2-s2), aplicada justamente a los v que escalan.
+- g2-i9 Puntos de altura baja de K se pegan a ciclos negativos (Bogomolov 2-ádico) y Liouville los separa: [solidez:] El paso (2) no suma: Liouville sólo acota el largo de CADA tramo (≤ p + 0,585k + log₂(n_t + 1)), no cuántos tramos hay. Con P fijo y n_t ≥ 2^{2P}, cualquier tramo de 2 períodos ya está permitido, así que una concatenación de tantos tramos cortos como se quiera cumple (1) y (2) para todo L. No sale L ≤ C'·log₂ n.

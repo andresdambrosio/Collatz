@@ -75,6 +75,12 @@ exacta o un tamaño no arquimediano sin acarreos. 3x+1 no tiene ninguna, porque 
 - Arthur Colle (PR #7 de github.com/arthurcolle/math.distributed.systems, nov. 2026): fusión de vecinos Θ(1/√k) y
   "→ 1 sii a = 3", en Lean; estadístico.
 - Formalizaciones de ciclos: Merle (Lean 4, condicional; una de sus hipótesis no es un resultado publicado).
+- Wirsching (LNM 1681, 1998; "On the problem of positive predecessor density in 3n+1 dynamics", DCDS 9 (2003)
+  771–787): programa de densidad uniforme de predecesores (cercano a la "ventana" de la ronda 20, g2-s2–s4). Tavares,
+  arXiv:2608.27617 (2026), dice probar sus Conjeturas 1 y 3; sin revisión. Agregado el 2026-12-11 (juez de literatura).
+- Lagarias–Weiss (1992), Thm 2.4, y Kontorovich–Lagarias (arXiv:0910.1944), Thm 4.4 / Conj. 4.2: #{n ≤ x con excursión
+  ≥ n^{2−α}} = x^{α(1−o(1))} en el modelo aleatorio; la "cuña KL–subidas" de la ronda 20 (g2-s5) necesitaría una
+  versión determinista con ahorro de potencia, que no existe publicada.
 
 ## Candidatos (orden sugerido)
 

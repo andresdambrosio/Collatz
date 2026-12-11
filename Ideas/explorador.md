@@ -1,6 +1,6 @@
 # Idea: un motor de exploración por calidad-diversidad (ronda 20)
 
-**Estado:** motor hecho; generación 1 cerrada; candidata t1 + t3 probada (`Ideas/liouville2.md`)
+**Estado:** motor hecho; generación 1 cerrada; candidata t1 + t3 probada (`Ideas/liouville2.md`); generación 2 cerrada
 **Frente:** ambos (con la divergencia como objetivo explícito)
 **Código:** `scripts/explore/` (`python3 -m scripts.explore`), datos en `scripts/explore/data/poblacion.json`
 
@@ -100,3 +100,31 @@ jueces adversarios (literatura; solidez con cómputo). Resultado en `Ideas/explo
      Π₂-completo, la indecidibilidad no depende de las ramas degeneradas de FRACTRAN.
 - **Lección para la generación 2:** los generadores producen con más facilidad barreras que enfoques. Hace falta un
   cupo de enfoques y un operador que tome las barreras nuevas (i6 + PB) como especificación conjunta.
+
+## Generación 2 (2026-12-11)
+
+Cambios al motor: tipo `lema`; cupo de enfoques (≥ 7 de 10) y contexto de resultados nuevos en los encargos. Tres
+generadores (semilla, cruce, inversión conjunta de barreras) y los dos jueces.
+
+- **Cobertura:** 55/56 celdas exploradas, 32 con élite viva. 30 ideas, 21 enfoques (eran 9).
+- **Muertas por el juez de solidez (11):** la hipótesis de ventana de s2 es falsa sin condiciones: el árbol de n está
+  contenido en el de T(n), y en la órbita de 2^k − 1 (que pasa por 3^j·2^(k−j) − 1) el árbol crece como (3/2)^j; eso
+  mata también s1, s3, s4, s7. s6: el término "+1 por palabra" domina para C > 1. s9: circular. c4 (i), c5, c10, i9:
+  contraejemplos numéricos o hipótesis que no se cumplen (`scripts/explore/checks/g2/`).
+- **La idea más instructiva: la cuña KL–subidas (s5).** Si n diverge, todo su árbol diverge, y Krasikov–Lagarias da
+  ≥ x^0,84 predecesores ≤ x; así que si #{m ≤ x : la órbita de m llega a x^B} ≤ x^0,83 para infinitos x, no hay
+  divergencia. Lógica correcta (juez), probablemente folklore. Medido: el exponente de ese conteo sigue 2 − B
+  (0,69 para B = 1,3, verificado aparte hasta x = 2^24); 3x−1 da lo mismo y 5x+1 no tiene cuña (exponente 1). **Dónde
+  se traba:** el conteo por residuos 2-ádicos ve sólo ~log₂ x pasos, y las subidas que tardan más (hasta ~16·log₂ x)
+  son justamente las que hay que contar. Es la pared local → global otra vez, ahora con forma exacta. Afinamiento del
+  juez de literatura: basta con "a lo sumo x^0,83 enteros divergentes ≤ x" (dicotomía: los divergentes son ninguno o al
+  menos x^0,84).
+- **Sólidas y baratas:** c1 (el exponente diofántico de Adamczewski–Bugeaud de la palabra de paridad de una órbita no
+  periódica es ≤ log₂3; extiende `Liouville2` a preperíodo y potencias fraccionarias; ajustado al 94 %), i2 (con Rhin,
+  τ(n) = σ(n) para n grande respecto de τ; folklore de Terras–Garner), c9 (barrera: Liouville es invisible para las
+  medidas límite, así que no se cruza directo con argumentos ergódicos).
+- **Literatura:** el programa de Wirsching (densidad uniforme de predecesores; DCDS 9 (2003); LNM 1681) se superpone
+  con s2–s4 y no estaba en `docs/prior_art_global.md`.
+- **Síntesis de las dos generaciones:** todas las rutas a la divergencia que sobrevivieron terminan en contar órbitas
+  más allá de ~log x pasos, donde el conteo por residuos deja de ver enteros. Las barreras nuevas (Skolem, invisibilidad
+  de Liouville, Fourier en ℤ/2^L) dicen lo mismo desde otros lados.

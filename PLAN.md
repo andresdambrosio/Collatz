@@ -194,7 +194,9 @@ cabeza. Probar "C_3 no diverge" pide la misma pared (cabeza contra paridades). V
 - [x] Generación 1: 30 ideas, 2 jueces adversarios; mapa en `Ideas/explorador_mapa.md`
 - [x] t1 + t3: `Collatz/Liouville2.lean` (`liouville`, `no_long_square`, `periodic_of_squares`); sin órbitas sturmianas (con ADQZ 2001)
 - [ ] Candidatas restantes: i6 (barrera de Skolem), i7 (Kurtz–Simon relativamente primo)
-- [ ] Generación 2 con cupo de enfoques y las 20 celdas vacías
+- [x] Generación 2 (cupo de enfoques): 55/56 celdas; cuña KL–subidas trabada en el conteo más allá de log x pasos
+- [ ] Candidatas gen 2: c1 en Lean (exponente ≤ log₂3, extiende `Liouville2`), dicotomía de divergentes (KL como hipótesis), i2 (Rhin, τ = σ)
+- [ ] Agregar Wirsching (densidad de predecesores) a `docs/prior_art_global.md`
 - [ ] (en pausa) m = 4, 5, 6 con `Cor2 12 23.4`
 
 ## Laboratorio de ideas (desde 2026-11-23)

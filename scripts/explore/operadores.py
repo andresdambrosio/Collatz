@@ -60,7 +60,19 @@ def reglas_texto() -> str:
     return "\n".join(f"- {c}: {f}" for c, f, _ in REGLAS)
 
 
-def encargo(pob: list[dict], op: str, n: int, gen: int, prefijo: str, salida: str, semilla: int = 0) -> str:
+CONTEXTO_RESULTADOS = """Piezas ya probadas que se pueden usar como ingredientes (citar el teorema):
+- `Liouville2.liouville` (Lean): si las primeras p·j paridades de n repiten un bloque de largo p con k impares y
+  T^p n ≠ n, entonces 2^(p(j−1)) ≤ (3/2)^k (n+1). `no_long_square`: ningún cuadrado inicial de período > 2,41·log₂(n+1)
+  salvo en un ciclo. Con ADQZ 2001: ninguna órbita entera tiene palabra de paridad sturmiana.
+- `PresburgerBarrier.no_presburger_ranking` (Lean) y la barrera de Skolem g1-i6 (en papel, vía Maynard 2016): un rango
+  no puede ser definible sólo con + ni sólo con ×; tiene que mezclar los dos.
+- Densidad: Terras/Korec en Lean (casi todo n desciende); Tao 2019 (casi todo n en densidad logarítmica llega cerca de 1).
+- Ciclos: no hay m-ciclos con m ≤ 3 (condicional a Laurent 2008, en Lean); período ≥ 190 537 (native_decide).
+- Lo que NO hay: ningún enfoque pointwise para la divergencia. Esa es la prioridad."""
+
+
+def encargo(pob: list[dict], op: str, n: int, gen: int, prefijo: str, salida: str, semilla: int = 0,
+            cupo: int = 0) -> str:
     rnd = random.Random(semilla)
     g = grilla(pob)
     rg = rangos(pob)
@@ -103,9 +115,13 @@ def encargo(pob: list[dict], op: str, n: int, gen: int, prefijo: str, salida: st
     partes += [
         "## Celdas objetivo (objeto, argumento): priorizalas",
         ", ".join(f"({o}, {a})" for o, a in huecos[:max(n, 6)]),
+        "## Contexto: resultados nuevos",
+        CONTEXTO_RESULTADOS,
         f"## Pedido",
         f"Generá {n} ideas distintas. Al menos la mitad tiene que tener 'divergencia' en el frente. "
-        "Puntajes honestos: novedad 3 = no la encontrás en la literatura que conocés; falsable 3 = el experimento "
+        + (f"CUPO: al menos {cupo} de las {n} ideas tienen que ser de tipo 'enfoque' (pretenden ser parte de una "
+         "prueba, con un puente explícito hacia 'todo n'). Barreras, datos y juguetes sólo para completar. " if cupo else "")
+        + "Puntajes honestos: novedad 3 = no la encontrás en la literatura que conocés; falsable 3 = el experimento "
         "decide en horas; retorno 3 = aunque falle deja un teorema o una barrera nueva.",
         f"Usá ids `{prefijo}1`, `{prefijo}2`, ... y generacion = {gen}.",
         f"Escribí SOLO un arreglo JSON de ideas en el archivo `{salida}` (UTF-8). Esquema de cada idea:",

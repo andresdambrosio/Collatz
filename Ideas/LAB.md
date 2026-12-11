@@ -385,4 +385,8 @@ repiten un bloque y `T^p n ≠ n`, `2^(pj)·2^k ≤ 2^p·3^k·(n+1)` (Liouville 
 con un cuadrado de período > 2,41·log₂(n+1) salvo en un ciclo; cuadrados iniciales arbitrariamente largos ⇒ ciclo. Con
 Allouche–Davison–Queffélec–Zamboni (toda sturmiana empieza con infinitos cuadrados): ningún entero tiene palabra de
 paridad sturmiana. Restricción de medida cero, del lado de la divergencia; no excluye palabras genéricas.
+**Generación 2** (`Ideas/explorador.md`): 30 ideas, 21 enfoques; 11 muertas por el juez de solidez (la "hipótesis de
+ventana" sobre árboles es falsa: el árbol crece a lo largo de la órbita de 2^k − 1). La cuña KL–subidas reduce la
+divergencia a contar excursiones (exponente medido 2 − B), y se traba exactamente donde el conteo 2-ádico deja de ver
+enteros (más allá de ~log₂ x pasos). Sólidas: exponente diofántico ≤ log₂3 (c1), Rhin cierra τ/σ (i2).
 

@@ -1247,6 +1247,16 @@ salen de una recta de pendiente irracional) empieza con infinitos cuadrados (All
 sobre palabras sturmianas, que citamos. Es una restricción pequeña (excluye un conjunto de medida cero de palabras) pero
 del lado de la divergencia, donde casi no teníamos nada.
 
+**La segunda generación.** Le exigimos al motor que al menos siete de cada diez ideas fueran caminos hacia la prueba,
+no barreras. Salieron 21 enfoques; el juez de solidez mató 11, varios con una sola cuenta: la idea de que el árbol de
+predecesores de $n$ tiene "tamaño proporcional a $1/n$" es falsa, porque el árbol de $n$ está dentro del de $T(n)$ y a
+lo largo de la órbita de $2^k - 1$ crece como $(3/2)^j$. La idea más instructiva fue una **cuña**: si $n$ diverge,
+todos sus predecesores divergen, y Krasikov y Lagarias garantizan al menos $x^{0{,}84}$ de ellos por debajo de $x$;
+entonces bastaría probar que hay pocos $m \le x$ (menos de $x^{0{,}83}$) cuya órbita sube hasta $x^B$. Medimos ese
+conteo: sigue la predicción $x^{2-B}$ (para $B = 1{,}3$, exponente $0{,}69$), y en $5x+1$ la cuña no existe, como
+debe ser. Pero probarlo choca con la misma pared de siempre, ahora con forma exacta: contar por restos sólo ve unos
+$\log_2 x$ pasos de la órbita, y las subidas que hay que contar tardan más.
+
 ## Capítulo 15. Balance honesto
 
 ### Lo que está verificado en Lean (nuestro trabajo)
